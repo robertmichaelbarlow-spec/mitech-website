@@ -89,7 +89,8 @@
    "wooden-electric-gates",
    "accoya-gates"
   ],
-  "group": "Electric gates"
+  "group": "Electric gates",
+  "tile": "/img/gallery/cp-iroko-1.webp"
  },
  {
   "slug": "electric-sliding-gates",

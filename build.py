@@ -25,6 +25,15 @@ def social_links(cls):
 def stars(n=5):
     return '<span class="stars" aria-hidden="true">' + "&#9733;" * n + "</span>"
 
+def reviews_side():
+    """What our customers say, as the right-hand column beside the intro (Bob: gets people to the gates sooner)."""
+    L = S["review_links"]
+    items = [f'<a href="{u}" rel="noopener">{n}</a>' for n, u in (("Google", L.get("google")), ("Facebook", L.get("facebook")), ("Yell", L.get("yell"))) if u]
+    links = ", ".join(items[:-1]) + " and " + items[-1] if len(items) > 1 else "".join(items)
+    cards = "".join(f'''<figure class="rev-card">{stars()}<blockquote>{esc(r["text"])}</blockquote><figcaption><b>{esc(r["name"])}</b> on {esc(r["source"])}</figcaption></figure>''' for r in S["reviews_fallback"])
+    return f'''<div class="rev-side" aria-labelledby="rev-h"><div class="rev-head"><h2 id="rev-h">What our customers say</h2><p class="rev-score">{stars()} <span>Rated 5 stars on Yell</span></p></div>
+<div class="rev-row">{cards}</div><p class="rev-links">Read more reviews on {links}</p></div>'''
+
 def reviews_block():
     L = S["review_links"]
     items = [f'<a href="{u}" rel="noopener">{n}</a>' for n, u in (("Google", L.get("google")), ("Facebook", L.get("facebook")), ("Yell", L.get("yell"))) if u]
@@ -58,7 +67,7 @@ CATS = json.loads((site / "categories.json").read_text())
 CAT_BY = {c["slug"]: c for c in CATS}
 
 def gt_tile(c):
-    return f'''<a class="gt{" gt-hub" if c.get("hub") else ""}" href="/{c["slug"]}"><img src="/img/types/{c["slug"]}.webp" alt="{esc(c["name"])}" width="384" height="288" loading="lazy"><span>{esc(c["name"])}</span></a>'''
+    return f'''<a class="gt{" gt-hub" if c.get("hub") else ""}" href="/{c["slug"]}"><img src="{c.get("tile", "/img/types/" + c["slug"] + ".webp")}" alt="{esc(c["name"])}" width="384" height="288" loading="lazy"><span>{esc(c["name"])}</span></a>'''
 
 SHORT = {"Electric gates": "Electric gates", "Timber gates made in our workshop": "Timber gates",
          "Aluminium gates, modern gates and fitting": "Aluminium and modern"}
@@ -109,7 +118,7 @@ def before_after():
     def head(x):  # optional punchy heading above a pair (intro_html is our own trusted text)
         return f'''<div class="ba-head"><h3>{esc(x["title"])}</h3><p>{x.get("intro_html", "")}</p></div>''' if x.get("title") else ""
     pairs = "".join(f'''<figure class="ba-item">{head(x)}<div class="ba" data-ba><img class="ba-before" src="{x["before"]}" alt="{esc(x.get("before_label", "Before"))}" width="1024" height="576" loading="lazy"><img class="ba-after" src="{x["after"]}" alt="{esc(x.get("after_label", "After"))}" width="1024" height="576" loading="lazy"><span class="ba-tag ba-tag-b">{esc(x.get("before_label", "Before"))}</span><span class="ba-tag ba-tag-a">{esc(x.get("after_label", "After"))}</span><span class="ba-line" aria-hidden="true"><span class="ba-knob"></span></span><input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Slide between before and after"></div>{f'<figcaption>{esc(x["caption"])}</figcaption>' if x.get("caption") else ""}</figure>''' for x in S.get("before_after", []))
-    return f'''<section class="sec sec-dark ba-sec" aria-labelledby="ba-h"><div class="wrap"><div class="sec-head"><h2 id="ba-h">Before and after</h2><p>Move across the picture to see the change.</p></div><div class="ba-grid">{pairs}</div></div></section>'''
+    return f'''<section class="sec sec-dark ba-sec" aria-labelledby="ba-h"><div class="wrap-wide"><div class="sec-head"><h2 id="ba-h">Before and after</h2><p>Move across the picture to see the change.</p></div><div class="ba-grid">{pairs}</div></div></section>'''
 
 def category_page(c):
     secs = "".join(f"<h2>{esc(h)}</h2><p>{esc(t)}</p>" for h, t in c["sections"])
@@ -184,7 +193,7 @@ def layout(meta, body, route):
     if m:
         body = body.replace(m.group(0), "")
     body = body.replace("{{BRANDS}}", brands_block(short))
-    body = body.replace("{{GATE_TYPES}}", gate_types()).replace("{{BEFORE_AFTER}}", before_after()).replace("{{BRANDS}}", brands_block()).replace("{{REVIEWS}}", reviews_block()).replace("{{VIDEOS}}", videos_block())
+    body = body.replace("{{GATE_TYPES}}", gate_types()).replace("{{BEFORE_AFTER}}", before_after()).replace("{{BRANDS}}", brands_block()).replace("{{REVIEWS_SIDE}}", reviews_side()).replace("{{REVIEWS}}", reviews_block()).replace("{{VIDEOS}}", videos_block())
     schema = [BUSINESS] + meta.get("schema", [])
     faqs = re.findall(r"<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>", body, re.S)
     if faqs:  # FAQ markup always matches the questions shown on the page

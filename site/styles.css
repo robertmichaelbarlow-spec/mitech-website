@@ -904,3 +904,59 @@ p{margin:0 0 1em;max-width:66ch}
 #gt-aluminium-gates-modern-gates-and-fitting-tab[aria-selected="true"]{background:linear-gradient(180deg,rgba(30,36,40,.55),rgba(10,12,14,.75)),url(/img/brushed-alu.svg) center/cover;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
 .cad-card{background:#dde6ec;box-shadow:0 24px 50px rgba(0,0,0,.45),0 0 0 1px rgba(72,184,193,.4),inset 0 0 0 1px rgba(255,255,255,.4)}
 .cad-card img{border-radius:4px;box-shadow:0 0 0 1px rgba(25,43,59,.15)}
+
+/* ---- Bob 18 Dec 3pm: photos first ---- */
+/* intro on the left, What our customers say on the right */
+.intro-split-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding-top:clamp(28px,3.5vw,44px);padding-bottom:clamp(28px,3.5vw,44px)}
+.intro-split .intro-in{max-width:none;padding:0;text-align:left}
+.intro-split .intro-in .intro-lead{font-size:clamp(1.25rem,1.8vw,1.6rem)}
+.intro-split .intro-badges{justify-content:flex-start;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.intro-split .intro-badges li{padding:10px 14px 10px 12px}
+.rev-side{min-width:0}
+.rev-side .rev-head{margin-bottom:14px;gap:6px 20px}
+.rev-side .rev-head h2{font-size:clamp(1.5rem,2.4vw,2rem)}
+.rev-side .rev-row{grid-auto-columns:minmax(250px,46%);gap:14px}
+.rev-side .rev-card{background:#fff;box-shadow:0 8px 22px rgba(25,43,59,.08);padding:18px 20px}
+.rev-side .rev-card blockquote{-webkit-line-clamp:5;font-size:.96rem}
+.rev-side .rev-links{margin:8px 0 0}
+@media (max-width:1000px){.intro-split-in{grid-template-columns:1fr}}
+@media (max-width:520px){.intro-split .intro-badges{grid-template-columns:1fr}}
+/* In short: about 20% shorter */
+.brands .short-band{padding-top:clamp(22px,3vw,32px)}
+.short-band .in-short{padding:16px 24px;gap:4px 20px;max-width:60rem}
+.short-band .in-short h2{padding:10px 14px;font-size:1rem}
+.short-band .in-short p{font-size:1rem;line-height:1.5}
+/* Gates we make: photos are the star. Calmer heading and buttons, two big photos per row */
+.gt-sec .sec-head h2{font-size:clamp(2rem,3.4vw,3rem)}
+.gt-sec .sec-head h2::after{width:min(200px,40%);height:3px;margin-top:10px}
+.gt-sec .sec-head p{font-size:1rem;margin-top:8px}
+.gt-sec .sec-head{margin-bottom:16px}
+.gt-sec .gt-tab{padding:10px 18px;font-size:1.05rem}
+.gt-sec .gt-tab small{font-size:.7rem}
+.gt-sec .gt-tablist{margin-bottom:18px;grid-template-columns:repeat(3,minmax(0,250px))}
+.gt-sec .gt-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gt-sec .gt-grid.gt-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gt-sec .gt-grid .gt{aspect-ratio:3/2;border-radius:10px}
+.gt-sec .gt span{font-size:1.05rem;padding:40px 18px 14px}
+.gt-sec .gt-panel{padding:14px}
+@media (max-width:700px){.gt-sec .gt-grid,.gt-sec .gt-grid.gt-3{grid-template-columns:1fr}.gt-sec .gt-tablist{grid-template-columns:1fr}}
+/* hero: much taller, so the gates show top to bottom */
+@media (min-width:981px){.hero{min-height:clamp(560px,82vh,900px);display:flex;align-items:center}.hero>.hero-grid{width:100%}}
+.hero-photos img{object-position:center 55%}
+/* Bob: the questions to have ready before you ring */
+.ask-box{background:rgba(255,255,255,.04);border:1px solid rgba(72,184,193,.35);border-radius:12px;padding:18px 22px;margin-bottom:18px}
+.ask-box h3{color:#fff;font-size:1.3rem;margin:0 0 10px}
+.ask-list{margin:0;padding-left:1.3em;color:var(--mist);font-size:.98rem;line-height:1.45;display:grid;gap:5px}
+.ask-list b{color:#fff}
+.ask-list li::marker{color:var(--teal);font-weight:800}
+.ask-call{margin:12px 0 0;color:#e3e9ec}
+.ask-tel{color:var(--teal);font:900 1.2rem var(--display);text-decoration:none;white-space:nowrap}
+.ask-tel:hover{color:#fff}
+/* Before and after: photos fill the band, tops line up, less empty space (Bob) */
+.ba-sec{padding-top:clamp(28px,3vw,44px);padding-bottom:clamp(30px,3.5vw,48px)}
+.ba-sec .sec-head{margin-bottom:14px}
+.ba-sec .sec-head p{margin-top:6px}
+.ba-grid{gap:clamp(14px,2vw,26px);align-items:stretch}
+.ba-item{display:flex;flex-direction:column;justify-content:flex-end}
+.ba-head{margin-bottom:10px}
+.ba-head p{max-width:46rem}
