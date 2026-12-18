@@ -78,6 +78,79 @@ async function googleReviews(env, ctx) {
   return html;
 }
 
+
+// ---- Bob's own blog posts (written at /blog-admin, kept in D1 table "posts", photos in R2 under img/blog/) ----
+const BLOG_LIMIT = 3_500_000;
+async function sameKey(a, b) {
+  if (!a || !b) return false;
+  const h = async t => new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)));
+  const [x, y] = await Promise.all([h(a), h(b)]);
+  let d = 0; for (let i = 0; i < x.length; i++) d |= x[i] ^ y[i];
+  return d === 0;
+}
+const slugify = t => t.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 70) || "post";
+const niceDate = iso => new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+function storyHtml(text) {
+  return String(text).replace(/\r/g, "").split(/\n\s*\n/).map(b => b.trim()).filter(Boolean)
+    .map(b => b.startsWith("## ") ? `<h2>${escH(b.slice(3))}</h2>` : `<p>${escH(b).replace(/\n/g, "<br>")}</p>`).join("\n");
+}
+async function blogApi(req, env, url, what) {
+  if (!env.DB) return new Response("no database", { status: 500 });
+  if (Number(req.headers.get("content-length") || 0) > BLOG_LIMIT) return new Response("That photo is too big.", { status: 413 });
+  const origin = req.headers.get("origin"); if (origin && new URL(origin).host !== url.host) return new Response("bad origin", { status: 403 });
+  let d; try { d = await req.json(); } catch { return new Response("bad", { status: 400 }); }
+  if (!(await sameKey(String(d.key || ""), env.BLOG_KEY || ""))) { // wrong password: only a few tries a minute
+    if (env.LIMIT) { const { success } = await env.LIMIT.limit({ key: "blog:" + (req.headers.get("cf-connecting-ip") || "x") }); if (!success) return new Response("Too many tries. Wait a minute.", { status: 429 }); }
+    return new Response("no", { status: 401 });
+  }
+  if (what === "list") {
+    const { results } = await env.DB.prepare("SELECT slug, title, date FROM posts ORDER BY date DESC, at DESC").all();
+    return Response.json({ posts: results });
+  }
+  if (what === "delete") {
+    const slug = clean(d.slug, 80);
+    const row = await env.DB.prepare("SELECT photo FROM posts WHERE slug = ?").bind(slug).first();
+    if (row?.photo && env.MEDIA) await env.MEDIA.delete(row.photo.slice(1));
+    await env.DB.prepare("DELETE FROM posts WHERE slug = ?").bind(slug).run();
+    return Response.json({ ok: true });
+  }
+  if (what === "save") {
+    const title = clean(d.title, 120), summary = clean(d.summary, 200), text = clean(d.body, 20000);
+    if (!title || !summary || !text) return new Response("Please fill in the title, the one line and the story.", { status: 400 });
+    let slug = slugify(title), n = 1;
+    while (ASSETS["/post/" + slug] || await env.DB.prepare("SELECT 1 FROM posts WHERE slug = ?").bind(slug).first()) slug = slugify(title) + "-" + (++n);
+    let photo = "";
+    const p = String(d.photo || "");
+    if (p) {
+      if (!p.startsWith("data:image/jpeg;base64,") || !env.MEDIA) return new Response("That photo could not be used.", { status: 400 });
+      photo = `/img/blog/${slug}-${crypto.randomUUID().slice(0, 8)}.jpg`;
+      await env.MEDIA.put(photo.slice(1), Uint8Array.from(atob(p.slice(23)), c => c.charCodeAt(0)), { httpMetadata: { contentType: "image/jpeg" } });
+    }
+    const date = new Date().toISOString().slice(0, 10);
+    await env.DB.prepare("INSERT INTO posts (slug, at, date, title, summary, body, photo) VALUES (?,?,?,?,?,?,?)")
+      .bind(slug, new Date().toISOString(), date, title, summary, text, photo).run();
+    return Response.json({ ok: true, slug });
+  }
+  return new Response("not found", { status: 404 });
+}
+async function blogCards(env) {
+  try {
+    const { results } = await env.DB.prepare("SELECT slug, title, summary, date FROM posts ORDER BY date DESC, at DESC LIMIT 100").all();
+    return results.map(p => `<article class="post-card"><p class="post-date"><time datetime="${escH(p.date)}">${niceDate(p.date)}</time></p><h2><a href="/post/${escH(p.slug)}">${escH(p.title)}</a></h2><p>${escH(p.summary)}</p><a class="more" href="/post/${escH(p.slug)}">Read the story</a></article>`).join("");
+  } catch (e) { console.log("blog list", e.message); return ""; }
+}
+async function blogPost(env, slug) {
+  const p = await env.DB.prepare("SELECT * FROM posts WHERE slug = ?").bind(slug).first().catch(() => null);
+  if (!p) return null;
+  bin["/__post"] ??= body(ASSETS["/__post"]);
+  const photo = p.photo ? `<figure class="post-photo"><img src="${escH(p.photo)}" alt="${escH(p.title)}" loading="eager"></figure>` : "";
+  return new TextDecoder().decode(bin["/__post"])
+    .replaceAll("/__post", "/post/" + escH(p.slug)).replace('<meta name="robots" content="noindex">', "")
+    .replaceAll("__P_TITLE__", escH(p.title)).replaceAll("__P_SUMMARY__", escH(p.summary))
+    .replaceAll("__P_DATEISO__", escH(p.date)).replaceAll("__P_DATE__", niceDate(p.date))
+    .replace("__P_PHOTO__", photo).replace("__P_BODY__", storyHtml(p.body));
+}
+
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
@@ -91,17 +164,29 @@ export default {
     }
     if (host === "www." + DOMAIN) return Response.redirect("https://" + DOMAIN + url.pathname + url.search, 301);
     if (url.pathname === "/api/quote" && req.method === "POST") return saveQuote(req, env, ctx, url);
+    const bm = url.pathname.match(/^\/api\/blog\/(list|save|delete)$/);
+    if (bm && req.method === "POST") return blogApi(req, env, url, bm[1]);
 
     const live = host === DOMAIN;
     const sec = { "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin", "x-frame-options": "DENY",
       "strict-transport-security": "max-age=31536000", "permissions-policy": "camera=(), microphone=(), geolocation=()",
       "content-security-policy": "__CSP__", "cross-origin-opener-policy": "same-origin" };
-    if (!live) sec["x-robots-tag"] = "noindex"; // preview addresses stay out of Google
+    if (!live || url.pathname === "/blog-admin") sec["x-robots-tag"] = "noindex"; // preview addresses and the editor stay out of Google
     if (url.pathname === "/robots.txt") return new Response(live ? `User-agent: *\nAllow: /\nSitemap: https://${DOMAIN}/sitemap.xml\n` : "User-agent: *\nDisallow: /\n", { headers: { "content-type": "text/plain", ...sec } });
     if (url.pathname === "/sitemap.xml") return new Response('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">__SITEMAP_URLS__</urlset>', { headers: { "content-type": "application/xml", ...sec } });
 
     const path = url.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
     if (path !== url.pathname && ASSETS[path] && url.pathname !== "/") return Response.redirect("https://" + url.host + path + url.search, 301);
+    if (path === "/__post") return new Response(notFound(), { status: 404, headers: { "content-type": "text/html; charset=utf-8", ...sec } });
+    if (env.DB && path.startsWith("/post/") && !ASSETS[path]) {
+      const page = await blogPost(env, path.slice(6));
+      if (page) return new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=60", ...sec } });
+    }
+    if (env.DB && path === "/blog") {
+      bin[path] ??= body(ASSETS[path]);
+      const page = new TextDecoder().decode(bin[path]).replace("<!--DBPOSTS-->", await blogCards(env));
+      return new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=60", ...sec } });
+    }
     const a = ASSETS[path];
     if (!a && path.startsWith("/img/") && env.MEDIA) {
       const o = await env.MEDIA.get(path.slice(1));

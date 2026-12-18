@@ -215,7 +215,7 @@ def layout(meta, body, route):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{canonical}">
+<link rel="canonical" href="{canonical}">{'<meta name="robots" content="noindex">' if meta.get("noindex") else ""}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{esc(S['name'])}">
 <meta property="og:title" content="{esc(title)}">
@@ -284,7 +284,7 @@ def layout(meta, body, route):
   <button type="button" class="link-btn" data-optout>Don't count me</button>
   <button type="button" class="link-btn" data-close>OK</button>
 </div>
-<script src="/site.js?v={SCRIPT_V}" defer></script>
+<script src="/site.js?v={SCRIPT_V}" defer></script>{'<script src="/blog-admin.js?v=' + SCRIPT_V + '" defer></script>' if route == "/blog-admin" else ""}
 </body>
 </html>
 """
@@ -323,7 +323,31 @@ if posts:
                        "description": "Stories from our gate jobs around Derbyshire, Nottinghamshire and South Yorkshire, plus tips on electric gates, timber and safety.",
                        "crumb": "Blog"},
                       f'''<section class="hero-sub"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Blog</p><h1>Blog</h1><p class="lead">Stories from our gate jobs, and tips on electric gates, timber and safety.</p></div></section>
-<section class="sec"><div class="wrap"><div class="post-list">{cards}</div></div></section>''')
+<section class="sec"><div class="wrap"><div class="post-list"><!--DBPOSTS-->{cards}</div></div></section>''')
+
+# ---- posts Bob writes himself at /blog-admin live in D1 (table posts). The worker fills this template for
+# /post/<slug> when the address is not a baked post. Everything put into it is escaped by the worker.
+pages["/__post"] = ({"title": "__P_TITLE__ | Mitech Electric Gates", "description": "__P_SUMMARY__", "crumb": "Blog", "noindex": True},
+    f'''<section class="hero-sub"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/blog">Blog</a></p>
+<h1>__P_TITLE__</h1><p class="post-date"><time datetime="__P_DATEISO__">__P_DATE__</time></p></div></section>
+<section class="sec"><div class="wrap two-col"><article class="prose post">__P_PHOTO____P_BODY__</article>
+<aside class="side-card"><h2>Free quote</h2><p>Tell us about your gate and we will call you back.</p><p><a class="btn btn-teal" href="/contact">Get a free quote</a></p><p>Or call <a href="tel:{S["phone_intl"]}">{S["phone"]}</a></p></aside></div></section>''')
+pages["/blog-admin"] = ({"title": "Write a blog post | Mitech Electric Gates", "description": "Mitech blog editor.", "noindex": True, "body_class": "admin"},
+    '''<section class="sec"><div class="wrap admin-wrap">
+<h1>Write a blog post</h1>
+<form id="ba-login" class="admin-card"><label for="ba-key">Password</label><input id="ba-key" type="password" autocomplete="current-password" required><button class="btn btn-teal" type="submit">Open the editor</button><p class="admin-msg" id="ba-login-msg" role="status"></p></form>
+<div id="ba-editor" hidden>
+<form id="ba-form" class="admin-card">
+<label for="ba-title">Title</label><input id="ba-title" maxlength="120" required placeholder="For example: New Iroko gates in Belper">
+<label for="ba-summary">One line about it <small>(shows on the blog list)</small></label><input id="ba-summary" maxlength="200" required>
+<label for="ba-body">The story</label><textarea id="ba-body" rows="14" required placeholder="Leave an empty line between paragraphs. Start a line with ## to make a heading."></textarea>
+<label for="ba-photo">Photo <small>(optional)</small></label><input id="ba-photo" type="file" accept="image/*">
+<button class="btn btn-big" type="submit">Publish post</button>
+<p class="admin-msg" id="ba-msg" role="status"></p>
+</form>
+<h2>Your posts</h2><ul id="ba-list" class="admin-list"></ul>
+</div>
+</div></section>''')
 
 for c in CATS:  # one page per gate type, unless a hand-written page exists
     if not c.get("tile_only") and "/" + c["slug"] not in pages:
@@ -331,8 +355,9 @@ for c in CATS:  # one page per gate type, unless a hand-written page exists
 
 css = (site / "styles.css").read_bytes()
 js = (site / "site.js").read_bytes()
+admin_js = (site / "blog-admin.js").read_bytes()
 STYLE_V = hashlib.sha256(css).hexdigest()[:8]
-SCRIPT_V = hashlib.sha256(js).hexdigest()[:8]
+SCRIPT_V = hashlib.sha256(js + admin_js).hexdigest()[:8]
 
 assets = {}
 def add(route, data, ct):
@@ -342,6 +367,7 @@ for route, (meta, body) in pages.items():
     add(route, layout(meta, body, route).encode(), "text/html; charset=utf-8")
 add("/styles.css", css, "text/css; charset=utf-8")
 add("/site.js", js, "text/javascript; charset=utf-8")
+add("/blog-admin.js", admin_js, "text/javascript; charset=utf-8")
 types = {".jpg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".txt": "text/plain; charset=utf-8"}
 # Fonts and drawn logos (small) are baked into the worker. Photos live in the Cloudflare R2 bucket
 # "mitech-gates-media" (binding MEDIA), so the worker stays small however many photos we add.
