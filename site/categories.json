@@ -394,12 +394,12 @@
  },
  {
   "slug": "pathway-style-gates",
-  "name": "Pathway style gates",
-  "title": "Pathway Style Gates | Wooden Gates | Mitech",
-  "description": "Pathway style wooden gates with boarded bottoms and open tops, made to measure in Denby, manual or electric. Free quote: 01773 570577.",
-  "h1": "Pathway style gates",
-  "lead": "A boarded lower half with an open top, giving privacy low down and a lighter look up top.",
-  "short": "A pathway style gate has solid boards on the bottom and an open section of spindles or slots at the top. It gives some privacy and keeps pets in, without looking heavy. We make them to measure, manual or electric.",
+  "name": "Classic Pathways gates",
+  "title": "Classic Pathways Gates | Spindle Top Wooden Gates | Mitech",
+  "description": "Classic Pathways wooden gates: boarded below, curved spindle top above. Made to measure in Denby, painted, stained or oiled Iroko, manual or electric. Free quote: 01773 570577.",
+  "h1": "Classic Pathways gates",
+  "lead": "Our Classic Pathways design: a boarded lower half with a curved, open spindle top. Privacy low down and a lighter look up top.",
+  "short": "A Classic Pathways gate has solid boards on the bottom and a row of spindles under a curved top rail. It gives some privacy and keeps pets in, without looking heavy. We make it to measure in three finishes: painted, stained, or Iroko oiled. It can be manual or electric, as a driveway pair or a matching side gate.",
   "sections": [
    [
     "Light and private",
@@ -407,7 +407,11 @@
    ],
    [
     "Matching gates",
-    "A pathway gate can match your driveway gates, so the front of the house looks as one."
+    "A Classic Pathways gate can match your driveway gates, so the front of the house looks as one."
+   ],
+   [
+    "Painted, stained or oiled Iroko",
+    "Paint gives a crisp look in the colour you choose. A stain shows the grain in a warm shade. Iroko oiled and left natural glows golden and mellows over time. See all three below."
    ],
    [
     "Manual or electric",
@@ -426,6 +430,10 @@
    [
     "Which timber is best?",
     "Accoya is the most stable. Hardwood and Iroko are also good choices."
+   ],
+   [
+    "Which finish should I choose?",
+    "Paint gives the most colour choice. A stain shows the grain. Oiled Iroko keeps the natural timber look. All three can be automated, and we will show you samples."
    ]
   ],
   "related": [
@@ -433,7 +441,50 @@
    "arts-craft-gates",
    "purpose-made-wooden-gates"
   ],
-  "group": "Timber gates made in our workshop"
+  "group": "Timber gates made in our workshop",
+  "gallery_title": "Three finishes",
+  "gallery": [
+   {
+    "src": "/img/gallery/cp-painted-1.webp",
+    "alt": "Sage green painted Classic Pathways gates",
+    "finish": "Painted"
+   },
+   {
+    "src": "/img/gallery/cp-painted-2.webp",
+    "alt": "Sage green painted Classic Pathways gates with braces",
+    "finish": "Painted"
+   },
+   {
+    "src": "/img/gallery/cp-painted-3.webp",
+    "alt": "Sage green painted Classic Pathways gates",
+    "finish": "Painted"
+   },
+   {
+    "src": "/img/gallery/cp-painted-4.webp",
+    "alt": "Sage green painted Classic Pathways gates",
+    "finish": "Painted"
+   },
+   {
+    "src": "/img/gallery/cp-stained-1.webp",
+    "alt": "Stained Classic Pathways gates with braces",
+    "finish": "Stained"
+   },
+   {
+    "src": "/img/gallery/cp-stained-2.webp",
+    "alt": "Stained Classic Pathways gates",
+    "finish": "Stained"
+   },
+   {
+    "src": "/img/gallery/cp-iroko-1.webp",
+    "alt": "Oiled Iroko Classic Pathways gates",
+    "finish": "Iroko, oiled"
+   },
+   {
+    "src": "/img/gallery/cp-iroko-2.webp",
+    "alt": "Oiled Iroko Classic Pathways gates with braces",
+    "finish": "Iroko, oiled"
+   }
+  ]
  },
  {
   "slug": "entry-gates",
