@@ -7,7 +7,7 @@
    light #f4f7f9, text on light #192b3b, white on dark, Inter 900 headings. Amber #ffb547 for small tags only. */
 :root{
   --slate:#2b3033; --slate-2:#353535; --slate-deep:#222629; --line-dark:#474c50;
-  --teal:#48b8c1; --teal-ink:#15838b; --mist:#c9d2d8; --paper:#f4f7f9; --white:#fff; --red:#e23a2f; --amber:#ffb547;
+  --teal:#48b8c1; --teal-ink:#15838b; --mist:#c9d2d8; --paper:#f4f7f9; --white:#fff; --red:#e23a2f; --amber:#ffb547; --violet:#a78bfa; --violet-ink:#7c62d8;
   --ink:#192b3b; --ink-soft:#4a5a66;
   --display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -816,3 +816,37 @@ p{margin:0 0 1em;max-width:66ch}
 .hero-copy{position:relative}
 .hero-copy::before{content:"";position:absolute;z-index:-1;left:-40px;right:-20px;top:-10px;bottom:-10px;background:radial-gradient(closest-side,rgba(15,18,20,.42),rgba(15,18,20,.2) 60%,transparent);filter:blur(8px);pointer-events:none}
 .hero .lead,.hero-ring{text-shadow:0 1px 2px rgba(0,0,0,.95),0 2px 10px rgba(0,0,0,.85)}
+
+/* ---- Bob: "Gates we make and fit" owns its section; each gate group gets its own look; ToolsUp violet splashes ---- */
+.gt-sec .sec-head h2{font-size:clamp(2.4rem,4.6vw,4.2rem);line-height:1.02;letter-spacing:-.02em;color:#fff;
+  text-shadow:0 1px 0 #d9e2e6,0 2px 0 #b9c5cb,0 3px 0 #9aa8af,0 4px 0 #7e8c94,0 5px 0 #66737a,0 7px 3px rgba(0,0,0,.55),0 14px 28px rgba(0,0,0,.6)}
+.gt-sec .sec-head h2::after{content:"";display:block;width:min(260px,50%);height:4px;margin:18px auto 0;border-radius:4px;
+  background:linear-gradient(90deg,transparent,var(--teal) 18%,var(--teal) 58%,var(--violet) 82%,transparent);box-shadow:0 0 14px rgba(167,139,250,.45)}
+.gt-sec .sec-head p{font-size:1.1rem}
+/* a violet dot before each "N styles" count */
+.gt-sec .gt-tab small::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--violet);margin-right:7px;vertical-align:.12em;box-shadow:0 0 6px rgba(167,139,250,.8)}
+.gt-sec .gt:hover,.gt-sec .gt:focus-visible{box-shadow:0 0 0 2px var(--violet),0 10px 26px rgba(124,98,216,.35)}
+.gt-sec .gt:hover span::after,.gt-sec .gt:focus-visible span::after{background:linear-gradient(90deg,var(--teal),var(--violet))}
+/* Timber: warm amber, like honeyed hardwood */
+#gt-timber-gates-made-in-our-workshop-tab{color:#3a2508;border-color:#d8952a;
+  background:repeating-linear-gradient(97deg,rgba(120,70,10,.07) 0 3px,transparent 3px 11px),linear-gradient(180deg,#ffd58a,#ffb547 55%,#e8962c);box-shadow:0 4px 0 #a8661a,0 10px 20px rgba(0,0,0,.35)}
+#gt-timber-gates-made-in-our-workshop-tab small{color:#6b4512}
+#gt-timber-gates-made-in-our-workshop-tab[aria-selected="true"]{color:#fff;border-color:#8a4f12;text-shadow:0 1px 1px rgba(0,0,0,.35);
+  background:repeating-linear-gradient(97deg,rgba(60,30,0,.12) 0 3px,transparent 3px 11px),linear-gradient(180deg,#f2a640,#d17f1f 55%,#a65d12);box-shadow:0 4px 0 #6e3d0b,0 0 0 2px rgba(255,181,71,.5),0 12px 26px rgba(255,181,71,.3)}
+#gt-timber-gates-made-in-our-workshop-tab[aria-selected="true"] small{color:#ffe6bf}
+/* Aluminium and modern: brushed, anodised metal */
+#gt-aluminium-gates-modern-gates-and-fitting-tab{color:#1c2328;border-color:#9aa5ac;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.35) 0 1px,rgba(0,0,0,.04) 1px 2px,transparent 2px 3px),linear-gradient(180deg,#f3f5f6,#c6ccd0 48%,#e4e8ea 52%,#aeb6bb);box-shadow:0 4px 0 #6f7a81,0 10px 20px rgba(0,0,0,.35)}
+#gt-aluminium-gates-modern-gates-and-fitting-tab small{color:#3d474e}
+#gt-aluminium-gates-modern-gates-and-fitting-tab[aria-selected="true"]{color:#fff;border-color:#15191c;text-shadow:0 1px 1px rgba(0,0,0,.5);
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,rgba(0,0,0,.12) 1px 2px,transparent 2px 3px),linear-gradient(180deg,#5b646b,#33393e 48%,#41484e 52%,#25292d);box-shadow:0 4px 0 #0e1113,0 0 0 2px rgba(167,139,250,.55),0 12px 26px rgba(124,98,216,.35)}
+#gt-aluminium-gates-modern-gates-and-fitting-tab[aria-selected="true"] small{color:#d7dce0}
+/* the panels sit on their own plate, so no group is on a plain background */
+.gt-sec .gt-panel{padding:clamp(14px,2vw,22px);border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
+.gt-sec #gt-timber-gates-made-in-our-workshop{border-color:rgba(255,181,71,.35);
+  background:radial-gradient(120% 90% at 50% 0%,rgba(255,181,71,.16),transparent 70%),repeating-linear-gradient(97deg,rgba(255,181,71,.04) 0 3px,transparent 3px 12px),rgba(40,30,18,.35)}
+.gt-sec #gt-aluminium-gates-modern-gates-and-fitting{border-color:rgba(200,208,214,.35);
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,rgba(0,0,0,.08) 1px 2px,transparent 2px 3px),linear-gradient(160deg,#4c555b,#2a2f33 45%,#3a4146 70%,#23272a)}
+.gt-sec #gt-electric-gates{border-color:rgba(72,184,193,.3);background:radial-gradient(120% 90% at 50% 0%,rgba(72,184,193,.14),transparent 70%),rgba(15,30,34,.3)}
+#gt-electric-gates-tab[aria-selected="false"]{color:#0b3b3f;border-color:#6cc3ca;background:linear-gradient(180deg,#e6f7f8,#b9e4e8 55%,#93d3d9);box-shadow:0 4px 0 #3f9aa2,0 10px 20px rgba(0,0,0,.35)}
+#gt-electric-gates-tab[aria-selected="false"] small{color:#1d5f65}
