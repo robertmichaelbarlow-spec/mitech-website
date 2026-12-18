@@ -14,7 +14,7 @@ ORG_ID = BASE + "/#business"
 BUSINESS = {
     "@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": ORG_ID,
     "name": S["name"], "legalName": S["company"], "url": BASE + "/", "telephone": S["phone_intl"], "email": S["email"],
-    "foundingDate": S["founded"], "logo": BASE + "/img/icon.svg",
+    "foundingDate": S["founded"], "logo": BASE + "/img/logo.png",
     "description": "Electric gates and gate automation for homes in Derbyshire, Nottinghamshire and South Yorkshire. Gates designed, made, fitted and automated by one team since 1989.",
     "address": {"@type": "PostalAddress", "streetAddress": S["street"], "addressLocality": S["town"],
                 "addressRegion": S["county"], "postalCode": S["postcode"], "addressCountry": "GB"},
@@ -71,7 +71,9 @@ def layout(meta, body, route):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{BASE}/img/og.png">
+<meta property="og:image" content="{BASE}/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2b3138">
@@ -87,8 +89,7 @@ def layout(meta, body, route):
 <header class="masthead">
   <div class="wrap bar">
     <a class="brand" href="/" aria-label="{esc(S['name'])}, home">
-      <span class="brand-word"><span class="mi">Mi</span><span class="tech">tech</span></span>
-      <span class="brand-sub">Electric Gates</span>
+      <img src="/img/logo-header.svg" alt="Mitech Electric Gates" width="150" height="50">
     </a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
@@ -104,7 +105,7 @@ def layout(meta, body, route):
 <footer class="foot">
   <div class="wrap foot-grid">
     <div>
-      <p class="foot-brand"><span class="mi">Mi</span><span class="tech">tech</span> Electric Gates</p>
+      <img class="foot-logo" src="/img/logo.svg" alt="Mitech Electric Gates, established 1989" width="260" height="105">
       <p>Electric gates and gate automation for homes in {areas}. Made and fitted by one team since {S['founded']}.</p>
     </div>
     <div>
@@ -158,7 +159,7 @@ for route, (meta, body) in pages.items():
     add(route, layout(meta, body, route).encode(), "text/html; charset=utf-8")
 add("/styles.css", css, "text/css; charset=utf-8")
 add("/site.js", js, "text/javascript; charset=utf-8")
-types = {".woff2": "font/woff2", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".txt": "text/plain; charset=utf-8"}
+types = {".jpg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".txt": "text/plain; charset=utf-8"}
 for folder in ("fonts", "img"):
     for f in sorted((site / folder).iterdir()):
         if f.suffix in types:
