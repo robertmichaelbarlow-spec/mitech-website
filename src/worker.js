@@ -103,6 +103,11 @@ export default {
     const path = url.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
     if (path !== url.pathname && ASSETS[path] && url.pathname !== "/") return Response.redirect("https://" + url.host + path + url.search, 301);
     const a = ASSETS[path];
+    if (!a && path.startsWith("/img/") && env.MEDIA) {
+      const o = await env.MEDIA.get(path.slice(1));
+      if (o) return new Response(o.body, { headers: { "content-type": o.httpMetadata?.contentType || "application/octet-stream",
+        "cache-control": "public, max-age=86400", etag: o.httpEtag, ...sec } });
+    }
     if (!a) return new Response(notFound(), { status: 404, headers: { "content-type": "text/html; charset=utf-8", ...sec } });
     bin[path] ??= body(a);
     if (a.ct.startsWith("text/html") && env.GOOGLE_PLACES_KEY && env.GOOGLE_PLACE_ID) {

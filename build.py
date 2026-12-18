@@ -38,15 +38,15 @@ def mins(secs):
     return f"{secs // 60}:{secs % 60:02d}"
 
 def videos_block():
-    vids = "".join(f'''<a class="vid" href="https://www.youtube.com/watch?v={v["id"]}" rel="noopener"><span class="vid-thumb"><img src="https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="vid-play" aria-hidden="true">{icon("youtube", 44)}</span><span class="vid-len">{mins(v["secs"])}</span></span><span class="vid-title">{esc(v["title"])}</span></a>''' for v in S["videos"])
-    shorts = "".join(f'''<a class="short" href="https://www.youtube.com/shorts/{v["id"]}" rel="noopener"><span class="short-thumb"><img src="https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"></span><span class="short-title">{esc(v["title"])}</span></a>''' for v in S["shorts"])
-    return f'''<section class="sec sec-dark social-sec" aria-labelledby="vid-h"><div class="wrap">
-<div class="sec-head"><h2 id="vid-h">Watch our jobs</h2><p>Real gates, real customers, filmed by us. New videos every week.</p></div>
-<div class="vids">{vids}</div>
-<h3 class="shorts-h">Quick tips in under a minute</h3>
-<div class="shorts">{shorts}</div>
-<div class="follow"><span>Follow us</span>{social_links("follow-btn")}</div>
-</div></section>'''
+    """One neat strip: long videos and Shorts side by side. A press plays it right here (no YouTube or TikTok account needed);
+    without JavaScript the link simply opens YouTube."""
+    vids = "".join(f'''<a class="vs-item vs-long" href="https://www.youtube.com/watch?v={v["id"]}" data-yt="{v["id"]}" rel="noopener"><span class="vs-thumb"><img src="https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="vs-play" aria-hidden="true">{icon("youtube", 40)}</span><span class="vs-len">{mins(v["secs"])}</span></span><span class="vs-title">{esc(v["title"])}</span></a>''' for v in S["videos"])
+    shorts = "".join(f'''<a class="vs-item vs-short" href="https://www.youtube.com/shorts/{v["id"]}" data-yt="{v["id"]}" data-tall rel="noopener"><span class="vs-thumb"><img src="https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="vs-play" aria-hidden="true">{icon("youtube", 30)}</span><span class="vs-len">Short</span></span><span class="vs-title">{esc(v["title"])}</span></a>''' for v in S["shorts"])
+    return f'''<section class="sec sec-dark social-sec vs-sec" aria-labelledby="vid-h"><div class="wrap-wide">
+<div class="vs-head"><div><h2 id="vid-h">Watch our jobs</h2><p>Real gates, real customers, filmed by us. Press any video to play it here.</p></div><div class="follow"><span>Follow us</span>{social_links("follow-btn")}</div></div>
+<div class="vstrip">{vids}{shorts}</div>
+</div></section>
+<dialog class="vs-box" aria-label="Video"><button class="vs-close" type="button" aria-label="Close video">&times;</button><div class="vs-frame"></div></dialog>'''
 
 def video_schema():
     return [{"@context": "https://schema.org", "@type": "VideoObject", "name": v["title"], "description": v["desc"],
@@ -261,6 +261,35 @@ for p in sorted((site / "pages").glob("*.html")):
     meta, body = page_meta(p)
     route = "/" if p.stem == "index" else "/" + p.stem.replace("__", "/")
     pages[route] = (meta, body)
+# ---- blog: each post is site/posts/<slug>.html (a meta block then the post). It is published at
+# /post/<slug> (the old site's addresses) and listed on /blog, newest first. To add a post, add a file.
+posts = []
+for p in sorted((site / "posts").glob("*.html")):
+    meta, body = page_meta(p)
+    posts.append((meta, body, p.stem))
+posts.sort(key=lambda x: x[0]["date"], reverse=True)
+def nice_date(d):
+    return datetime.date.fromisoformat(d).strftime("%-d %B %Y")
+for meta, body, slug in posts:
+    url = BASE + "/post/" + slug
+    page = f'''<section class="hero-sub"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/blog">Blog</a></p>
+<h1>{esc(meta["h1"])}</h1><p class="post-date"><time datetime="{meta["date"]}">{nice_date(meta["date"])}</time></p></div></section>
+<section class="sec"><div class="wrap two-col"><article class="prose post">{body}</article>
+<aside class="side-card"><h2>Free quote</h2><p>Tell us about your gate and we will call you back.</p><p><a class="btn btn-teal" href="/contact">Get a free quote</a></p><p>Or call <a href="tel:{S["phone_intl"]}">{S["phone"]}</a></p></aside></div></section>
+{{{{REVIEWS}}}}'''
+    pmeta = {"title": meta["title"], "description": meta["description"], "crumb": "Blog",
+             "schema": [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": meta["h1"], "datePublished": meta["date"],
+                         "dateModified": meta.get("updated", meta["date"]), "description": meta["description"], "url": url,
+                         "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID}, "inLanguage": "en-GB"}]}
+    pages["/post/" + slug] = (pmeta, page)
+if posts:
+    cards = "".join(f'''<article class="post-card"><p class="post-date"><time datetime="{m["date"]}">{nice_date(m["date"])}</time></p><h2><a href="/post/{s}">{esc(m["h1"])}</a></h2><p>{esc(m["summary"])}</p><a class="more" href="/post/{s}">Read the story</a></article>''' for m, _, s in posts)
+    pages["/blog"] = ({"title": "Blog: Gate Jobs, Tips and News | Mitech Electric Gates",
+                       "description": "Stories from our gate jobs around Derbyshire, Nottinghamshire and South Yorkshire, plus tips on electric gates, timber and safety.",
+                       "crumb": "Blog"},
+                      f'''<section class="hero-sub"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Blog</p><h1>Blog</h1><p class="lead">Stories from our gate jobs, and tips on electric gates, timber and safety.</p></div></section>
+<section class="sec"><div class="wrap"><div class="post-list">{cards}</div></div></section>''')
+
 for c in CATS:  # one page per gate type, unless a hand-written page exists
     if not c.get("tile_only") and "/" + c["slug"] not in pages:
         pages["/" + c["slug"]] = category_page(c)
@@ -279,25 +308,24 @@ for route, (meta, body) in pages.items():
 add("/styles.css", css, "text/css; charset=utf-8")
 add("/site.js", js, "text/javascript; charset=utf-8")
 types = {".jpg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".txt": "text/plain; charset=utf-8"}
-# Photos and fonts are served as Workers static assets from dist/public (not baked into the worker),
-# so the worker stays small however many photos we add.
+# Fonts and drawn logos (small) are baked into the worker. Photos live in the Cloudflare R2 bucket
+# "mitech-gates-media" (binding MEDIA), so the worker stays small however many photos we add.
+# build.py copies them to dist/media; tools/upload_media.sh puts them in the bucket.
 import shutil
-pub = here / "dist" / "public"
-shutil.rmtree(pub, ignore_errors=True)
+media = here / "dist" / "media"
+shutil.rmtree(here / "dist" / "public", ignore_errors=True)
+shutil.rmtree(media, ignore_errors=True)
 for folder in ("fonts", "img"):
     for f in sorted((site / folder).rglob("*")):
-        if f.is_file() and f.suffix in types:
-            dest = pub / folder / f.relative_to(site / folder)
+        if not (f.is_file() and f.suffix in types):
+            continue
+        rel = f"/{folder}/{f.relative_to(site / folder).as_posix()}"
+        if folder == "fonts" or f.suffix == ".svg":
+            add(rel, f.read_bytes(), types[f.suffix])
+        else:
+            dest = media / rel.lstrip("/")
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(f, dest)
-(pub / "_headers").write_text("""/*
-  X-Content-Type-Options: nosniff
-  Cross-Origin-Resource-Policy: same-origin
-/fonts/*
-  Cache-Control: public, max-age=31536000, immutable
-/img/*
-  Cache-Control: public, max-age=86400
-""")
 if (site / "llms.txt").exists():
     add("/llms.txt", (site / "llms.txt").read_bytes(), "text/plain; charset=utf-8")
 
@@ -311,7 +339,7 @@ sitemap_urls = "".join(
 # ---- Content-Security-Policy ----
 ph_on = bool(S.get("posthog_key"))
 csp = ("default-src 'self'; script-src 'self'" + (" https://eu-assets.i.posthog.com" if ph_on else "") +
-       "; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self'" +
+       "; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; connect-src 'self'" +
        (" https://eu.i.posthog.com https://eu-assets.i.posthog.com" if ph_on else "") +
        "; frame-ancestors 'none'; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests")
 

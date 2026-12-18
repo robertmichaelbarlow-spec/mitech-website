@@ -171,3 +171,27 @@ document.querySelectorAll("[data-tabs]").forEach(function (box) {
   });
   show(tabs[0]);
 });
+
+// Videos play right here in a pop-up (privacy-enhanced YouTube player, no account needed).
+(() => {
+  const box = document.querySelector(".vs-box");
+  if (!box || typeof box.showModal !== "function") return;
+  const frame = box.querySelector(".vs-frame");
+  const close = () => { box.close(); };
+  box.addEventListener("close", () => { frame.textContent = ""; });
+  box.querySelector(".vs-close").addEventListener("click", close);
+  box.addEventListener("click", e => { if (e.target === box) close(); });
+  document.querySelectorAll("[data-yt]").forEach(a => a.addEventListener("click", e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + a.dataset.yt + "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
+    f.title = a.querySelector(".vs-title")?.textContent || "Video";
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    frame.textContent = "";
+    frame.appendChild(f);
+    box.classList.toggle("tall", a.hasAttribute("data-tall"));
+    box.showModal();
+  }));
+})();
