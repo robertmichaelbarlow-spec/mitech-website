@@ -629,6 +629,86 @@
   "group": "Timber gates made in our workshop"
  },
  {
+  "slug": "wooden-garage-doors",
+  "name": "Wooden garage doors",
+  "title": "Wooden Garage Doors | Made to Measure in Iroko | Mitech",
+  "description": "Made-to-measure wooden garage doors in oiled Iroko, side-hung or up-and-over, made in our Denby workshop to match your gates. Free quote: 01773 570577.",
+  "h1": "Wooden garage doors",
+  "lead": "Solid timber garage doors made in our own workshop, to match your gates and your house.",
+  "short": "We make wooden garage doors to measure in our Denby workshop, usually in Iroko left natural and oiled. They can be side-hung pairs that open like gates, or up-and-over doors. We make them to fit your opening and to match your driveway gates.",
+  "sections": [
+   [
+    "Side-hung or up-and-over",
+    "Side-hung doors open outwards like a pair of gates, on strong strap hinges. Up-and-over doors lift up into the garage. We will help you choose what suits your garage and drive."
+   ],
+   [
+    "Iroko, oiled",
+    "Iroko is a strong, durable hardwood. Oiled and left natural, it glows golden at first and mellows over time."
+   ],
+   [
+    "Made to match",
+    "Garage doors made in the same timber and style as your gates make the front of the house look as one."
+   ],
+   [
+    "Made to fit",
+    "Old garages are rarely square. We measure every opening and make the doors to fit it."
+   ]
+  ],
+  "faqs": [
+   [
+    "Can you match my gates?",
+    "Yes. We often make garage doors and driveway gates as a set, in the same timber and finish."
+   ],
+   [
+    "Which is better, side-hung or up-and-over?",
+    "Side-hung doors need room to swing open outside. Up-and-over doors need headroom inside. We look at both on our visit."
+   ],
+   [
+    "Do you fit them too?",
+    "Yes. We make and fit them ourselves."
+   ]
+  ],
+  "related": [
+   "hardwood-gates",
+   "straight-top-gates",
+   "purpose-made-wooden-gates"
+  ],
+  "group": "Timber gates made in our workshop",
+  "gallery_title": "Iroko garage doors, oiled",
+  "gallery": [
+   {
+    "src": "/img/gallery/garage-iroko-1.webp",
+    "alt": "Two pairs of oiled Iroko side-hung garage doors in a brick garage",
+    "finish": "Iroko, oiled"
+   },
+   {
+    "src": "/img/gallery/garage-iroko-2.webp",
+    "alt": "Three oiled Iroko up-and-over garage doors in a brick courtyard",
+    "finish": "Iroko, oiled"
+   },
+   {
+    "src": "/img/gallery/garage-iroko-3.webp",
+    "alt": "A row of oiled Iroko side-hung garage doors on a timber-clad garage",
+    "finish": "Iroko, oiled"
+   },
+   {
+    "src": "/img/gallery/garage-iroko-4.webp",
+    "alt": "Three pairs of oiled Iroko side-hung garage doors on an oak-framed garage",
+    "finish": "Iroko, oiled"
+   },
+   {
+    "src": "/img/gallery/garage-iroko-5.webp",
+    "alt": "Two pairs of oiled Iroko side-hung garage doors with black strap hinges",
+    "finish": "Iroko, oiled"
+   },
+   {
+    "src": "/img/gallery/garage-iroko-6.webp",
+    "alt": "A pair of oiled Iroko side-hung garage doors under a brick arch",
+    "finish": "Iroko, oiled"
+   }
+  ]
+ },
+ {
   "slug": "aluminium-gates",
   "name": "Aluminium gates",
   "title": "Aluminium Gates | Electric & Manual | Derby & Nottingham | Mitech",
