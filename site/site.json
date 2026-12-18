@@ -199,5 +199,20 @@
       "caption": "Example pair: real before and after photos coming soon",
       "placeholder": true
     }
-  ]
+  ],
+  "brands": {
+    "motors": [
+      "Nice",
+      "DEA"
+    ],
+    "intercoms": [
+      "AES",
+      "Akuvox"
+    ],
+    "accreditations": [
+      "DHF Powered Gate Group",
+      "Gate Safe trained",
+      "Safety Assured"
+    ]
+  }
 }

@@ -1,273 +1,655 @@
 [
-  {"slug": "electric-gates", "name": "Electric gates", "tile_only": true},
-  {"slug": "wooden-electric-gates", "name": "Wooden electric gates",
-   "title": "Wooden Electric Gates | Derby & Nottingham | Mitech",
-   "description": "Wooden electric gates made to measure in our Denby workshop, then fitted and automated by the same team. Hardwood, Iroko or Accoya. Free quote: 01773 570577.",
-   "h1": "Wooden electric gates",
-   "lead": "Timber gates built by hand in our own workshop, then fitted with motors and safety devices by the same team.",
-   "short": "A wooden electric gate is a timber gate opened and closed by a motor. We make the gate to fit your opening, build it strong enough to carry the motor, and fit and test the automation ourselves. We use hardwood, Iroko and Accoya.",
-   "sections": [
-     ["Built to be automated", "A gate that will be driven by a motor has to be stiffer and better hung than a manual gate. We plan the frame, the hinges and the motor together, so the gate runs smoothly and stays square for years."],
-     ["Any style you like", "Swan neck, straight top, arts and crafts, five bar or solid boarded. Every gate is drawn for your opening, so the height, shape and boarding suit your house."],
-     ["The finish", "We can paint or stain your gates in the colour you choose before they are fitted, so they arrive ready."]
+ {
+  "slug": "electric-gates",
+  "name": "Electric gates",
+  "tile_only": true,
+  "group": "Electric gates"
+ },
+ {
+  "slug": "wooden-electric-gates",
+  "name": "Wooden electric gates",
+  "title": "Wooden Electric Gates | Derby & Nottingham | Mitech",
+  "description": "Wooden electric gates made to measure in our Denby workshop, then fitted and automated by the same team. Hardwood, Iroko or Accoya. Free quote: 01773 570577.",
+  "h1": "Wooden electric gates",
+  "lead": "Timber gates built by hand in our own workshop, then fitted with motors and safety devices by the same team.",
+  "short": "A wooden electric gate is a timber gate opened and closed by a motor. We make the gate to fit your opening, build it strong enough to carry the motor, and fit and test the automation ourselves. We use hardwood, Iroko and Accoya.",
+  "sections": [
+   [
+    "Built to be automated",
+    "A gate that will be driven by a motor has to be stiffer and better hung than a manual gate. We plan the frame, the hinges and the motor together, so the gate runs smoothly and stays square for years."
    ],
-   "faqs": [
-     ["Can a wooden gate be electric?", "Yes. Most of the gates we make are wooden electric gates. We build the frame to take the motor and fit the automation ourselves."],
-     ["Which timber is best for an electric gate?", "Accoya is the most stable, so it moves least with the weather, which suits automation well. Iroko and other hardwoods are also strong choices. We will talk you through them."],
-     ["Do you fit the motors as well?", "Yes. The same team makes the gate, fits the motors and tests the gate to the UK safety rules."]
+   [
+    "Any style you like",
+    "Swan neck, straight top, arts and crafts, five bar or solid boarded. Every gate is drawn for your opening, so the height, shape and boarding suit your house."
    ],
-   "related": ["accoya-gates", "hardwood-automatic-gates", "solid-boarded-serpentine-gates"]},
-
-  {"slug": "aluminium-gates", "name": "Aluminium gates",
-   "title": "Aluminium Gates | Electric & Manual | Derby & Nottingham | Mitech",
-   "description": "Made-to-measure aluminium gates, manual or electric, fitted by Mitech across Derbyshire and Nottinghamshire. Strong, light and low upkeep. Free quote: 01773 570577.",
-   "h1": "Aluminium gates",
-   "lead": "Strong, light gates that need very little looking after, made to measure for your opening and fitted by us.",
-   "short": "Aluminium gates are light, strong and do not rot or need painting. They suit modern homes and work very well with electric motors because they are light. We measure, supply, fit and automate aluminium gates across Derbyshire and Nottinghamshire.",
-   "sections": [
-     ["Why aluminium", "Aluminium will not rot, warp or rust, and the colour is baked on, so there is no painting to do. Being light, it is easy on the motors."],
-     ["Styles and colours", "Slatted, solid, vertical or horizontal boards, in a wide range of colours. We can match the style to your fencing or front door."],
-     ["Made to fit", "Every gate is made to the sizes we measure on site, so it fits your opening properly and runs well."]
+   [
+    "The finish",
+    "We can paint or stain your gates in the colour you choose before they are fitted, so they arrive ready."
+   ]
+  ],
+  "faqs": [
+   [
+    "Can a wooden gate be electric?",
+    "Yes. Most of the gates we make are wooden electric gates. We build the frame to take the motor and fit the automation ourselves."
    ],
-   "faqs": [
-     ["Are aluminium gates good for automation?", "Yes. They are light and stiff, so they suit both swing and sliding motors well."],
-     ["Do aluminium gates need painting?", "No. The colour is a powder coat that is baked on. A wash now and then keeps it looking good."],
-     ["Aluminium or wood?", "Wood gives a traditional look and can be repaired and refinished. Aluminium needs almost no upkeep and suits modern homes. We make both and will help you choose."]
+   [
+    "Which timber is best for an electric gate?",
+    "Accoya is the most stable, so it moves least with the weather, which suits automation well. Iroko and other hardwoods are also strong choices. We will talk you through them."
    ],
-   "related": ["contemporary-gates", "electric-sliding-gates", "wooden-electric-gates"]},
-
-  {"slug": "purpose-made-wooden-gates", "name": "Purpose made wooden gates",
-   "title": "Purpose Made Wooden Gates | Made to Measure | Mitech",
-   "description": "Wooden gates purpose made for your opening in our Denby workshop since 1989. Any style, any size, manual or electric. Free quote: 01773 570577.",
-   "h1": "Purpose made wooden gates",
-   "lead": "Gates drawn and made for your opening, not cut down from a stock size.",
-   "short": "A purpose made gate is drawn and built for one opening. We measure your posts or pillars, draw the gate to suit your home, and make it in our own workshop. Every gate can be manual or electric.",
-   "sections": [
-     ["Drawn for your opening", "We measure on site, then draw the gate with you: height, shape, boarding and any details like panels or a radius top."],
-     ["Made by hand", "We have made gates in our own workshop since 1989. Joints are cut properly and glued, so the gate stays square."],
-     ["Ready for a motor", "Even if you want a manual gate now, we can build it ready for a motor later."]
+   [
+    "Do you fit the motors as well?",
+    "Yes. The same team makes the gate, fits the motors and tests the gate to the UK safety rules."
+   ]
+  ],
+  "related": [
+   "accoya-gates",
+   "hardwood-automatic-gates",
+   "solid-boarded-serpentine-gates"
+  ],
+  "group": "Electric gates"
+ },
+ {
+  "slug": "hardwood-automatic-gates",
+  "name": "Hardwood automatic gates",
+  "title": "Hardwood Automatic Gates | Derby & Nottingham | Mitech",
+  "description": "Automatic hardwood gates made in our Denby workshop and fitted with motors, remotes and safety devices by the same team. Free quote: 01773 570577.",
+  "h1": "Hardwood automatic gates",
+  "lead": "Heavy, handsome hardwood gates, built to carry a motor and set up to open at the press of a button.",
+  "short": "A hardwood automatic gate is a solid timber gate driven by a motor. Hardwood is heavy and strong, so we choose the hinges and motors to suit its weight, then fit and test the whole gate ourselves.",
+  "sections": [
+   [
+    "Strong timber",
+    "Hardwoods such as Iroko are dense and long lasting. We pick the timber to suit the design and your budget."
    ],
-   "faqs": [
-     ["Do you make gates to any size?", "Yes. Every gate we make is built to the sizes we measure on site."],
-     ["How long does a purpose made gate take?", "It depends on the gate and the time of year. We will give you a date when we quote."],
-     ["Can I have a matching side gate?", "Yes. We often make a matching pedestrian gate to go with a pair of driveway gates."]
+   [
+    "Motors chosen to suit",
+    "Heavier gates need the right motors. We size them for the weight and width of each leaf."
    ],
-   "related": ["hardwood-gates", "entry-gates", "straight-top-gates"]},
-
-  {"slug": "solid-boarded-serpentine-gates", "name": "Solid boarded serpentine gates",
-   "title": "Solid Boarded Serpentine Gates | Swan Neck | Mitech",
-   "description": "Solid boarded swan neck (serpentine) gates for privacy, made to measure in hardwood or Accoya, manual or electric. Free quote: 01773 570577.",
-   "h1": "Solid boarded serpentine gates",
-   "lead": "A full-height, private gate with the curved swan neck top. One of our most popular designs.",
-   "short": "A solid boarded serpentine gate has close boards with no gaps, so you cannot see through, and a top rail that curves down to the middle like a swan's neck. It gives privacy and a classic look. We make them to measure and can fit motors.",
-   "sections": [
-     ["Privacy", "With no gaps between the boards, a solid gate keeps your drive private and helps keep pets and children in."],
-     ["The swan neck shape", "The top curves down towards the middle of the pair, which softens a tall gate and suits most houses."],
-     ["Built for wind", "A solid gate catches the wind, so we size the frame, hinges and motors to suit. We check this on our visit."]
+   [
+    "Opening options",
+    "Remote fobs, keypads, intercoms and phone apps. We set them up and show you how they work."
+   ]
+  ],
+  "faqs": [
+   [
+    "Is hardwood too heavy for a motor?",
+    "No, if the motor is chosen for it. We size the motors and hinges for the weight of your gates."
    ],
-   "faqs": [
-     ["Are solid gates OK to automate?", "Yes, but they catch more wind, so the frame and motors have to be chosen for it. We do that as part of the design."],
-     ["What is a serpentine gate?", "It is a gate whose top rail curves, usually down to the middle of a pair. Some people call it a swan neck gate."],
-     ["Can I have the top open instead?", "Yes. An open top with spindles is often called a swan neck or arts and crafts top. See our other styles."]
+   [
+    "How long do hardwood gates last?",
+    "Made and finished properly, and kept up, hardwood gates last for many years."
    ],
-   "related": ["wooden-electric-gates", "straight-top-gates", "arts-craft-gates"]},
-
-  {"slug": "hardwood-automatic-gates", "name": "Hardwood automatic gates",
-   "title": "Hardwood Automatic Gates | Derby & Nottingham | Mitech",
-   "description": "Automatic hardwood gates made in our Denby workshop and fitted with motors, remotes and safety devices by the same team. Free quote: 01773 570577.",
-   "h1": "Hardwood automatic gates",
-   "lead": "Heavy, handsome hardwood gates, built to carry a motor and set up to open at the press of a button.",
-   "short": "A hardwood automatic gate is a solid timber gate driven by a motor. Hardwood is heavy and strong, so we choose the hinges and motors to suit its weight, then fit and test the whole gate ourselves.",
-   "sections": [
-     ["Strong timber", "Hardwoods such as Iroko are dense and long lasting. We pick the timber to suit the design and your budget."],
-     ["Motors chosen to suit", "Heavier gates need the right motors. We size them for the weight and width of each leaf."],
-     ["Opening options", "Remote fobs, keypads, intercoms and phone apps. We set them up and show you how they work."]
+   [
+    "Can you automate my existing hardwood gates?",
+    "Sometimes. We look at them first, because the hinges and posts have to be right for a motor."
+   ]
+  ],
+  "related": [
+   "hardwood-gates",
+   "wooden-electric-gates",
+   "accoya-gates"
+  ],
+  "group": "Electric gates"
+ },
+ {
+  "slug": "electric-sliding-gates",
+  "name": "Electric sliding gates",
+  "title": "Electric Sliding Gates | Derby & Nottingham | Mitech",
+  "description": "Electric sliding gates for short or sloping drives, in timber or aluminium, made to measure and fitted with safety devices. Free quote: 01773 570577.",
+  "h1": "Electric sliding gates",
+  "lead": "One gate that moves sideways along a track. Good for short drives, slopes and cars parked close.",
+  "short": "An electric sliding gate runs sideways along a track, driven by a motor. It needs a clear run beside the opening, but no room behind it, so it suits short or sloping drives. We make and fit sliding gates in timber or aluminium.",
+  "sections": [
+   [
+    "When sliding suits",
+    "If your drive is short, slopes up behind the gate, or cars park close, a sliding gate is often the answer."
    ],
-   "faqs": [
-     ["Is hardwood too heavy for a motor?", "No, if the motor is chosen for it. We size the motors and hinges for the weight of your gates."],
-     ["How long do hardwood gates last?", "Made and finished properly, and kept up, hardwood gates last for many years."],
-     ["Can you automate my existing hardwood gates?", "Sometimes. We look at them first, because the hinges and posts have to be right for a motor."]
+   [
+    "Space needed",
+    "You need a clear, fairly level run beside the opening, a little longer than the gate."
    ],
-   "related": ["hardwood-gates", "wooden-electric-gates", "accoya-gates"]},
-
-  {"slug": "contemporary-gates", "name": "Contemporary gates",
-   "title": "Contemporary Gates | Modern Electric Gates | Mitech",
-   "description": "Modern slatted and horizontal-board gates in aluminium or timber, made to measure, manual or electric. Fitted across Derbyshire and Nottinghamshire. 01773 570577.",
-   "h1": "Contemporary gates",
-   "lead": "Clean lines, slatted or horizontal boards, in aluminium or timber. Made to suit modern homes.",
-   "short": "Contemporary gates use simple, straight lines, often with horizontal slats. We make them in aluminium or timber, swing or sliding, and fit motors to suit. Every gate is made to measure.",
-   "sections": [
-     ["Aluminium or timber", "Aluminium needs almost no upkeep. Timber gives a warmer look. Both can be made in a modern style."],
-     ["Slats and gaps", "We can set the gaps between slats for more privacy or more light."],
-     ["Swing or sliding", "Modern gates often slide, which suits short or sloping drives. We will tell you what suits yours."]
+   [
+    "Safety",
+    "Sliding gates have their own trap points. We fit the safety devices and test the gate to the UK rules."
+   ]
+  ],
+  "faqs": [
+   [
+    "Do sliding gates need a track?",
+    "Most do. We lay the track and the base for it as part of the job."
    ],
-   "faqs": [
-     ["Can a contemporary gate match my fence?", "Yes. We can match the slat size and colour to your fencing."],
-     ["Are horizontal slats easy to climb?", "They can be. If that matters to you, we can choose a design that is harder to climb."],
-     ["Can a modern gate be electric?", "Yes. Most of the modern gates we fit are electric."]
+   [
+    "Can a wooden gate slide?",
+    "Yes. We make sliding gates in timber as well as aluminium."
    ],
-   "related": ["aluminium-gates", "electric-sliding-gates", "straight-top-gates"]},
-
-  {"slug": "straight-top-gates", "name": "Straight top gates",
-   "title": "Straight Top Gates | Wooden Driveway Gates | Mitech",
-   "description": "Straight top wooden gates, solid or open, made to measure in our Denby workshop, manual or electric. Free quote: 01773 570577.",
-   "h1": "Straight top gates",
-   "lead": "A simple, level top line that suits both period and modern homes.",
-   "short": "A straight top gate has a level top rail instead of a curve. It is simple and smart, and works as a solid gate for privacy or with an open top. We make them to measure and can fit motors.",
-   "sections": [
-     ["A clean look", "The level top suits walls and fences with a straight line, and modern houses."],
-     ["Solid or open", "Close boarded for privacy, or with an open section at the top to let light through."],
-     ["Manual or electric", "We build every gate strong enough to take a motor, now or later."]
+   [
+    "Sliding or swing?",
+    "It depends on your drive. See our guide to electric gates, or we can tell you on our visit."
+   ]
+  ],
+  "related": [
+   "contemporary-gates",
+   "aluminium-gates",
+   "wooden-electric-gates"
+  ],
+  "group": "Electric gates"
+ },
+ {
+  "slug": "hardwood-gates",
+  "name": "Hardwood gates",
+  "title": "Hardwood Gates | Made to Measure in Denby | Mitech",
+  "description": "Hardwood gates made by hand in our Denby workshop since 1989: swan neck, straight top, five bar and more, manual or electric. Free quote: 01773 570577.",
+  "h1": "Hardwood gates",
+  "lead": "Every gate we make is built by hand in our own workshop. These are the styles we make most.",
+  "short": "We make hardwood gates by hand in our workshop in Denby, and have done since 1989. Every gate is made to measure in hardwood, Iroko or Accoya, in the style you choose, and can be manual or electric.",
+  "sections": [
+   [
+    "Timber we use",
+    "Hardwood, Iroko and Accoya. Each has its strengths, and we will help you choose."
    ],
-   "faqs": [
-     ["Straight top or swan neck?", "It is down to taste and your house. We can draw both so you can compare."],
-     ["How tall can you make them?", "We make them to the height you want, within the planning rules for your property."],
-     ["Can I add a matching side gate?", "Yes. We often make a matching pedestrian gate."]
+   [
+    "Styles",
+    "Swan neck, solid boarded, straight top, arts and crafts, pathway, five bar and entry gates. See the styles below."
    ],
-   "related": ["solid-boarded-serpentine-gates", "contemporary-gates", "entry-gates"]},
-
-  {"slug": "arts-craft-gates", "name": "Arts and crafts gates",
-   "title": "Arts and Crafts Gates | Wooden Driveway Gates | Mitech",
-   "description": "Arts and crafts style wooden gates with trellis or spindle tops, made by hand in Denby, manual or electric. Free quote: 01773 570577.",
-   "h1": "Arts and crafts gates",
-   "lead": "Traditional gates with detail: trellis or spindle tops, braces and shaped rails.",
-   "short": "Arts and crafts gates are traditional timber gates with decorative detail, such as a trellis or spindle top and visible bracing. They suit period homes. We make them by hand to measure and can fit motors.",
-   "sections": [
-     ["Detail that lasts", "Trellis, spindles and shaped rails are cut and joined by hand, so they stay tight for years."],
-     ["Suits period homes", "This style sits well with brick pillars and older houses."],
-     ["Manual or electric", "We build the frame to carry a motor if you want one."]
+   [
+    "Made and fitted by one team",
+    "The people who make your gate also fit it, and fit the motors if you want them."
+   ]
+  ],
+  "faqs": [
+   [
+    "Do you make the gates yourselves?",
+    "Yes. Every timber gate is made in our own workshop in Denby."
    ],
-   "faqs": [
-     ["Can an arts and crafts gate be automated?", "Yes. We build the frame strong enough for the motor and fit it ourselves."],
-     ["Can you match an old gate?", "Often, yes. Send us photos and we will tell you."],
-     ["Which timber do you use?", "Hardwood, Iroko or Accoya. We will talk you through the choice."]
+   [
+    "Can I see a gate before I buy?",
+    "Call us on 01773 570577 and we will talk about seeing our work."
    ],
-   "related": ["solid-boarded-serpentine-gates", "purpose-made-wooden-gates", "hardwood-gates"]},
-
-  {"slug": "pathway-style-gates", "name": "Pathway style gates",
-   "title": "Pathway Style Gates | Wooden Gates | Mitech",
-   "description": "Pathway style wooden gates with boarded bottoms and open tops, made to measure in Denby, manual or electric. Free quote: 01773 570577.",
-   "h1": "Pathway style gates",
-   "lead": "A boarded lower half with an open top, giving privacy low down and a lighter look up top.",
-   "short": "A pathway style gate has solid boards on the bottom and an open section of spindles or slots at the top. It gives some privacy and keeps pets in, without looking heavy. We make them to measure, manual or electric.",
-   "sections": [
-     ["Light and private", "Solid low down to keep pets in, open at the top to keep the view."],
-     ["Matching gates", "A pathway gate can match your driveway gates, so the front of the house looks as one."],
-     ["Manual or electric", "We can fit a motor or a simple latch, whichever suits."]
+   [
+    "Do you fit outside Derbyshire?",
+    "We fit across Derbyshire, Nottinghamshire, South Yorkshire and Leicestershire. Call to check your area."
+   ]
+  ],
+  "related": [
+   "accoya-gates",
+   "hardwood-automatic-gates",
+   "purpose-made-wooden-gates"
+  ],
+  "show_grid": true,
+  "group": "Timber gates made in our workshop",
+  "hub": true
+ },
+ {
+  "slug": "purpose-made-wooden-gates",
+  "name": "Purpose made wooden gates",
+  "title": "Purpose Made Wooden Gates | Made to Measure | Mitech",
+  "description": "Wooden gates purpose made for your opening in our Denby workshop since 1989. Any style, any size, manual or electric. Free quote: 01773 570577.",
+  "h1": "Purpose made wooden gates",
+  "lead": "Gates drawn and made for your opening, not cut down from a stock size.",
+  "short": "A purpose made gate is drawn and built for one opening. We measure your posts or pillars, draw the gate to suit your home, and make it in our own workshop. Every gate can be manual or electric.",
+  "sections": [
+   [
+    "Drawn for your opening",
+    "We measure on site, then draw the gate with you: height, shape, boarding and any details like panels or a radius top."
    ],
-   "faqs": [
-     ["Can you make a matching pair for the drive?", "Yes. We often make driveway gates and a side gate to match."],
-     ["Will it keep a dog in?", "The boarded lower part helps. Tell us about your pets and we will design for it."],
-     ["Which timber is best?", "Accoya is the most stable. Hardwood and Iroko are also good choices."]
+   [
+    "Made by hand",
+    "We have made gates in our own workshop since 1989. Joints are cut properly and glued, so the gate stays square."
    ],
-   "related": ["entry-gates", "arts-craft-gates", "purpose-made-wooden-gates"]},
-
-  {"slug": "entry-gates", "name": "Entry gates",
-   "title": "Entry Gates and Side Gates | Made to Measure | Mitech",
-   "description": "Wooden entry and side gates made to measure in our Denby workshop, to match your driveway gates. Fitted across Derbyshire and Nottinghamshire. 01773 570577.",
-   "h1": "Entry gates",
-   "lead": "Single gates for paths and side entries, made to match your driveway gates and house.",
-   "short": "An entry gate is a single gate for a path or the side of the house. We make them to measure in timber, often to match a pair of driveway gates, and can add locks, latches or an electric lock.",
-   "sections": [
-     ["Made to match", "We can build your entry gate in the same style and colour as your driveway gates."],
-     ["Locks and latches", "From a simple latch to a lock you open from the house. We fit what suits."],
-     ["Built square", "Single gates are often heavy for their width. We build and hang them so they do not drop."]
+   [
+    "Ready for a motor",
+    "Even if you want a manual gate now, we can build it ready for a motor later."
+   ]
+  ],
+  "faqs": [
+   [
+    "Do you make gates to any size?",
+    "Yes. Every gate we make is built to the sizes we measure on site."
    ],
-   "faqs": [
-     ["Can an entry gate open from the house?", "Yes. We can fit an electric lock that works with an intercom or keypad."],
-     ["Do you only make driveway gates?", "No. We make side and path gates too, often to match."],
-     ["Can I have it in Accoya?", "Yes. Accoya is very stable, which helps a single gate stay square."]
+   [
+    "How long does a purpose made gate take?",
+    "It depends on the gate and the time of year. We will give you a date when we quote."
    ],
-   "related": ["pathway-style-gates", "purpose-made-wooden-gates", "straight-top-gates"]},
-
-  {"slug": "wooden-five-bar-gates", "name": "Wooden five bar gates",
-   "title": "Wooden Five Bar Gates | Manual & Electric | Mitech",
-   "description": "Wooden five bar gates made to measure in Denby, for driveways and country homes, manual or electric. Free quote: 01773 570577.",
-   "h1": "Wooden five bar gates",
-   "lead": "The classic country gate, made properly in timber, for driveways and paddocks.",
-   "short": "A five bar gate has five horizontal rails with a diagonal brace. It is the classic country look. We make them to measure in timber, and can fit motors so they open from your car.",
-   "sections": [
-     ["A classic look", "Five bar gates suit country homes, farmhouses and long drives."],
-     ["Built to last", "We make them with proper joints and good timber, not thin softwood."],
-     ["Electric if you want", "Five bar gates can be automated. We build them stiff enough for a motor."]
+   [
+    "Can I have a matching side gate?",
+    "Yes. We often make a matching pedestrian gate to go with a pair of driveway gates."
+   ]
+  ],
+  "related": [
+   "hardwood-gates",
+   "entry-gates",
+   "straight-top-gates"
+  ],
+  "group": "Timber gates made in our workshop"
+ },
+ {
+  "slug": "solid-boarded-serpentine-gates",
+  "name": "Solid boarded serpentine gates",
+  "title": "Solid Boarded Serpentine Gates | Swan Neck | Mitech",
+  "description": "Solid boarded swan neck (serpentine) gates for privacy, made to measure in hardwood or Accoya, manual or electric. Free quote: 01773 570577.",
+  "h1": "Solid boarded serpentine gates",
+  "lead": "A full-height, private gate with the curved swan neck top. One of our most popular designs.",
+  "short": "A solid boarded serpentine gate has close boards with no gaps, so you cannot see through, and a top rail that curves down to the middle like a swan's neck. It gives privacy and a classic look. We make them to measure and can fit motors.",
+  "sections": [
+   [
+    "Privacy",
+    "With no gaps between the boards, a solid gate keeps your drive private and helps keep pets and children in."
    ],
-   "faqs": [
-     ["Can a five bar gate be electric?", "Yes. We build the gate to carry the motor and fit it ourselves."],
-     ["Do you make wide five bar gates?", "Yes. Very wide openings may suit a pair rather than one gate. We will advise."],
-     ["Are five bar gates safe with motors?", "Yes, when they are fitted and tested to the UK rules. We check the gaps and fit safety devices."]
+   [
+    "The swan neck shape",
+    "The top curves down towards the middle of the pair, which softens a tall gate and suits most houses."
    ],
-   "related": ["wooden-electric-gates", "hardwood-gates", "straight-top-gates"]},
-
-  {"slug": "electric-sliding-gates", "name": "Electric sliding gates",
-   "title": "Electric Sliding Gates | Derby & Nottingham | Mitech",
-   "description": "Electric sliding gates for short or sloping drives, in timber or aluminium, made to measure and fitted with safety devices. Free quote: 01773 570577.",
-   "h1": "Electric sliding gates",
-   "lead": "One gate that moves sideways along a track. Good for short drives, slopes and cars parked close.",
-   "short": "An electric sliding gate runs sideways along a track, driven by a motor. It needs a clear run beside the opening, but no room behind it, so it suits short or sloping drives. We make and fit sliding gates in timber or aluminium.",
-   "sections": [
-     ["When sliding suits", "If your drive is short, slopes up behind the gate, or cars park close, a sliding gate is often the answer."],
-     ["Space needed", "You need a clear, fairly level run beside the opening, a little longer than the gate."],
-     ["Safety", "Sliding gates have their own trap points. We fit the safety devices and test the gate to the UK rules."]
+   [
+    "Built for wind",
+    "A solid gate catches the wind, so we size the frame, hinges and motors to suit. We check this on our visit."
+   ]
+  ],
+  "faqs": [
+   [
+    "Are solid gates OK to automate?",
+    "Yes, but they catch more wind, so the frame and motors have to be chosen for it. We do that as part of the design."
    ],
-   "faqs": [
-     ["Do sliding gates need a track?", "Most do. We lay the track and the base for it as part of the job."],
-     ["Can a wooden gate slide?", "Yes. We make sliding gates in timber as well as aluminium."],
-     ["Sliding or swing?", "It depends on your drive. See our guide to electric gates, or we can tell you on our visit."]
+   [
+    "What is a serpentine gate?",
+    "It is a gate whose top rail curves, usually down to the middle of a pair. Some people call it a swan neck gate."
    ],
-   "related": ["contemporary-gates", "aluminium-gates", "wooden-electric-gates"]},
-
-  {"slug": "accoya-gates", "name": "Accoya gates",
-   "title": "Accoya Gates | Stable, Long Lasting Wooden Gates | Mitech",
-   "description": "Accoya wooden gates made to measure in our Denby workshop. Very stable timber, ideal for electric gates. Manual or electric. Free quote: 01773 570577.",
-   "h1": "Accoya gates",
-   "lead": "Accoya is timber that has been treated to stay very stable and last outdoors. It is our first choice for many electric gates.",
-   "short": "Accoya is a timber that has been treated right through so it takes in very little water. That means it swells and shrinks far less than normal wood, holds paint well and lasts a long time outdoors. That stability makes it a very good choice for electric gates.",
-   "sections": [
-     ["Why it suits electric gates", "A gate that moves less with the weather stays square and runs smoothly, which is easier on the motors."],
-     ["Holds paint well", "Because it moves less, paint and stain last longer between coats."],
-     ["A sustainable choice", "Accoya is made from fast-growing, certified timber."]
+   [
+    "Can I have the top open instead?",
+    "Yes. An open top with spindles is often called a swan neck or arts and crafts top. See our other styles."
+   ]
+  ],
+  "related": [
+   "wooden-electric-gates",
+   "straight-top-gates",
+   "arts-craft-gates"
+  ],
+  "group": "Timber gates made in our workshop"
+ },
+ {
+  "slug": "straight-top-gates",
+  "name": "Straight top gates",
+  "title": "Straight Top Gates | Wooden Driveway Gates | Mitech",
+  "description": "Straight top wooden gates, solid or open, made to measure in our Denby workshop, manual or electric. Free quote: 01773 570577.",
+  "h1": "Straight top gates",
+  "lead": "A simple, level top line that suits both period and modern homes.",
+  "short": "A straight top gate has a level top rail instead of a curve. It is simple and smart, and works as a solid gate for privacy or with an open top. We make them to measure and can fit motors.",
+  "sections": [
+   [
+    "A clean look",
+    "The level top suits walls and fences with a straight line, and modern houses."
    ],
-   "faqs": [
-     ["What is Accoya?", "It is a real timber that has been treated to take in much less water, so it is very stable and long lasting outdoors."],
-     ["Is Accoya more expensive?", "It costs more than standard timber, but lasts longer and needs less upkeep. We can price both for you."],
-     ["Can Accoya gates be painted?", "Yes. It holds paint and stain very well."]
+   [
+    "Solid or open",
+    "Close boarded for privacy, or with an open section at the top to let light through."
    ],
-   "related": ["wooden-electric-gates", "hardwood-gates", "solid-boarded-serpentine-gates"]},
-
-  {"slug": "hardwood-gates", "name": "Hardwood gates",
-   "title": "Hardwood Gates | Made to Measure in Denby | Mitech",
-   "description": "Hardwood gates made by hand in our Denby workshop since 1989: swan neck, straight top, five bar and more, manual or electric. Free quote: 01773 570577.",
-   "h1": "Hardwood gates",
-   "lead": "Every gate we make is built by hand in our own workshop. These are the styles we make most.",
-   "short": "We make hardwood gates by hand in our workshop in Denby, and have done since 1989. Every gate is made to measure in hardwood, Iroko or Accoya, in the style you choose, and can be manual or electric.",
-   "sections": [
-     ["Timber we use", "Hardwood, Iroko and Accoya. Each has its strengths, and we will help you choose."],
-     ["Styles", "Swan neck, solid boarded, straight top, arts and crafts, pathway, five bar and entry gates. See the styles below."],
-     ["Made and fitted by one team", "The people who make your gate also fit it, and fit the motors if you want them."]
+   [
+    "Manual or electric",
+    "We build every gate strong enough to take a motor, now or later."
+   ]
+  ],
+  "faqs": [
+   [
+    "Straight top or swan neck?",
+    "It is down to taste and your house. We can draw both so you can compare."
    ],
-   "faqs": [
-     ["Do you make the gates yourselves?", "Yes. Every timber gate is made in our own workshop in Denby."],
-     ["Can I see a gate before I buy?", "Call us on 01773 570577 and we will talk about seeing our work."],
-     ["Do you fit outside Derbyshire?", "We fit across Derbyshire, Nottinghamshire, South Yorkshire and Leicestershire. Call to check your area."]
+   [
+    "How tall can you make them?",
+    "We make them to the height you want, within the planning rules for your property."
    ],
-   "related": ["accoya-gates", "hardwood-automatic-gates", "purpose-made-wooden-gates"],
-   "show_grid": true},
-
-  {"slug": "fitting-and-delivery", "name": "Fitting and delivery",
-   "title": "Gate Fitting and Delivery | Mitech Electric Gates",
-   "description": "Mitech fits every gate we make, with our own team, across Derbyshire, Nottinghamshire and nearby. Posts, hanging, motors and safety testing. 01773 570577.",
-   "h1": "Fitting and delivery",
-   "lead": "We deliver and fit your gates with our own team, the same people who made them.",
-   "short": "We fit the gates we make with our own team. That covers posts or fixings, hanging the gates, fitting any motors and safety devices, and testing everything before we hand over. We work across Derbyshire, Nottinghamshire and nearby.",
-   "sections": [
-     ["One team", "The people who make your gate fit it, so nothing is lost between the workshop and your drive."],
-     ["Posts and fixings", "We check your posts or pillars on our visit and fit new ones where needed."],
-     ["Hand over", "On an electric gate we test the safety devices, show you how everything works and give you your paperwork."]
+   [
+    "Can I add a matching side gate?",
+    "Yes. We often make a matching pedestrian gate."
+   ]
+  ],
+  "related": [
+   "solid-boarded-serpentine-gates",
+   "contemporary-gates",
+   "entry-gates"
+  ],
+  "group": "Timber gates made in our workshop"
+ },
+ {
+  "slug": "arts-craft-gates",
+  "name": "Arts and crafts gates",
+  "title": "Arts and Crafts Gates | Wooden Driveway Gates | Mitech",
+  "description": "Arts and crafts style wooden gates with trellis or spindle tops, made by hand in Denby, manual or electric. Free quote: 01773 570577.",
+  "h1": "Arts and crafts gates",
+  "lead": "Traditional gates with detail: trellis or spindle tops, braces and shaped rails.",
+  "short": "Arts and crafts gates are traditional timber gates with decorative detail, such as a trellis or spindle top and visible bracing. They suit period homes. We make them by hand to measure and can fit motors.",
+  "sections": [
+   [
+    "Detail that lasts",
+    "Trellis, spindles and shaped rails are cut and joined by hand, so they stay tight for years."
    ],
-   "faqs": [
-     ["Do you fit gates you did not make?", "Our fitting service is for the gates we make. If you have gates you want automated, we will look at them first."],
-     ["How long does fitting take?", "Most gates are fitted in a day or two. Electric gates can take longer because of cables and testing."],
-     ["Where do you fit?", "Derbyshire, Nottinghamshire, South Yorkshire and Leicestershire. Call 01773 570577 to check your area."]
+   [
+    "Suits period homes",
+    "This style sits well with brick pillars and older houses."
    ],
-   "related": ["wooden-electric-gates", "hardwood-gates", "electric-sliding-gates"]}
+   [
+    "Manual or electric",
+    "We build the frame to carry a motor if you want one."
+   ]
+  ],
+  "faqs": [
+   [
+    "Can an arts and crafts gate be automated?",
+    "Yes. We build the frame strong enough for the motor and fit it ourselves."
+   ],
+   [
+    "Can you match an old gate?",
+    "Often, yes. Send us photos and we will tell you."
+   ],
+   [
+    "Which timber do you use?",
+    "Hardwood, Iroko or Accoya. We will talk you through the choice."
+   ]
+  ],
+  "related": [
+   "solid-boarded-serpentine-gates",
+   "purpose-made-wooden-gates",
+   "hardwood-gates"
+  ],
+  "group": "Timber gates made in our workshop"
+ },
+ {
+  "slug": "pathway-style-gates",
+  "name": "Pathway style gates",
+  "title": "Pathway Style Gates | Wooden Gates | Mitech",
+  "description": "Pathway style wooden gates with boarded bottoms and open tops, made to measure in Denby, manual or electric. Free quote: 01773 570577.",
+  "h1": "Pathway style gates",
+  "lead": "A boarded lower half with an open top, giving privacy low down and a lighter look up top.",
+  "short": "A pathway style gate has solid boards on the bottom and an open section of spindles or slots at the top. It gives some privacy and keeps pets in, without looking heavy. We make them to measure, manual or electric.",
+  "sections": [
+   [
+    "Light and private",
+    "Solid low down to keep pets in, open at the top to keep the view."
+   ],
+   [
+    "Matching gates",
+    "A pathway gate can match your driveway gates, so the front of the house looks as one."
+   ],
+   [
+    "Manual or electric",
+    "We can fit a motor or a simple latch, whichever suits."
+   ]
+  ],
+  "faqs": [
+   [
+    "Can you make a matching pair for the drive?",
+    "Yes. We often make driveway gates and a side gate to match."
+   ],
+   [
+    "Will it keep a dog in?",
+    "The boarded lower part helps. Tell us about your pets and we will design for it."
+   ],
+   [
+    "Which timber is best?",
+    "Accoya is the most stable. Hardwood and Iroko are also good choices."
+   ]
+  ],
+  "related": [
+   "entry-gates",
+   "arts-craft-gates",
+   "purpose-made-wooden-gates"
+  ],
+  "group": "Timber gates made in our workshop"
+ },
+ {
+  "slug": "entry-gates",
+  "name": "Entry gates",
+  "title": "Entry Gates and Side Gates | Made to Measure | Mitech",
+  "description": "Wooden entry and side gates made to measure in our Denby workshop, to match your driveway gates. Fitted across Derbyshire and Nottinghamshire. 01773 570577.",
+  "h1": "Entry gates",
+  "lead": "Single gates for paths and side entries, made to match your driveway gates and house.",
+  "short": "An entry gate is a single gate for a path or the side of the house. We make them to measure in timber, often to match a pair of driveway gates, and can add locks, latches or an electric lock.",
+  "sections": [
+   [
+    "Made to match",
+    "We can build your entry gate in the same style and colour as your driveway gates."
+   ],
+   [
+    "Locks and latches",
+    "From a simple latch to a lock you open from the house. We fit what suits."
+   ],
+   [
+    "Built square",
+    "Single gates are often heavy for their width. We build and hang them so they do not drop."
+   ]
+  ],
+  "faqs": [
+   [
+    "Can an entry gate open from the house?",
+    "Yes. We can fit an electric lock that works with an intercom or keypad."
+   ],
+   [
+    "Do you only make driveway gates?",
+    "No. We make side and path gates too, often to match."
+   ],
+   [
+    "Can I have it in Accoya?",
+    "Yes. Accoya is very stable, which helps a single gate stay square."
+   ]
+  ],
+  "related": [
+   "pathway-style-gates",
+   "purpose-made-wooden-gates",
+   "straight-top-gates"
+  ],
+  "group": "Timber gates made in our workshop"
+ },
+ {
+  "slug": "wooden-five-bar-gates",
+  "name": "Wooden five bar gates",
+  "title": "Wooden Five Bar Gates | Manual & Electric | Mitech",
+  "description": "Wooden five bar gates made to measure in Denby, for driveways and country homes, manual or electric. Free quote: 01773 570577.",
+  "h1": "Wooden five bar gates",
+  "lead": "The classic country gate, made properly in timber, for driveways and paddocks.",
+  "short": "A five bar gate has five horizontal rails with a diagonal brace. It is the classic country look. We make them to measure in timber, and can fit motors so they open from your car.",
+  "sections": [
+   [
+    "A classic look",
+    "Five bar gates suit country homes, farmhouses and long drives."
+   ],
+   [
+    "Built to last",
+    "We make them with proper joints and good timber, not thin softwood."
+   ],
+   [
+    "Electric if you want",
+    "Five bar gates can be automated. We build them stiff enough for a motor."
+   ]
+  ],
+  "faqs": [
+   [
+    "Can a five bar gate be electric?",
+    "Yes. We build the gate to carry the motor and fit it ourselves."
+   ],
+   [
+    "Do you make wide five bar gates?",
+    "Yes. Very wide openings may suit a pair rather than one gate. We will advise."
+   ],
+   [
+    "Are five bar gates safe with motors?",
+    "Yes, when they are fitted and tested to the UK rules. We check the gaps and fit safety devices."
+   ]
+  ],
+  "related": [
+   "wooden-electric-gates",
+   "hardwood-gates",
+   "straight-top-gates"
+  ],
+  "group": "Timber gates made in our workshop"
+ },
+ {
+  "slug": "accoya-gates",
+  "name": "Accoya gates",
+  "title": "Accoya Gates | Stable, Long Lasting Wooden Gates | Mitech",
+  "description": "Accoya wooden gates made to measure in our Denby workshop. Very stable timber, ideal for electric gates. Manual or electric. Free quote: 01773 570577.",
+  "h1": "Accoya gates",
+  "lead": "Accoya is timber that has been treated to stay very stable and last outdoors. It is our first choice for many electric gates.",
+  "short": "Accoya is a timber that has been treated right through so it takes in very little water. That means it swells and shrinks far less than normal wood, holds paint well and lasts a long time outdoors. That stability makes it a very good choice for electric gates.",
+  "sections": [
+   [
+    "Why it suits electric gates",
+    "A gate that moves less with the weather stays square and runs smoothly, which is easier on the motors."
+   ],
+   [
+    "Holds paint well",
+    "Because it moves less, paint and stain last longer between coats."
+   ],
+   [
+    "A sustainable choice",
+    "Accoya is made from fast-growing, certified timber."
+   ]
+  ],
+  "faqs": [
+   [
+    "What is Accoya?",
+    "It is a real timber that has been treated to take in much less water, so it is very stable and long lasting outdoors."
+   ],
+   [
+    "Is Accoya more expensive?",
+    "It costs more than standard timber, but lasts longer and needs less upkeep. We can price both for you."
+   ],
+   [
+    "Can Accoya gates be painted?",
+    "Yes. It holds paint and stain very well."
+   ]
+  ],
+  "related": [
+   "wooden-electric-gates",
+   "hardwood-gates",
+   "solid-boarded-serpentine-gates"
+  ],
+  "group": "Timber gates made in our workshop"
+ },
+ {
+  "slug": "aluminium-gates",
+  "name": "Aluminium gates",
+  "title": "Aluminium Gates | Electric & Manual | Derby & Nottingham | Mitech",
+  "description": "Made-to-measure aluminium gates, manual or electric, fitted by Mitech across Derbyshire and Nottinghamshire. Strong, light and low upkeep. Free quote: 01773 570577.",
+  "h1": "Aluminium gates",
+  "lead": "Strong, light gates that need very little looking after, made to measure for your opening and fitted by us.",
+  "short": "Aluminium gates are light, strong and do not rot or need painting. They suit modern homes and work very well with electric motors because they are light. We measure, supply, fit and automate aluminium gates across Derbyshire and Nottinghamshire.",
+  "sections": [
+   [
+    "Why aluminium",
+    "Aluminium will not rot, warp or rust, and the colour is baked on, so there is no painting to do. Being light, it is easy on the motors."
+   ],
+   [
+    "Styles and colours",
+    "Slatted, solid, vertical or horizontal boards, in a wide range of colours. We can match the style to your fencing or front door."
+   ],
+   [
+    "Made to fit",
+    "Every gate is made to the sizes we measure on site, so it fits your opening properly and runs well."
+   ]
+  ],
+  "faqs": [
+   [
+    "Are aluminium gates good for automation?",
+    "Yes. They are light and stiff, so they suit both swing and sliding motors well."
+   ],
+   [
+    "Do aluminium gates need painting?",
+    "No. The colour is a powder coat that is baked on. A wash now and then keeps it looking good."
+   ],
+   [
+    "Aluminium or wood?",
+    "Wood gives a traditional look and can be repaired and refinished. Aluminium needs almost no upkeep and suits modern homes. We make both and will help you choose."
+   ]
+  ],
+  "related": [
+   "contemporary-gates",
+   "electric-sliding-gates",
+   "wooden-electric-gates"
+  ],
+  "group": "Aluminium gates, modern gates and fitting"
+ },
+ {
+  "slug": "contemporary-gates",
+  "name": "Contemporary gates",
+  "title": "Contemporary Gates | Modern Electric Gates | Mitech",
+  "description": "Modern slatted and horizontal-board gates in aluminium or timber, made to measure, manual or electric. Fitted across Derbyshire and Nottinghamshire. 01773 570577.",
+  "h1": "Contemporary gates",
+  "lead": "Clean lines, slatted or horizontal boards, in aluminium or timber. Made to suit modern homes.",
+  "short": "Contemporary gates use simple, straight lines, often with horizontal slats. We make them in aluminium or timber, swing or sliding, and fit motors to suit. Every gate is made to measure.",
+  "sections": [
+   [
+    "Aluminium or timber",
+    "Aluminium needs almost no upkeep. Timber gives a warmer look. Both can be made in a modern style."
+   ],
+   [
+    "Slats and gaps",
+    "We can set the gaps between slats for more privacy or more light."
+   ],
+   [
+    "Swing or sliding",
+    "Modern gates often slide, which suits short or sloping drives. We will tell you what suits yours."
+   ]
+  ],
+  "faqs": [
+   [
+    "Can a contemporary gate match my fence?",
+    "Yes. We can match the slat size and colour to your fencing."
+   ],
+   [
+    "Are horizontal slats easy to climb?",
+    "They can be. If that matters to you, we can choose a design that is harder to climb."
+   ],
+   [
+    "Can a modern gate be electric?",
+    "Yes. Most of the modern gates we fit are electric."
+   ]
+  ],
+  "related": [
+   "aluminium-gates",
+   "electric-sliding-gates",
+   "straight-top-gates"
+  ],
+  "group": "Aluminium gates, modern gates and fitting"
+ },
+ {
+  "slug": "fitting-and-delivery",
+  "name": "Fitting and delivery",
+  "title": "Gate Fitting and Delivery | Mitech Electric Gates",
+  "description": "Mitech fits every gate we make, with our own team, across Derbyshire, Nottinghamshire and nearby. Posts, hanging, motors and safety testing. 01773 570577.",
+  "h1": "Fitting and delivery",
+  "lead": "We deliver and fit your gates with our own team, the same people who made them.",
+  "short": "We fit the gates we make with our own team. That covers posts or fixings, hanging the gates, fitting any motors and safety devices, and testing everything before we hand over. We work across Derbyshire, Nottinghamshire and nearby.",
+  "sections": [
+   [
+    "One team",
+    "The people who make your gate fit it, so nothing is lost between the workshop and your drive."
+   ],
+   [
+    "Posts and fixings",
+    "We check your posts or pillars on our visit and fit new ones where needed."
+   ],
+   [
+    "Hand over",
+    "On an electric gate we test the safety devices, show you how everything works and give you your paperwork."
+   ]
+  ],
+  "faqs": [
+   [
+    "Do you fit gates you did not make?",
+    "Our fitting service is for the gates we make. If you have gates you want automated, we will look at them first."
+   ],
+   [
+    "How long does fitting take?",
+    "Most gates are fitted in a day or two. Electric gates can take longer because of cables and testing."
+   ],
+   [
+    "Where do you fit?",
+    "Derbyshire, Nottinghamshire, South Yorkshire and Leicestershire. Call 01773 570577 to check your area."
+   ]
+  ],
+  "related": [
+   "wooden-electric-gates",
+   "hardwood-gates",
+   "electric-sliding-gates"
+  ],
+  "group": "Aluminium gates, modern gates and fitting"
+ }
 ]

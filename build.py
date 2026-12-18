@@ -57,9 +57,35 @@ def video_schema():
 CATS = json.loads((site / "categories.json").read_text())
 CAT_BY = {c["slug"]: c for c in CATS}
 
+def gt_tile(c):
+    return f'''<a class="gt{" gt-hub" if c.get("hub") else ""}" href="/{c["slug"]}"><img src="/img/types/{c["slug"]}.webp" alt="{esc(c["name"])}" width="384" height="288" loading="lazy"><span>{esc(c["name"])}</span></a>'''
+
 def gate_types(exclude=None):
-    tiles = "".join(f'''<a class="gt" href="/{c["slug"]}"><img src="/img/types/{c["slug"]}.webp" alt="{esc(c["name"])}" width="384" height="288" loading="lazy"><span>{esc(c["name"])}</span></a>''' for c in CATS if c["slug"] != exclude)
-    return f'''<div class="gt-grid">{tiles}</div>'''
+    groups = {}
+    for c in CATS:
+        if c["slug"] != exclude:
+            groups.setdefault(c["group"], []).append(c)
+    if len(groups) > 1:  # small groups share a row
+        out, row = [], []
+        for g, cs in groups.items():
+            if len(cs) >= 4:
+                out.append(f'''<div class="gt-group"><h3 class="gt-h">{esc(g)}</h3><div class="gt-grid">{"".join(gt_tile(c) for c in cs)}</div></div>''')
+            else:
+                row.append((g, cs))
+        if row:
+            heads = " and ".join(g.lower() if i else g for i, (g, _) in enumerate(row))
+            tiles = [c for _, cs in row for c in cs]
+            out.append(f'''<div class="gt-group"><h3 class="gt-h">{esc(heads)}</h3><div class="gt-grid{" gt-3" if len(tiles) == 3 else ""}">{"".join(gt_tile(c) for c in tiles)}</div></div>''')
+        return "".join(out)
+    return f'''<div class="gt-grid">{"".join(gt_tile(c) for cs in groups.values() for c in cs)}</div>'''
+
+def brands_block():
+    B = S["brands"]
+    chip = lambda n: f'<li class="brand-chip">{esc(n)}</li>'
+    return f'''<section class="brands" aria-labelledby="br-h"><div class="wrap"><h2 id="br-h" class="brands-h">Kit we fit and standards we work to</h2>
+<div class="brand-cols"><div><h3>Gate motors</h3><ul>{"".join(chip(n) for n in B["motors"])}</ul></div>
+<div><h3>Intercoms</h3><ul>{"".join(chip(n) for n in B["intercoms"])}</ul></div>
+<div><h3>Safety and trade bodies</h3><ul>{"".join(chip(n) for n in B["accreditations"])}</ul></div></div></div></section>'''
 
 def before_after():
     pairs = "".join(f'''<figure class="ba-item"><div class="ba" data-ba><img class="ba-before" src="{x["before"]}" alt="Before" width="384" height="288" loading="lazy"><img class="ba-after" src="{x["after"]}" alt="After" width="384" height="288" loading="lazy"><span class="ba-tag ba-tag-b">Before</span><span class="ba-tag ba-tag-a">After</span><span class="ba-line" aria-hidden="true"><span class="ba-knob"></span></span><input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Slide between before and after"></div><figcaption>{esc(x["caption"])}</figcaption></figure>''' for x in S.get("before_after", []))
@@ -128,7 +154,7 @@ def layout(meta, body, route):
     if "{{VIDEOS}}" in body:
         meta = dict(meta, schema=meta.get("schema", []) + video_schema())
     body = body.replace("{{YEARS}}", str(YEARS))
-    body = body.replace("{{GATE_TYPES}}", gate_types()).replace("{{BEFORE_AFTER}}", before_after()).replace("{{REVIEWS}}", reviews_block()).replace("{{VIDEOS}}", videos_block())
+    body = body.replace("{{GATE_TYPES}}", gate_types()).replace("{{BEFORE_AFTER}}", before_after()).replace("{{BRANDS}}", brands_block()).replace("{{REVIEWS}}", reviews_block()).replace("{{VIDEOS}}", videos_block())
     schema = [BUSINESS] + meta.get("schema", [])
     faqs = re.findall(r"<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>", body, re.S)
     if faqs:  # FAQ markup always matches the questions shown on the page
