@@ -10,7 +10,7 @@ preview_urls = false
 [[d1_databases]]
 binding = "DB"
 database_name = "mitech-gates-site"
-database_id = "PASTE-ID-FROM-wrangler-d1-create"
+database_id = "4dddf71e-9480-49c2-9ee3-67a1b3833b73"   # Western Europe
 
 # At most 5 form sends a minute from one address.
 [[ratelimits]]
