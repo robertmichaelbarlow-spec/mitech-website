@@ -31,14 +31,19 @@ defs = f'''<defs>
 @keyframes turn{{0%{{transform:scaleX(1)}}50%{{transform:scaleX(-1)}}100%{{transform:scaleX(1)}}}}
 @media (prefers-reduced-motion:reduce){{.tone,.glow,.mer{{animation:none}}}}
 </style>
-<filter id="bevel" x="-5%" y="-5%" width="110%" height="115%" color-interpolation-filters="sRGB">
-<feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"/>
-<feSpecularLighting in="b" surfaceScale="4" specularConstant=".9" specularExponent="28" lighting-color="#ffffff" result="s"><feDistantLight azimuth="235" elevation="42"/></feSpecularLighting>
+<filter id="bevel" x="-5%" y="-5%" width="112%" height="120%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="4" result="b"/>
+<feDiffuseLighting in="b" surfaceScale="7" diffuseConstant="1.05" lighting-color="#ffffff" result="d"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting>
+<feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.12" k2="0" k3="0" k4="0" result="shade"/>
+<feComposite in="shade" in2="SourceAlpha" operator="in" result="shaded"/>
+<feSpecularLighting in="b" surfaceScale="7" specularConstant="1.1" specularExponent="24" lighting-color="#ffffff" result="s"><feDistantLight azimuth="235" elevation="40"/></feSpecularLighting>
 <feComposite in="s" in2="SourceAlpha" operator="in" result="sp"/>
-<feComposite in="SourceGraphic" in2="sp" operator="arithmetic" k1="0" k2="1" k3=".3" k4="0" result="lit"/>
-<feGaussianBlur in="SourceAlpha" stdDeviation="6" result="sh"/><feOffset in="sh" dx="4" dy="7" result="so"/>
-<feComponentTransfer in="so" result="sd"><feFuncA type="linear" slope=".55"/></feComponentTransfer>
-<feMerge><feMergeNode in="sd"/><feMergeNode in="lit"/></feMerge></filter>
+<feComposite in="shaded" in2="sp" operator="arithmetic" k1="0" k2="1" k3=".55" k4="0" result="lit"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="t"/><feOffset in="t" dx="2" dy="3" result="to"/>
+<feComponentTransfer in="to" result="td"><feFuncA type="linear" slope=".75"/></feComponentTransfer>
+<feGaussianBlur in="SourceAlpha" stdDeviation="7" result="sh"/><feOffset in="sh" dx="5" dy="10" result="so"/>
+<feComponentTransfer in="so" result="sd"><feFuncA type="linear" slope=".6"/></feComponentTransfer>
+<feMerge><feMergeNode in="sd"/><feMergeNode in="td"/><feMergeNode in="lit"/></feMerge></filter>
 <radialGradient id="orb" cx="38%" cy="34%" r="70%">
 <stop offset="0" stop-color="#ffffff"/><stop offset=".45" class="tone" stop-color="#ffffff"/><stop offset="1" stop-color="#1f6f76"/>
 </radialGradient>

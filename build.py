@@ -54,6 +54,37 @@ def video_schema():
              "duration": f"PT{v['secs'] // 60}M{v['secs'] % 60}S", "contentUrl": f"https://www.youtube.com/watch?v={v['id']}",
              "embedUrl": f"https://www.youtube.com/embed/{v['id']}", "publisher": {"@id": ORG_ID}} for v in S["videos"]]
 
+CATS = json.loads((site / "categories.json").read_text())
+CAT_BY = {c["slug"]: c for c in CATS}
+
+def gate_types(exclude=None):
+    tiles = "".join(f'''<a class="gt" href="/{c["slug"]}"><img src="/img/types/{c["slug"]}.webp" alt="{esc(c["name"])}" width="384" height="288" loading="lazy"><span>{esc(c["name"])}</span></a>''' for c in CATS if c["slug"] != exclude)
+    return f'''<div class="gt-grid">{tiles}</div>'''
+
+def category_page(c):
+    secs = "".join(f"<h2>{esc(h)}</h2><p>{esc(t)}</p>" for h, t in c["sections"])
+    faqs = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in c["faqs"])
+    rel = "".join(f'''<a class="gt" href="/{r}"><img src="/img/types/{r}.webp" alt="{esc(CAT_BY[r]["name"])}" width="384" height="288" loading="lazy"><span>{esc(CAT_BY[r]["name"])}</span></a>''' for r in c["related"])
+    grid = f'''<section class="sec sec-white"><div class="wrap"><div class="sec-head"><h2>All our gate styles</h2></div>{gate_types(c["slug"])}</div></section>''' if c.get("show_grid") else ""
+    body = f'''<section class="hero-sub cat-hero"><div class="wrap cat-hero-grid"><div>
+<p class="crumbs"><a href="/">Home</a> / {esc(c["name"])}</p>
+<h1>{esc(c["h1"])}</h1><p class="lead">{esc(c["lead"])}</p>
+<p class="hero-call">Call <a href="tel:{S["phone_intl"]}">{S["phone"]}</a> for a free quote.</p></div>
+<figure class="cat-photo"><img src="/img/types/{c["slug"]}.webp" alt="{esc(c["name"])} made by Mitech" width="384" height="288"></figure></div></section>
+<div class="wrap short-band"><aside class="in-short" aria-labelledby="short-h"><h2 id="short-h">In short</h2><p>{esc(c["short"])}</p></aside></div>
+<section class="sec"><div class="wrap two-col"><article class="prose">{secs}
+<p>Want it electric? Read our guide to <a href="/electric-gates">electric gates</a>.</p>
+<h2>Questions</h2><div class="faq">{faqs}</div></article>
+<aside class="side-card"><h2>Free quote</h2><p>Tell us about your gate and we will call you back.</p><p><a class="btn btn-teal" href="/contact">Get a free quote</a></p><p>Or call <a href="tel:{S["phone_intl"]}">{S["phone"]}</a></p></aside></div></section>
+<section class="sec sec-dark"><div class="wrap"><div class="sec-head"><h2>You might also like</h2></div><div class="gt-grid gt-3">{rel}</div></div></section>
+{grid}
+{{{{REVIEWS}}}}'''
+    meta = {"title": c["title"], "description": c["description"], "crumb": c["name"],
+            "schema": [{"@context": "https://schema.org", "@type": "Service", "name": c["name"], "description": c["short"],
+                        "provider": {"@id": ORG_ID}, "areaServed": S["areas"], "url": BASE + "/" + c["slug"],
+                        "image": BASE + "/img/types/" + c["slug"] + ".webp"}]}
+    return meta, body
+
 ORG_ID = BASE + "/#business"
 BUSINESS = {
     "@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": ORG_ID,
@@ -90,7 +121,7 @@ def layout(meta, body, route):
     crumbs = meta.get("crumb")
     if "{{VIDEOS}}" in body:
         meta = dict(meta, schema=meta.get("schema", []) + video_schema())
-    body = body.replace("{{REVIEWS}}", reviews_block()).replace("{{VIDEOS}}", videos_block())
+    body = body.replace("{{GATE_TYPES}}", gate_types()).replace("{{REVIEWS}}", reviews_block()).replace("{{VIDEOS}}", videos_block())
     schema = [BUSINESS] + meta.get("schema", [])
     faqs = re.findall(r"<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>", body, re.S)
     if faqs:  # FAQ markup always matches the questions shown on the page
@@ -193,6 +224,9 @@ for p in sorted((site / "pages").glob("*.html")):
     meta, body = page_meta(p)
     route = "/" if p.stem == "index" else "/" + p.stem.replace("__", "/")
     pages[route] = (meta, body)
+for c in CATS:  # one page per gate type, unless a hand-written page exists
+    if not c.get("tile_only") and "/" + c["slug"] not in pages:
+        pages["/" + c["slug"]] = category_page(c)
 
 css = (site / "styles.css").read_bytes()
 js = (site / "site.js").read_bytes()
@@ -209,9 +243,9 @@ add("/styles.css", css, "text/css; charset=utf-8")
 add("/site.js", js, "text/javascript; charset=utf-8")
 types = {".jpg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".txt": "text/plain; charset=utf-8"}
 for folder in ("fonts", "img"):
-    for f in sorted((site / folder).iterdir()):
-        if f.suffix in types:
-            add(f"/{folder}/{f.name}", f.read_bytes(), types[f.suffix])
+    for f in sorted((site / folder).rglob("*")):
+        if f.is_file() and f.suffix in types:
+            add(f"/{folder}/{f.relative_to(site / folder).as_posix()}", f.read_bytes(), types[f.suffix])
 if (site / "llms.txt").exists():
     add("/llms.txt", (site / "llms.txt").read_bytes(), "text/plain; charset=utf-8")
 
