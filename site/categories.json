@@ -229,7 +229,7 @@
   "description": "Solid boarded swan neck (serpentine) gates for privacy, made to measure in hardwood or Accoya, manual or electric. Free quote: 01773 570577.",
   "h1": "Solid boarded serpentine gates",
   "lead": "A full-height, private gate with the curved swan neck top. One of our most popular designs.",
-  "short": "A solid boarded serpentine gate has close boards with no gaps, so you cannot see through, and a top rail that curves down to the middle like a swan's neck. It gives privacy and a classic look. We make them to measure and can fit motors.",
+  "short": "A solid boarded serpentine gate has close boards with no gaps, so you cannot see through, and a top rail that curves down to the middle like a swan's neck. It gives privacy and a classic look. We make them to measure in three finishes: painted, stained, or Iroko left natural and oiled. They can be manual or electric.",
   "sections": [
    [
     "Privacy",
@@ -240,6 +240,10 @@
     "The top curves down towards the middle of the pair, which softens a tall gate and suits most houses."
    ],
    [
+    "Painted, stained or oiled Iroko",
+    "Painted gates give a crisp, modern look in the colour you choose. A stain shows the grain and gives a deep, traditional colour. Iroko oiled and left natural glows golden at first and mellows over time. See all three below."
+   ],
+   [
     "Built for wind",
     "A solid gate catches the wind, so we size the frame, hinges and motors to suit. We check this on our visit."
    ]
@@ -248,6 +252,10 @@
    [
     "Are solid gates OK to automate?",
     "Yes, but they catch more wind, so the frame and motors have to be chosen for it. We do that as part of the design."
+   ],
+   [
+    "Which finish should I choose?",
+    "Paint gives the most colour choice. A stain shows the grain in a darker shade. Oiled Iroko keeps the natural timber look. All three can be automated. We will show you samples."
    ],
    [
     "What is a serpentine gate?",
@@ -263,7 +271,40 @@
    "straight-top-gates",
    "arts-craft-gates"
   ],
-  "group": "Timber gates made in our workshop"
+  "group": "Timber gates made in our workshop",
+  "gallery_title": "Three finishes",
+  "gallery": [
+   {
+    "src": "/img/gallery/sbs-painted-grey.webp",
+    "alt": "Grey painted solid boarded serpentine gates with braces",
+    "finish": "Painted"
+   },
+   {
+    "src": "/img/gallery/sbs-painted-black.webp",
+    "alt": "Black painted solid boarded serpentine gates between white pillars",
+    "finish": "Painted"
+   },
+   {
+    "src": "/img/gallery/sbs-stained-1.webp",
+    "alt": "Dark stained solid boarded serpentine gates with braces, between brick pillars",
+    "finish": "Stained"
+   },
+   {
+    "src": "/img/gallery/sbs-stained-2.webp",
+    "alt": "Dark stained solid boarded serpentine gates with flowers in front",
+    "finish": "Stained"
+   },
+   {
+    "src": "/img/gallery/sbs-iroko-1.webp",
+    "alt": "Oiled Iroko solid boarded serpentine gates between stone pillars",
+    "finish": "Iroko, oiled"
+   },
+   {
+    "src": "/img/gallery/sbs-iroko-2.webp",
+    "alt": "Oiled Iroko solid boarded serpentine gates in front of a stone cottage",
+    "finish": "Iroko, oiled"
+   }
+  ]
  },
  {
   "slug": "straight-top-gates",

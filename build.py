@@ -95,6 +95,10 @@ def category_page(c):
     secs = "".join(f"<h2>{esc(h)}</h2><p>{esc(t)}</p>" for h, t in c["sections"])
     faqs = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in c["faqs"])
     rel = "".join(f'''<a class="gt" href="/{r}"><img src="/img/types/{r}.webp" alt="{esc(CAT_BY[r]["name"])}" width="384" height="288" loading="lazy"><span>{esc(CAT_BY[r]["name"])}</span></a>''' for r in c["related"])
+    gallery = ""
+    if c.get("gallery"):
+        figs = "".join(f'''<figure class="gal-item"><img src="{g["src"]}" alt="{esc(g["alt"])}" width="800" height="600" loading="lazy"><figcaption>{esc(g["finish"])}</figcaption></figure>''' for g in c["gallery"])
+        gallery = f'''<section class="sec sec-white"><div class="wrap"><div class="sec-head"><h2>{esc(c.get("gallery_title", "Our work"))}</h2></div><div class="gal">{figs}</div></div></section>'''
     grid = f'''<section class="sec sec-white"><div class="wrap"><div class="sec-head"><h2>All our gate styles</h2></div>{gate_types(c["slug"])}</div></section>''' if c.get("show_grid") else ""
     body = f'''<section class="hero-sub cat-hero"><div class="wrap cat-hero-grid"><div>
 <p class="crumbs"><a href="/">Home</a> / {esc(c["name"])}</p>
@@ -106,6 +110,7 @@ def category_page(c):
 <p>Want it electric? Read our guide to <a href="/electric-gates">electric gates</a>.</p>
 <h2>Questions</h2><div class="faq">{faqs}</div></article>
 <aside class="side-card"><h2>Free quote</h2><p>Tell us about your gate and we will call you back.</p><p><a class="btn btn-teal" href="/contact">Get a free quote</a></p><p>Or call <a href="tel:{S["phone_intl"]}">{S["phone"]}</a></p></aside></div></section>
+{gallery}
 <section class="sec sec-dark"><div class="wrap"><div class="sec-head"><h2>You might also like</h2></div><div class="gt-grid gt-3">{rel}</div></div></section>
 {grid}
 {{{{REVIEWS}}}}'''
