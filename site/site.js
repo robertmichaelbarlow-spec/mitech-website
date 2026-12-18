@@ -33,12 +33,14 @@
     }
   }
 
-  // Quote form
-  var form = document.getElementById("quote-form");
-  if (!form) return;
+  // Quote forms (the full one on /contact, and the short one at the top of the home page)
+  Array.prototype.forEach.call(document.querySelectorAll("form.quote-form"), setup);
+
+  function setup(form) {
   var started = Date.now(), photos = [];
   var fileInput = form.querySelector('input[type="file"]'), thumbs = form.querySelector(".thumbs");
-  var msg = form.querySelector(".form-msg"), send = form.querySelector('button[type="submit"]');
+  var msg = form.querySelector(".form-msg"), send = form.querySelector('button[type="submit"]'), label = send.textContent;
+  var val = function (n) { var el = form.elements[n]; return el ? el.value : ""; };
 
   function say(text, ok) { msg.hidden = false; msg.textContent = text; msg.className = "form-msg " + (ok ? "ok" : "err"); msg.focus(); }
 
@@ -71,19 +73,20 @@
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
     var f = form.elements;
-    if (!f.name.value.trim()) { say("Please add your name."); f.name.focus(); return; }
-    if (!f.phone.value.trim() && !f.email.value.trim()) { say("Please add a phone number or an email, so we can reply."); f.phone.focus(); return; }
+    if (!val("name").trim()) { say("Please add your name."); f.name.focus(); return; }
+    if (!val("phone").trim() && !val("email").trim()) { say("Please add a phone number or an email, so we can reply."); f.phone.focus(); return; }
     send.disabled = true; send.textContent = "Sending...";
     fetch("/api/quote", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({
-      name: f.name.value, phone: f.phone.value, email: f.email.value, postcode: f.postcode.value, want: f.want.value,
-      msg: f.msg.value, website: f.website.value, t: started, page: location.pathname, photos: photos }) })
+      name: val("name"), phone: val("phone"), email: val("email"), postcode: val("postcode"), want: val("want"),
+      msg: val("msg"), website: val("website"), t: started, page: location.pathname, photos: photos }) })
       .then(function (r) {
         if (!r.ok) throw new Error(r.status);
-        form.reset(); photos = []; thumbs.innerHTML = "";
+        form.reset(); photos = []; if (thumbs) thumbs.innerHTML = "";
         say("Thanks, your request is sent. We will be in touch soon.", true);
         if (window.posthog) window.posthog.capture("quote_sent");
       })
       .catch(function () { say("That didn't send. Please try again, or call us on 01773 570577."); })
-      .then(function () { send.disabled = false; send.textContent = "Send my request"; });
+      .then(function () { send.disabled = false; send.textContent = label; });
   });
+  }
 })();

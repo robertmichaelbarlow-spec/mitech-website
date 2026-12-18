@@ -13,7 +13,13 @@
   "company_no": "07968761",
   "registered_office": "51 St John Street, Ashbourne, Derbyshire, DE6 1GP",
   "founded": "1989",
-  "areas": ["Derby", "Nottingham", "Chesterfield", "Sheffield", "Leicester"],
+  "areas": [
+    "Derby",
+    "Nottingham",
+    "Chesterfield",
+    "Sheffield",
+    "Leicester"
+  ],
   "same_as": [
     "https://www.youtube.com/@mitechjoinery",
     "https://www.instagram.com/mitechjoinery/",
@@ -22,22 +28,162 @@
   ],
   "posthog_key": "",
   "nav": [
-    ["/electric-gates", "Electric gates"],
-    ["/hardwood-gates", "Gates we make"],
-    ["/gate-safety", "Gate safety"],
-    ["/our-work", "Our work"],
-    ["/about", "About"]
+    [
+      "/electric-gates",
+      "Electric gates"
+    ],
+    [
+      "/hardwood-gates",
+      "Gates we make"
+    ],
+    [
+      "/gate-safety",
+      "Gate safety"
+    ],
+    [
+      "/our-work",
+      "Our work"
+    ],
+    [
+      "/about",
+      "About"
+    ]
   ],
   "old_pages": [
-    "/", "/electric-gates", "/electric-sliding-gates", "/hardwood-automatic-gates", "/wooden-electric-gates",
-    "/hardwood-gates", "/purpose-made-wooden-gates", "/accoya-gates", "/aluminium-gates", "/aluminium-gates-nottingham",
-    "/contemporary-gates", "/straight-top-gates", "/solid-boarded-serpentine-gates", "/arts-craft-gates",
-    "/pathway-style-gates", "/entry-gates", "/wooden-five-bar-gates", "/fitting-and-delivery", "/our-work", "/blog",
-    "/post/automation-gates-on-a-grade-two-listed-sheffield-home", "/contact"
+    "/",
+    "/electric-gates",
+    "/electric-sliding-gates",
+    "/hardwood-automatic-gates",
+    "/wooden-electric-gates",
+    "/hardwood-gates",
+    "/purpose-made-wooden-gates",
+    "/accoya-gates",
+    "/aluminium-gates",
+    "/aluminium-gates-nottingham",
+    "/contemporary-gates",
+    "/straight-top-gates",
+    "/solid-boarded-serpentine-gates",
+    "/arts-craft-gates",
+    "/pathway-style-gates",
+    "/entry-gates",
+    "/wooden-five-bar-gates",
+    "/fitting-and-delivery",
+    "/our-work",
+    "/blog",
+    "/post/automation-gates-on-a-grade-two-listed-sheffield-home",
+    "/contact"
   ],
   "new_pages": [
-    "/gate-automation", "/gate-safety", "/iroko-gates", "/automate-my-gate", "/about",
-    "/electric-gates-derby", "/electric-gates-nottingham", "/electric-gates-chesterfield",
-    "/electric-gates-sheffield", "/electric-gates-leicester", "/privacy"
+    "/gate-automation",
+    "/gate-safety",
+    "/iroko-gates",
+    "/automate-my-gate",
+    "/about",
+    "/electric-gates-derby",
+    "/electric-gates-nottingham",
+    "/electric-gates-chesterfield",
+    "/electric-gates-sheffield",
+    "/electric-gates-leicester",
+    "/privacy"
+  ],
+  "social": [
+    {
+      "name": "YouTube",
+      "url": "https://www.youtube.com/@mitechjoinery",
+      "icon": "youtube"
+    },
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/mitechjoinery/",
+      "icon": "instagram"
+    },
+    {
+      "name": "Facebook",
+      "url": "https://www.facebook.com/Woodengatesforsale",
+      "icon": "facebook"
+    },
+    {
+      "name": "TikTok",
+      "url": "",
+      "icon": "tiktok"
+    }
+  ],
+  "review_links": {
+    "google": "",
+    "facebook": "https://www.facebook.com/Woodengatesforsale/reviews",
+    "yell": "https://www.yell.com/biz/mitech-joinery-ripley-9816347/"
+  },
+  "reviews_fallback": [
+    {
+      "name": "Keith D",
+      "source": "Yell",
+      "date": "2026-05-03",
+      "text": "Robert came out within 2 days to measure up and gave us a quote for the work. We were sent drawings to confirm the gate was what we wanted before they made it. The fitters were excellent and polite and the job they did fitting the gate was superb."
+    },
+    {
+      "name": "Alan S",
+      "source": "Yell",
+      "date": "2026-05-25",
+      "text": "A truly outstanding experience from start to finish. We were thrilled with the design that Robert produced first time. The quality of materials and workmanship is exceptional, and the team were tidy, respectful and on time."
+    },
+    {
+      "name": "Tony L",
+      "source": "Yell",
+      "date": "2026-10-31",
+      "text": "We absolutely love our wooden electric gates from Mitech. The craftsmanship is exceptional, and the team are friendly, professional, helpful and clearly take great pride in their work."
+    },
+    {
+      "name": "Ben B",
+      "source": "Yell",
+      "date": "2026-11-04",
+      "text": "Beautifully handcrafted wooden electric gates that have transformed our entrance. Excellent quality and outstanding customer service. Highly recommended!"
+    },
+    {
+      "name": "Noel G",
+      "source": "Yell",
+      "date": "2025-06-11",
+      "text": "From start to finish I can not fault Mitech and Robert. Robert came to the house, explained everything and gave some recommendations. Absolutely brilliant service and customer care!"
+    }
+  ],
+  "videos": [
+    {
+      "id": "9JfcvB3tx5o",
+      "title": "STOP! Don't Spend £1,000s on Electric Gates Until You Watch This",
+      "date": "2026-11-08",
+      "secs": 585,
+      "desc": "What to check before you spend thousands on electric gates: piers, hinges, safety and intercoms."
+    },
+    {
+      "id": "zf9hczxiltY",
+      "title": "What's Really In Your Electric Gate Quote?",
+      "date": "2026-11-30",
+      "secs": 417,
+      "desc": "Bob walks through every part of an electric gate installation, the bits you can see and the bits you can't."
+    },
+    {
+      "id": "imkVgdj14CE",
+      "title": "Can My Automated Gate Track Take a 6.4-Tonne Manitou?",
+      "date": "2026-11-22",
+      "secs": 548,
+      "desc": "Sliding gate safety, motors, and how we build a track to take heavy vehicles."
+    }
+  ],
+  "shorts": [
+    {
+      "id": "KBU2p83wivo",
+      "title": "The right hinge position can save lives"
+    },
+    {
+      "id": "qwQFZx2R-Gg",
+      "title": "If you think brick piers don't move, think again"
+    },
+    {
+      "id": "enELsgDN8RI",
+      "title": "The most prestigious and historic gates we have ever made"
+    },
+    {
+      "id": "TNZcKmKoYgM",
+      "title": "What wooden electric gates really look like after 2 years"
+    }
   ]
 }

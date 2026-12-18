@@ -51,6 +51,33 @@ async function saveQuote(req, env, ctx, url) {
   return Response.json({ ok: true });
 }
 
+// Live Google reviews: when GOOGLE_PLACES_KEY (secret) and GOOGLE_PLACE_ID are set, the reviews band on each page
+// is rebuilt from Google Places (New), cached for 6 hours. Without them, the reviews baked in by build.py show.
+const escH = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const starsH = n => `<span class="stars" aria-hidden="true">${"&#9733;".repeat(Math.round(n))}</span>`;
+let memo = null;
+async function googleReviews(env, ctx) {
+  if (memo && Date.now() - memo.at < 3_600_000) return memo.html;
+  const key = new Request("https://reviews.cache/google/" + env.GOOGLE_PLACE_ID);
+  const cache = caches.default;
+  let res = await cache.match(key);
+  if (!res) {
+    const api = await fetch(`https://places.googleapis.com/v1/places/${encodeURIComponent(env.GOOGLE_PLACE_ID)}?languageCode=en-GB`, {
+      headers: { "X-Goog-Api-Key": env.GOOGLE_PLACES_KEY, "X-Goog-FieldMask": "rating,userRatingCount,reviews,googleMapsUri" } });
+    if (!api.ok) { console.log("places failed", api.status); return null; }
+    res = new Response(await api.text(), { headers: { "content-type": "application/json", "cache-control": "public, max-age=21600" } });
+    ctx.waitUntil(cache.put(key, res.clone()));
+  }
+  const p = await res.json();
+  const reviews = (p.reviews || []).filter(r => r.text?.text);
+  if (!reviews.length) return null;
+  const cards = reviews.map(r => `<figure class="rev-card">${starsH(r.rating || 5)}<blockquote>${escH(r.text.text)}</blockquote><figcaption><b>${escH(r.authorAttribution?.displayName || "Google user")}</b> on Google, ${escH(r.relativePublishTimeDescription || "")}</figcaption></figure>`).join("");
+  const score = p.rating ? `${starsH(p.rating)} <span>${p.rating.toFixed(1)} from ${p.userRatingCount} Google reviews</span>` : "";
+  const html = `<section class="reviews" aria-labelledby="rev-h"><div class="wrap"><div class="rev-head"><h2 id="rev-h">What our customers say</h2><p class="rev-score">${score}</p><p class="rev-links"><a href="${escH(p.googleMapsUri)}" rel="noopener">See all our Google reviews</a>, or read them on <a href="https://www.facebook.com/Woodengatesforsale/reviews" rel="noopener">Facebook</a> and <a href="https://www.yell.com/biz/mitech-joinery-ripley-9816347/" rel="noopener">Yell</a></p></div><div class="rev-row">${cards}</div><p class="rev-src">Reviews from Google</p></div></section>`;
+  memo = { at: Date.now(), html };
+  return html;
+}
+
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
@@ -78,6 +105,14 @@ export default {
     const a = ASSETS[path];
     if (!a) return new Response(notFound(), { status: 404, headers: { "content-type": "text/html; charset=utf-8", ...sec } });
     bin[path] ??= body(a);
+    if (a.ct.startsWith("text/html") && env.GOOGLE_PLACES_KEY && env.GOOGLE_PLACE_ID) {
+      const page = new TextDecoder().decode(bin[path]);
+      if (page.includes("<!--REVIEWS-->")) {
+        const live = await googleReviews(env, ctx).catch(e => (console.log("reviews", e.message), null));
+        if (live) return new Response(page.replace(/<!--REVIEWS-->[\s\S]*?<!--\/REVIEWS-->/, live),
+          { headers: { "content-type": a.ct, "cache-control": "public, max-age=300", ...sec } });
+      }
+    }
     const long = /^\/(fonts|img)\//.test(path) || /\?v=/.test(req.url);
     return new Response(bin[path], { headers: { "content-type": a.ct,
       "cache-control": long ? "public, max-age=31536000, immutable" : "public, max-age=300", ...sec } });

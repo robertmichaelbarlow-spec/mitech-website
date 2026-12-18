@@ -10,6 +10,50 @@ BASE = "https://" + S["domain"]
 TODAY = datetime.date.today().isoformat()
 esc = html.escape
 
+ICONS = {  # simple 24px icons, drawn with currentColor
+    "youtube": '<path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8ZM10 15.1V8.9l5.2 3.1Z"/>',
+    "instagram": '<path d="M12 7.2A4.8 4.8 0 1 0 12 16.8 4.8 4.8 0 0 0 12 7.2Zm0 7.9a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2ZM17.1 5.8a1.1 1.1 0 1 0 0 2.3 1.1 1.1 0 0 0 0-2.3ZM16.5 2H7.5A5.5 5.5 0 0 0 2 7.5v9A5.5 5.5 0 0 0 7.5 22h9a5.5 5.5 0 0 0 5.5-5.5v-9A5.5 5.5 0 0 0 16.5 2Zm3.7 14.5a3.7 3.7 0 0 1-3.7 3.7h-9a3.7 3.7 0 0 1-3.7-3.7v-9a3.7 3.7 0 0 1 3.7-3.7h9a3.7 3.7 0 0 1 3.7 3.7Z"/>',
+    "facebook": '<path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22Z"/>',
+    "tiktok": '<path d="M16.6 2h-3.3v13.4a2.8 2.8 0 1 1-2-2.7V9.3a6.1 6.1 0 1 0 5.3 6.1V8.6a7.9 7.9 0 0 0 4.4 1.4V6.7A4.6 4.6 0 0 1 16.6 2Z"/>',
+}
+def icon(name, size=20):
+    return f'<svg class="ico" viewBox="0 0 24 24" width="{size}" height="{size}" fill="currentColor" aria-hidden="true">{ICONS[name]}</svg>'
+def social_links(cls):
+    return "".join(f'<a class="{cls}" href="{x["url"]}" rel="noopener" aria-label="Mitech on {x["name"]}">{icon(x["icon"])}<span>{x["name"]}</span></a>'
+                   for x in S["social"] if x["url"])
+
+def stars(n=5):
+    return '<span class="stars" aria-hidden="true">' + "&#9733;" * n + "</span>"
+
+def reviews_block():
+    L = S["review_links"]
+    items = [f'<a href="{u}" rel="noopener">{n}</a>' for n, u in (("Google", L.get("google")), ("Facebook", L.get("facebook")), ("Yell", L.get("yell"))) if u]
+    links = ", ".join(items[:-1]) + " and " + items[-1] if len(items) > 1 else "".join(items)
+    cards = "".join(f'''<figure class="rev-card">{stars()}<blockquote>{esc(r["text"])}</blockquote><figcaption><b>{esc(r["name"])}</b> on {esc(r["source"])}</figcaption></figure>''' for r in S["reviews_fallback"])
+    return f'''<!--REVIEWS--><section class="reviews" aria-labelledby="rev-h"><div class="wrap">
+<div class="rev-head"><h2 id="rev-h">What our customers say</h2><p class="rev-score">{stars()} <span>Rated 5 stars on Yell</span></p><p class="rev-links">Read more reviews on {links}</p></div>
+<div class="rev-row">{cards}</div></div></section><!--/REVIEWS-->'''
+
+def mins(secs):
+    return f"{secs // 60}:{secs % 60:02d}"
+
+def videos_block():
+    vids = "".join(f'''<a class="vid" href="https://www.youtube.com/watch?v={v["id"]}" rel="noopener"><span class="vid-thumb"><img src="https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="vid-play" aria-hidden="true">{icon("youtube", 44)}</span><span class="vid-len">{mins(v["secs"])}</span></span><span class="vid-title">{esc(v["title"])}</span></a>''' for v in S["videos"])
+    shorts = "".join(f'''<a class="short" href="https://www.youtube.com/shorts/{v["id"]}" rel="noopener"><span class="short-thumb"><img src="https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"></span><span class="short-title">{esc(v["title"])}</span></a>''' for v in S["shorts"])
+    return f'''<section class="sec sec-dark social-sec" aria-labelledby="vid-h"><div class="wrap">
+<div class="sec-head"><h2 id="vid-h">Watch our jobs</h2><p>Real gates, real customers, filmed by us. New videos every week.</p></div>
+<div class="vids">{vids}</div>
+<h3 class="shorts-h">Quick tips in under a minute</h3>
+<div class="shorts">{shorts}</div>
+<div class="follow"><span>Follow us</span>{social_links("follow-btn")}</div>
+</div></section>'''
+
+def video_schema():
+    return [{"@context": "https://schema.org", "@type": "VideoObject", "name": v["title"], "description": v["desc"],
+             "thumbnailUrl": f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg", "uploadDate": v["date"],
+             "duration": f"PT{v['secs'] // 60}M{v['secs'] % 60}S", "contentUrl": f"https://www.youtube.com/watch?v={v['id']}",
+             "embedUrl": f"https://www.youtube.com/embed/{v['id']}", "publisher": {"@id": ORG_ID}} for v in S["videos"]]
+
 ORG_ID = BASE + "/#business"
 BUSINESS = {
     "@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": ORG_ID,
@@ -21,7 +65,7 @@ BUSINESS = {
     "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
         "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "07:30", "closes": "16:30"}],
     "areaServed": [{"@type": "City", "name": a} for a in S["areas"]],
-    "sameAs": S["same_as"],
+    "sameAs": [x["url"] for x in S["social"] if x["url"]] + [S["review_links"]["yell"]],
 }
 
 
@@ -44,6 +88,9 @@ def layout(meta, body, route):
     title, desc = meta["title"], meta["description"]
     canonical = BASE + (route if route != "/" else "/")
     crumbs = meta.get("crumb")
+    if "{{VIDEOS}}" in body:
+        meta = dict(meta, schema=meta.get("schema", []) + video_schema())
+    body = body.replace("{{REVIEWS}}", reviews_block()).replace("{{VIDEOS}}", videos_block())
     schema = [BUSINESS] + meta.get("schema", [])
     faqs = re.findall(r"<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>", body, re.S)
     if faqs:  # FAQ markup always matches the questions shown on the page
@@ -86,6 +133,7 @@ def layout(meta, body, route):
 </head>
 <body class="{meta.get('body_class', '')}">
 <a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><div class="wrap topbar-in"><span class="topbar-note">Watch our gates being made and fitted</span><span class="topbar-social">{social_links("top-soc")}</span></div></div>
 <header class="masthead">
   <div class="wrap bar">
     <a class="brand" href="/" aria-label="{esc(S['name'])}, home">
@@ -118,9 +166,7 @@ def layout(meta, body, route):
     </div>
     <div>
       <h2 class="foot-h">Watch our jobs</h2>
-      <p><a href="https://www.youtube.com/@mitechjoinery" rel="noopener">YouTube</a><br>
-      <a href="https://www.instagram.com/mitechjoinery/" rel="noopener">Instagram</a><br>
-      <a href="https://www.facebook.com/Woodengatesforsale" rel="noopener">Facebook</a></p>
+      <p class="foot-soc">{social_links("foot-soc-a")}</p>
     </div>
   </div>
   <div class="wrap foot-legal">
@@ -177,7 +223,7 @@ sitemap_urls = "".join(
 # ---- Content-Security-Policy ----
 ph_on = bool(S.get("posthog_key"))
 csp = ("default-src 'self'; script-src 'self'" + (" https://eu-assets.i.posthog.com" if ph_on else "") +
-       "; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'" +
+       "; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self'" +
        (" https://eu.i.posthog.com https://eu-assets.i.posthog.com" if ph_on else "") +
        "; frame-ancestors 'none'; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests")
 

@@ -5,16 +5,11 @@
  "schema": [{"@context": "https://schema.org", "@type": "WebSite", "name": "Mitech Electric Gates", "url": "https://mitechelectricgates.co.uk/", "inLanguage": "en-GB", "publisher": {"@id": "https://mitechelectricgates.co.uk/#business"}}]}
 -->
 <section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <h1>Electric gates, made and fitted by one team.</h1>
-      <p class="lead">We design, make, fit and automate gates for homes across Derbyshire, Nottingham and South Yorkshire. Family run in Denby since 1989.</p>
-      <div class="hero-actions">
-        <a class="btn btn-teal" href="/contact">Get a free quote</a>
-        <a class="btn btn-line" href="tel:+441773570577">Call 01773 570577</a>
-      </div>
-    </div>
-    <div class="hero-drawing">
+  <div class="wrap-wide hero-grid">
+    <div class="hero-copy">
+      <h1>Electric gates in Derby and Nottingham</h1>
+      <p class="lead"><strong>Made and fitted by one team since 1989.</strong> We design, make, fit and automate gates for homes across Derbyshire, Nottinghamshire and South Yorkshire, from our workshop in Denby.</p>
+      <div class="hero-drawing">
       <svg class="gate-svg" viewBox="0 0 640 400" role="img" aria-labelledby="gate-t gate-d">
         <title id="gate-t">Drawing of a pair of wooden swan neck gates opening</title>
         <desc id="gate-d">A workshop drawing of a pair of solid boarded swan neck gates between two posts. The gates swing open on their motors.</desc>
@@ -54,7 +49,27 @@
         <path class="arc" d="M318 186Q250 132 184 186M322 186Q390 132 456 186"/>
         <text class="note late" x="320" y="372" text-anchor="middle">Pair of solid boarded swan neck gates, with arm motors</text>
       </svg>
+      </div>
     </div>
+    <form class="hero-form quote-form" novalidate aria-labelledby="hf-h">
+      <h2 id="hf-h">Get a free quote</h2>
+      <p class="hf-sub">Tell us a little. We'll call you back.</p>
+      <label for="hf-name">Your name</label><input id="hf-name" name="name" autocomplete="name" required>
+      <label for="hf-phone">Phone</label><input id="hf-phone" name="phone" type="tel" autocomplete="tel" required>
+      <label for="hf-postcode">Postcode</label><input id="hf-postcode" name="postcode" autocomplete="postal-code">
+      <label for="hf-want">What do you need?</label>
+      <select id="hf-want" name="want">
+        <option>New electric gates</option>
+        <option>Automate my existing gate</option>
+        <option>Gates only, no motors</option>
+        <option>Service or repair of a gate we fitted</option>
+        <option selected>Not sure yet</option>
+      </select>
+      <div class="trap" aria-hidden="true"><label for="hf-website">Leave this empty</label><input id="hf-website" name="website" tabindex="-1" autocomplete="off"></div>
+      <p class="form-msg" role="status" tabindex="-1" hidden></p>
+      <button class="btn btn-teal" type="submit">Get my free quote</button>
+      <p class="hf-call">Or call <a href="tel:+441773570577">01773 570577</a></p>
+    </form>
   </div>
 </section>
 
@@ -70,12 +85,16 @@
   </div>
 </section>
 
+{{REVIEWS}}
+
 <div class="wrap short-band">
   <aside class="in-short" aria-labelledby="short-h">
     <h2 id="short-h">In short</h2>
     <p>Mitech Electric Gates designs, builds, fits and automates electric gates for homes around Derby, Nottingham, Chesterfield, Sheffield and Leicester. The same team makes the gate and fits the motors, so the gate is built to suit its automation. Every gate is set up and safety tested before we hand it over.</p>
   </aside>
 </div>
+
+{{VIDEOS}}
 
 <section class="sec">
   <div class="wrap">
@@ -152,10 +171,12 @@
 <section class="sec sec-dark plaque-sec">
   <div class="wrap split">
     <picture><source srcset="/img/logo-premium.webp" type="image/webp"><img class="plaque" src="/img/logo-premium.jpg" alt="Mitech Electric Gates, established 1989" width="900" height="361" loading="lazy"></picture>
-    <figure class="flush">
-      <blockquote class="quote-big">"From start to finish I can not fault Mitech and Robert. Robert came to the house, explained everything and gave some recommendations. Absolutely brilliant service and customer care."</blockquote>
-      <figcaption class="quote-by">Noel G, review on <a href="https://www.yell.com/biz/mitech-joinery-ripley-9816347/" rel="noopener">Yell</a></figcaption>
-    </figure>
+    <div>
+      <h2>A family firm since 1989</h2>
+      <p>Robert Barlow started Mitech in a small workshop in 1989. Today we design, make, fit and automate gates from our own site in Denby, near Ripley.</p>
+      <p>We still make every gate by hand. The same people who make your gate fit the motors, so it is built to work, and built to last.</p>
+      <p><a class="btn btn-teal" href="/contact">Get a free quote</a></p>
+    </div>
   </div>
 </section>
 
