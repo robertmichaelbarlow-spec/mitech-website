@@ -192,10 +192,11 @@
   ],
   "before_after": [
     {
-      "before": "/img/before-after/solid-boarded-serpentine-gates-before.webp",
-      "after": "/img/before-after/solid-boarded-serpentine-gates-after.webp",
-      "caption": "Example pair: real before and after photos coming soon",
-      "placeholder": true
+      "before": "/img/before-after/iroko-new.webp",
+      "after": "/img/before-after/iroko-two-years.webp",
+      "before_label": "New",
+      "after_label": "Two years on",
+      "caption": "Iroko five bar gates, new and two years later. Iroko naturally weathers to a soft silver grey."
     },
     {
       "before": "/img/before-after/wooden-electric-gates-before.webp",
