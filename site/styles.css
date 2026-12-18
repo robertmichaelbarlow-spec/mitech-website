@@ -14,7 +14,7 @@
   --wrap:1180px; --gut:clamp(20px,4vw,40px);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:130px}
 body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img,svg{max-width:100%;display:block}
 a{color:var(--teal-ink);text-underline-offset:.18em;text-decoration-thickness:1px}
@@ -477,3 +477,14 @@ p{margin:0 0 1em;max-width:66ch}
 .yb-txt{display:flex;flex-direction:column;font:900 1.35rem/1.1 var(--display);color:#fff;letter-spacing:-.01em}
 .yb-txt small{font:400 .9rem/1.3 var(--body);color:var(--mist);letter-spacing:0;margin-top:3px}
 .plaque-years{font:700 1.15rem/1.3 var(--display);color:var(--teal);margin-top:-.3em}
+
+/* header stays at the top and shrinks to a slim bar once you scroll (Bob) */
+.masthead{position:sticky;top:0;z-index:30}
+.masthead .bar,.masthead .brand img,.site-nav ul{transition:padding .25s ease,width .25s ease}
+.masthead.is-small .bar{padding-top:6px;padding-bottom:6px}
+.masthead.is-small .brand img{width:clamp(130px,12vw,180px)}
+.masthead.is-small .site-nav ul{padding-top:6px;padding-bottom:6px}
+.masthead.is-small .site-nav ul a{font-size:.95rem}
+@media (max-width:980px){.masthead.is-small .brand img{width:130px}}
+@media (max-width:560px){.masthead.is-small .phone{display:none}}
+@media (prefers-reduced-motion:reduce){.masthead .bar,.masthead .brand img,.site-nav ul{transition:none}}

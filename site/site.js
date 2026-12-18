@@ -101,3 +101,17 @@ document.querySelectorAll("[data-ba]").forEach(function (box) {
   range.addEventListener("input", function () { set(+range.value); });
   box.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") set(50); });
 });
+
+// slim header once the page is scrolled (gap between the two points stops it flickering)
+(function () {
+  var head = document.querySelector(".masthead");
+  if (!head) return;
+  var small = false;
+  function check() {
+    var y = window.scrollY;
+    if (!small && y > 160) { small = true; head.classList.add("is-small"); }
+    else if (small && y < 40) { small = false; head.classList.remove("is-small"); }
+  }
+  window.addEventListener("scroll", check, { passive: true });
+  check();
+})();
