@@ -135,94 +135,6 @@
   "group": "Electric gates"
  },
  {
-  "slug": "hardwood-gates",
-  "name": "Hardwood gates",
-  "title": "Hardwood Gates | Made to Measure in Denby | Mitech",
-  "description": "Hardwood gates made by hand in our Denby workshop since 1989: swan neck, straight top, five bar and more, manual or electric. Free quote: 01773 570577.",
-  "h1": "Hardwood gates",
-  "lead": "Every gate we make is built by hand in our own workshop. These are the styles we make most.",
-  "short": "We make hardwood gates by hand in our workshop in Denby, and have done since 1989. Every gate is made to measure in hardwood, Iroko or Accoya, in the style you choose, and can be manual or electric.",
-  "sections": [
-   [
-    "Timber we use",
-    "Hardwood, Iroko and Accoya. Each has its strengths, and we will help you choose."
-   ],
-   [
-    "Styles",
-    "Swan neck, solid boarded, straight top, arts and crafts, pathway, five bar and entry gates. See the styles below."
-   ],
-   [
-    "Made and fitted by one team",
-    "The people who make your gate also fit it, and fit the motors if you want them."
-   ]
-  ],
-  "faqs": [
-   [
-    "Do you make the gates yourselves?",
-    "Yes. Every timber gate is made in our own workshop in Denby."
-   ],
-   [
-    "Can I see a gate before I buy?",
-    "Call us on 01773 570577 and we will talk about seeing our work."
-   ],
-   [
-    "Do you fit outside Derbyshire?",
-    "We fit across Derbyshire, Nottinghamshire, South Yorkshire and Leicestershire. Call to check your area."
-   ]
-  ],
-  "related": [
-   "accoya-gates",
-   "hardwood-automatic-gates",
-   "purpose-made-wooden-gates"
-  ],
-  "show_grid": true,
-  "group": "Timber gates made in our workshop",
-  "hub": true
- },
- {
-  "slug": "purpose-made-wooden-gates",
-  "name": "Purpose made wooden gates",
-  "title": "Purpose Made Wooden Gates | Made to Measure | Mitech",
-  "description": "Wooden gates purpose made for your opening in our Denby workshop since 1989. Any style, any size, manual or electric. Free quote: 01773 570577.",
-  "h1": "Purpose made wooden gates",
-  "lead": "Gates drawn and made for your opening, not cut down from a stock size.",
-  "short": "A purpose made gate is drawn and built for one opening. We measure your posts or pillars, draw the gate to suit your home, and make it in our own workshop. Every gate can be manual or electric.",
-  "sections": [
-   [
-    "Drawn for your opening",
-    "We measure on site, then draw the gate with you: height, shape, boarding and any details like panels or a radius top."
-   ],
-   [
-    "Made by hand",
-    "We have made gates in our own workshop since 1989. Joints are cut properly and glued, so the gate stays square."
-   ],
-   [
-    "Ready for a motor",
-    "Even if you want a manual gate now, we can build it ready for a motor later."
-   ]
-  ],
-  "faqs": [
-   [
-    "Do you make gates to any size?",
-    "Yes. Every gate we make is built to the sizes we measure on site."
-   ],
-   [
-    "How long does a purpose made gate take?",
-    "It depends on the gate and the time of year. We will give you a date when we quote."
-   ],
-   [
-    "Can I have a matching side gate?",
-    "Yes. We often make a matching pedestrian gate to go with a pair of driveway gates."
-   ]
-  ],
-  "related": [
-   "hardwood-gates",
-   "entry-gates",
-   "straight-top-gates"
-  ],
-  "group": "Timber gates made in our workshop"
- },
- {
   "slug": "solid-boarded-serpentine-gates",
   "name": "Solid boarded serpentine gates",
   "title": "Solid Boarded Serpentine Gates | Swan Neck | Mitech",
@@ -304,106 +216,8 @@
     "alt": "Oiled Iroko solid boarded serpentine gates in front of a stone cottage",
     "finish": "Iroko, oiled"
    }
-  ]
- },
- {
-  "slug": "straight-top-gates",
-  "name": "Straight top solid boarded gates",
-  "title": "Straight Top Solid Boarded Gates | Wooden Gates | Mitech",
-  "description": "Straight top solid boarded wooden gates for privacy, made to measure in our Denby workshop in Accoya (stained or painted) or oiled Iroko, manual or electric. Free quote: 01773 570577.",
-  "h1": "Straight top solid boarded gates",
-  "lead": "Close boarded for privacy, with a simple level top that suits both period and modern homes.",
-  "short": "A straight top solid boarded gate has close boards with no gaps and a level top rail. It is simple, smart and private. We make them to measure in Accoya, stained or painted, or in oiled Iroko, and can fit motors.",
-  "sections": [
-   [
-    "A clean look",
-    "The level top suits walls and fences with a straight line, and modern houses."
-   ],
-   [
-    "Fully private",
-    "Close boards with no gaps, so you cannot see through. An open top is possible too if you want more light."
-   ],
-   [
-    "Manual or electric",
-    "We build every gate strong enough to take a motor, now or later."
-   ]
   ],
-  "faqs": [
-   [
-    "Straight top or swan neck?",
-    "It is down to taste and your house. We can draw both so you can compare."
-   ],
-   [
-    "How tall can you make them?",
-    "We make them to the height you want, within the planning rules for your property."
-   ],
-   [
-    "Can I add a matching side gate?",
-    "Yes. We often make a matching pedestrian gate."
-   ]
-  ],
-  "related": [
-   "solid-boarded-serpentine-gates",
-   "contemporary-gates",
-   "entry-gates"
-  ],
-  "group": "Timber gates made in our workshop",
-  "gallery_title": "Stained finish",
-  "gallery": [
-   {
-    "src": "/img/gallery/stb-stained-1.webp",
-    "alt": "Stained Accoya straight top solid boarded gates with braces, between brick pillars",
-    "finish": "Accoya, stained"
-   },
-   {
-    "src": "/img/gallery/stb-stained-2.webp",
-    "alt": "Stained Accoya straight top solid boarded gates between lit brick pillars",
-    "finish": "Accoya, stained"
-   }
-  ]
- },
- {
-  "slug": "arts-craft-gates",
-  "name": "Arts and crafts gates",
-  "title": "Arts and Crafts Gates | Wooden Driveway Gates | Mitech",
-  "description": "Arts and crafts style wooden gates with trellis or spindle tops, made by hand in Denby, manual or electric. Free quote: 01773 570577.",
-  "h1": "Arts and crafts gates",
-  "lead": "Traditional gates with detail: trellis or spindle tops, braces and shaped rails.",
-  "short": "Arts and crafts gates are traditional timber gates with decorative detail, such as a trellis or spindle top and visible bracing. They suit period homes. We make them by hand to measure and can fit motors.",
-  "sections": [
-   [
-    "Detail that lasts",
-    "Trellis, spindles and shaped rails are cut and joined by hand, so they stay tight for years."
-   ],
-   [
-    "Suits period homes",
-    "This style sits well with brick pillars and older houses."
-   ],
-   [
-    "Manual or electric",
-    "We build the frame to carry a motor if you want one."
-   ]
-  ],
-  "faqs": [
-   [
-    "Can an arts and crafts gate be automated?",
-    "Yes. We build the frame strong enough for the motor and fit it ourselves."
-   ],
-   [
-    "Can you match an old gate?",
-    "Often, yes. Send us photos and we will tell you."
-   ],
-   [
-    "Which timber do you use?",
-    "Hardwood, Iroko or Accoya. We will talk you through the choice."
-   ]
-  ],
-  "related": [
-   "solid-boarded-serpentine-gates",
-   "purpose-made-wooden-gates",
-   "hardwood-gates"
-  ],
-  "group": "Timber gates made in our workshop"
+  "design": true
  },
  {
   "slug": "pathway-style-gates",
@@ -497,7 +311,239 @@
     "alt": "Oiled Iroko Classic Pathways gates with braces",
     "finish": "Iroko, oiled"
    }
-  ]
+  ],
+  "design": true
+ },
+ {
+  "slug": "straight-top-gates",
+  "name": "Straight top solid boarded gates",
+  "title": "Straight Top Solid Boarded Gates | Wooden Gates | Mitech",
+  "description": "Straight top solid boarded wooden gates for privacy, made to measure in our Denby workshop in Accoya (stained or painted) or oiled Iroko, manual or electric. Free quote: 01773 570577.",
+  "h1": "Straight top solid boarded gates",
+  "lead": "Close boarded for privacy, with a simple level top that suits both period and modern homes.",
+  "short": "A straight top solid boarded gate has close boards with no gaps and a level top rail. It is simple, smart and private. We make them to measure in Accoya, stained or painted, or in oiled Iroko, and can fit motors.",
+  "sections": [
+   [
+    "A clean look",
+    "The level top suits walls and fences with a straight line, and modern houses."
+   ],
+   [
+    "Fully private",
+    "Close boards with no gaps, so you cannot see through. An open top is possible too if you want more light."
+   ],
+   [
+    "Manual or electric",
+    "We build every gate strong enough to take a motor, now or later."
+   ]
+  ],
+  "faqs": [
+   [
+    "Straight top or swan neck?",
+    "It is down to taste and your house. We can draw both so you can compare."
+   ],
+   [
+    "How tall can you make them?",
+    "We make them to the height you want, within the planning rules for your property."
+   ],
+   [
+    "Can I add a matching side gate?",
+    "Yes. We often make a matching pedestrian gate."
+   ]
+  ],
+  "related": [
+   "solid-boarded-serpentine-gates",
+   "contemporary-gates",
+   "entry-gates"
+  ],
+  "group": "Timber gates made in our workshop",
+  "gallery_title": "Stained finish",
+  "gallery": [
+   {
+    "src": "/img/gallery/stb-stained-1.webp",
+    "alt": "Stained Accoya straight top solid boarded gates with braces, between brick pillars",
+    "finish": "Accoya, stained"
+   },
+   {
+    "src": "/img/gallery/stb-stained-2.webp",
+    "alt": "Stained Accoya straight top solid boarded gates between lit brick pillars",
+    "finish": "Accoya, stained"
+   }
+  ],
+  "design": true
+ },
+ {
+  "slug": "wooden-five-bar-gates",
+  "name": "Barred and five bar gates",
+  "title": "Wooden Five Bar Gates | Manual & Electric | Mitech",
+  "description": "Wooden five bar gates made to measure in Denby, for driveways and country homes, manual or electric. Free quote: 01773 570577.",
+  "h1": "Wooden five bar gates",
+  "lead": "The classic country gate, made properly in timber, for driveways and paddocks.",
+  "short": "A five bar gate has five horizontal rails with a diagonal brace. It is the classic country look. We make them to measure in timber, and can fit motors so they open from your car.",
+  "sections": [
+   [
+    "A classic look",
+    "Five bar gates suit country homes, farmhouses and long drives."
+   ],
+   [
+    "Built to last",
+    "We make them with proper joints and good timber, not thin softwood."
+   ],
+   [
+    "Electric if you want",
+    "Five bar gates can be automated. We build them stiff enough for a motor."
+   ]
+  ],
+  "faqs": [
+   [
+    "Can a five bar gate be electric?",
+    "Yes. We build the gate to carry the motor and fit it ourselves."
+   ],
+   [
+    "Do you make wide five bar gates?",
+    "Yes. Very wide openings may suit a pair rather than one gate. We will advise."
+   ],
+   [
+    "Are five bar gates safe with motors?",
+    "Yes, when they are fitted and tested to the UK rules. We check the gaps and fit safety devices."
+   ]
+  ],
+  "related": [
+   "wooden-electric-gates",
+   "hardwood-gates",
+   "straight-top-gates"
+  ],
+  "group": "Timber gates made in our workshop",
+  "design": true
+ },
+ {
+  "slug": "hardwood-gates",
+  "name": "Hardwood gates",
+  "title": "Hardwood Gates | Made to Measure in Denby | Mitech",
+  "description": "Hardwood gates made by hand in our Denby workshop since 1989: swan neck, straight top, five bar and more, manual or electric. Free quote: 01773 570577.",
+  "h1": "Hardwood gates",
+  "lead": "Every gate we make is built by hand in our own workshop. These are the styles we make most.",
+  "short": "We make hardwood gates by hand in our workshop in Denby, and have done since 1989. Every gate is made to measure in hardwood, Iroko or Accoya, in the style you choose, and can be manual or electric.",
+  "sections": [
+   [
+    "Timber we use",
+    "Hardwood, Iroko and Accoya. Each has its strengths, and we will help you choose."
+   ],
+   [
+    "Styles",
+    "Swan neck, solid boarded, straight top, arts and crafts, pathway, five bar and entry gates. See the styles below."
+   ],
+   [
+    "Made and fitted by one team",
+    "The people who make your gate also fit it, and fit the motors if you want them."
+   ]
+  ],
+  "faqs": [
+   [
+    "Do you make the gates yourselves?",
+    "Yes. Every timber gate is made in our own workshop in Denby."
+   ],
+   [
+    "Can I see a gate before I buy?",
+    "Call us on 01773 570577 and we will talk about seeing our work."
+   ],
+   [
+    "Do you fit outside Derbyshire?",
+    "We fit across Derbyshire, Nottinghamshire, South Yorkshire and Leicestershire. Call to check your area."
+   ]
+  ],
+  "related": [
+   "accoya-gates",
+   "hardwood-automatic-gates",
+   "purpose-made-wooden-gates"
+  ],
+  "show_grid": true,
+  "group": "Timber gates made in our workshop"
+ },
+ {
+  "slug": "purpose-made-wooden-gates",
+  "name": "Purpose made wooden gates",
+  "title": "Purpose Made Wooden Gates | Made to Measure | Mitech",
+  "description": "Wooden gates purpose made for your opening in our Denby workshop since 1989. Any style, any size, manual or electric. Free quote: 01773 570577.",
+  "h1": "Purpose made wooden gates",
+  "lead": "Gates drawn and made for your opening, not cut down from a stock size.",
+  "short": "A purpose made gate is drawn and built for one opening. We measure your posts or pillars, draw the gate to suit your home, and make it in our own workshop. Every gate can be manual or electric.",
+  "sections": [
+   [
+    "Drawn for your opening",
+    "We measure on site, then draw the gate with you: height, shape, boarding and any details like panels or a radius top."
+   ],
+   [
+    "Made by hand",
+    "We have made gates in our own workshop since 1989. Joints are cut properly and glued, so the gate stays square."
+   ],
+   [
+    "Ready for a motor",
+    "Even if you want a manual gate now, we can build it ready for a motor later."
+   ]
+  ],
+  "faqs": [
+   [
+    "Do you make gates to any size?",
+    "Yes. Every gate we make is built to the sizes we measure on site."
+   ],
+   [
+    "How long does a purpose made gate take?",
+    "It depends on the gate and the time of year. We will give you a date when we quote."
+   ],
+   [
+    "Can I have a matching side gate?",
+    "Yes. We often make a matching pedestrian gate to go with a pair of driveway gates."
+   ]
+  ],
+  "related": [
+   "hardwood-gates",
+   "entry-gates",
+   "straight-top-gates"
+  ],
+  "group": "Timber gates made in our workshop"
+ },
+ {
+  "slug": "arts-craft-gates",
+  "name": "Arts and crafts gates",
+  "title": "Arts and Crafts Gates | Wooden Driveway Gates | Mitech",
+  "description": "Arts and crafts style wooden gates with trellis or spindle tops, made by hand in Denby, manual or electric. Free quote: 01773 570577.",
+  "h1": "Arts and crafts gates",
+  "lead": "Traditional gates with detail: trellis or spindle tops, braces and shaped rails.",
+  "short": "Arts and crafts gates are traditional timber gates with decorative detail, such as a trellis or spindle top and visible bracing. They suit period homes. We make them by hand to measure and can fit motors.",
+  "sections": [
+   [
+    "Detail that lasts",
+    "Trellis, spindles and shaped rails are cut and joined by hand, so they stay tight for years."
+   ],
+   [
+    "Suits period homes",
+    "This style sits well with brick pillars and older houses."
+   ],
+   [
+    "Manual or electric",
+    "We build the frame to carry a motor if you want one."
+   ]
+  ],
+  "faqs": [
+   [
+    "Can an arts and crafts gate be automated?",
+    "Yes. We build the frame strong enough for the motor and fit it ourselves."
+   ],
+   [
+    "Can you match an old gate?",
+    "Often, yes. Send us photos and we will tell you."
+   ],
+   [
+    "Which timber do you use?",
+    "Hardwood, Iroko or Accoya. We will talk you through the choice."
+   ]
+  ],
+  "related": [
+   "solid-boarded-serpentine-gates",
+   "purpose-made-wooden-gates",
+   "hardwood-gates"
+  ],
+  "group": "Timber gates made in our workshop"
  },
  {
   "slug": "entry-gates",
@@ -538,49 +584,6 @@
   "related": [
    "pathway-style-gates",
    "purpose-made-wooden-gates",
-   "straight-top-gates"
-  ],
-  "group": "Timber gates made in our workshop"
- },
- {
-  "slug": "wooden-five-bar-gates",
-  "name": "Wooden five bar gates",
-  "title": "Wooden Five Bar Gates | Manual & Electric | Mitech",
-  "description": "Wooden five bar gates made to measure in Denby, for driveways and country homes, manual or electric. Free quote: 01773 570577.",
-  "h1": "Wooden five bar gates",
-  "lead": "The classic country gate, made properly in timber, for driveways and paddocks.",
-  "short": "A five bar gate has five horizontal rails with a diagonal brace. It is the classic country look. We make them to measure in timber, and can fit motors so they open from your car.",
-  "sections": [
-   [
-    "A classic look",
-    "Five bar gates suit country homes, farmhouses and long drives."
-   ],
-   [
-    "Built to last",
-    "We make them with proper joints and good timber, not thin softwood."
-   ],
-   [
-    "Electric if you want",
-    "Five bar gates can be automated. We build them stiff enough for a motor."
-   ]
-  ],
-  "faqs": [
-   [
-    "Can a five bar gate be electric?",
-    "Yes. We build the gate to carry the motor and fit it ourselves."
-   ],
-   [
-    "Do you make wide five bar gates?",
-    "Yes. Very wide openings may suit a pair rather than one gate. We will advise."
-   ],
-   [
-    "Are five bar gates safe with motors?",
-    "Yes, when they are fitted and tested to the UK rules. We check the gaps and fit safety devices."
-   ]
-  ],
-  "related": [
-   "wooden-electric-gates",
-   "hardwood-gates",
    "straight-top-gates"
   ],
   "group": "Timber gates made in our workshop"

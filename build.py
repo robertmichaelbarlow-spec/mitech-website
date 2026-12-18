@@ -74,8 +74,12 @@ def gate_types(exclude=None):
         gid = "gt-" + re.sub(r"[^a-z]+", "-", g.lower()).strip("-")
         sel = "true" if n == 0 else "false"
         tabs.append(f'''<button class="gt-tab" type="button" role="tab" id="{gid}-tab" aria-controls="{gid}" aria-selected="{sel}"><span>{esc(SHORT.get(g, g))}</span><small>{len(cs)} styles</small></button>''')
-        grid = "gt-grid" + (" gt-3" if len(cs) == 3 else "")
-        panels.append(f'''<div class="gt-panel" role="tabpanel" id="{gid}" aria-labelledby="{gid}-tab"><h3 class="gt-h">{esc(g)}</h3><div class="{grid}">{"".join(gt_tile(c) for c in cs)}</div></div>''')
+        des, more = [c for c in cs if c.get("design")], [c for c in cs if not c.get("design")]
+        def grid(xs):
+            return f'''<div class="gt-grid{" gt-3" if len(xs) % 3 == 0 and len(xs) % 4 else ""}">{"".join(gt_tile(c) for c in xs)}</div>'''
+        body = (f'''<p class="gt-sub">Our designs</p>{grid(des)}<p class="gt-sub">More in timber</p>{grid(more)}'''
+                if des and more else grid(cs))
+        panels.append(f'''<div class="gt-panel" role="tabpanel" id="{gid}" aria-labelledby="{gid}-tab"><h3 class="gt-h">{esc(g)}</h3>{body}</div>''')
     return f'''<div class="gt-tabs" data-tabs><div class="gt-tablist" role="tablist" aria-label="Gate types">{"".join(tabs)}</div>{"".join(panels)}</div>'''
 
 LOGOS = {  # from Bob's supplier sheet (Dec 2026); name, file, size in px
@@ -83,7 +87,7 @@ LOGOS = {  # from Bob's supplier sheet (Dec 2026); name, file, size in px
     "bft": ("BFT", 101, 77), "came": ("CAME", 195, 57), "roger": ("Roger Technology", 196, 77), "daitem": ("Daitem", 164, 75),
     "videx": ("Videx", 203, 43), "aso": ("ASO Safety Solutions", 191, 73), "tricoya": ("Tricoya", 245, 93)}
 
-def brands_block():
+def brands_block(extra=""):
     """Brands we stand behind (Bob): what we fit every day, big; brands we trust for repairs and upgrades, smaller.
     Never implies we fit the second row as standard."""
     def logo(k):
@@ -98,7 +102,7 @@ def brands_block():
 <ul class="logo-row logo-main">{main}</ul>
 <p class="brands-std">Members of the <b>DHF</b> (Door &amp; Hardware Federation) and <b>Safety Assured</b>.</p>
 <h3 class="brands-h3">Other brands we trust and work with, on repairs and motor upgrades</h3>
-<ul class="logo-row logo-trust">{trust}</ul>
+<ul class="logo-row logo-trust">{trust}</ul>{extra}
 </div></section>'''
 
 def before_after():
@@ -175,6 +179,11 @@ def layout(meta, body, route):
     if "{{VIDEOS}}" in body:
         meta = dict(meta, schema=meta.get("schema", []) + video_schema())
     body = body.replace("{{YEARS}}", str(YEARS))
+    m = re.search(r'<!--SHORT-->(.*?)<!--/SHORT-->', body, re.S)  # In short sits inside the brands band (Bob: "lonely" on its own strip)
+    short = m.group(1) if m else ""
+    if m:
+        body = body.replace(m.group(0), "")
+    body = body.replace("{{BRANDS}}", brands_block(short))
     body = body.replace("{{GATE_TYPES}}", gate_types()).replace("{{BEFORE_AFTER}}", before_after()).replace("{{BRANDS}}", brands_block()).replace("{{REVIEWS}}", reviews_block()).replace("{{VIDEOS}}", videos_block())
     schema = [BUSINESS] + meta.get("schema", [])
     faqs = re.findall(r"<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>", body, re.S)

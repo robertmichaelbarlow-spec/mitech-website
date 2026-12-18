@@ -850,3 +850,25 @@ p{margin:0 0 1em;max-width:66ch}
 .gt-sec #gt-electric-gates{border-color:rgba(72,184,193,.3);background:radial-gradient(120% 90% at 50% 0%,rgba(72,184,193,.14),transparent 70%),rgba(15,30,34,.3)}
 #gt-electric-gates-tab[aria-selected="false"]{color:#0b3b3f;border-color:#6cc3ca;background:linear-gradient(180deg,#e6f7f8,#b9e4e8 55%,#93d3d9);box-shadow:0 4px 0 #3f9aa2,0 10px 20px rgba(0,0,0,.35)}
 #gt-electric-gates-tab[aria-selected="false"] small{color:#1d5f65}
+.trap-svg2 .safe-ring{fill:none;stroke:var(--teal);stroke-width:4;opacity:.75;transform-box:fill-box;transform-origin:center;animation:trapPulse 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.trap-svg2 .safe-ring{animation:none}}
+
+/* ---- Bob's review 18 Dec pm ---- */
+/* all three group buttons the same width */
+.gt-tablist{display:grid;grid-template-columns:repeat(3,minmax(0,300px));justify-content:center}
+.gt-tab{min-width:0;width:100%}
+@media (max-width:700px){.gt-tablist{grid-template-columns:1fr}}
+.gt-sub{margin:0 0 12px;font:800 .8rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#ffd58a;display:flex;align-items:center;gap:12px}
+.gt-sub::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,181,71,.45),transparent)}
+.gt-grid+.gt-sub{margin-top:22px}
+/* intro band: no teal smudge behind the key words */
+.intro-in .hl{background:none;padding:0;color:var(--teal-ink)}
+/* In short: part of the brands band, not a lonely strip */
+.brands{border-bottom:0}
+.brands .short-band{padding:clamp(30px,4vw,44px) 0 0}
+.short-band .in-short{max-width:64rem;margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:6px 26px;align-items:center;border:0;border-radius:14px;padding:26px 32px;
+  background:linear-gradient(135deg,#f2fafb,#e6f4f5);box-shadow:inset 0 0 0 1px rgba(21,131,139,.18),0 14px 34px rgba(25,43,59,.08)}
+.short-band .in-short h2{grid-row:span 2;margin:0;padding:14px 18px;border-radius:10px;color:#fff;font:900 1.15rem/1.1 var(--display);text-align:center;
+  background:linear-gradient(180deg,#22a0a9,#15838b 55%,#0f6f76);box-shadow:0 4px 0 #0b5459,0 10px 20px rgba(21,131,139,.3)}
+.short-band .in-short p{max-width:none}
+@media (max-width:640px){.short-band .in-short{grid-template-columns:1fr}.short-band .in-short h2{justify-self:start}}

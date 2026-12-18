@@ -16,7 +16,8 @@ def drop_dot(m):
         if 420 < min(xs) and max(xs) < 520 and max(ys) < 100:
             continue
         keep.append(p)
-    return f'<path fill="{m.group(1)}" d="{"".join(keep)}"'
+    # white letters get a brushed-silver fill so the bevel light and shade show on them (Bob: "you lose the 3D on the M and the I")
+    return f'<path fill="url(#silver)" d="{"".join(keep)}"'
 src = re.sub(r'<path fill="(#ffffff)" d="([^"]+)"', drop_dot, src, count=1)
 
 CX, CY, R = 467.5, 46, 41   # orb made a little bigger (Bob, 18 Dec 2026)
@@ -44,6 +45,9 @@ defs = f'''<defs>
 <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="sh"/><feOffset in="sh" dx="5" dy="10" result="so"/>
 <feComponentTransfer in="so" result="sd"><feFuncA type="linear" slope=".6"/></feComponentTransfer>
 <feMerge><feMergeNode in="sd"/><feMergeNode in="td"/><feMergeNode in="lit"/></feMerge></filter>
+<linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#eef2f4"/><stop offset=".5" stop-color="#d3dbdf"/><stop offset=".62" stop-color="#f4f7f8"/><stop offset="1" stop-color="#a9b6bd"/>
+</linearGradient>
 <radialGradient id="orb" cx="38%" cy="34%" r="70%">
 <stop offset="0" stop-color="#ffffff"/><stop offset=".45" class="tone" stop-color="#ffffff"/><stop offset="1" stop-color="#1f6f76"/>
 </radialGradient>
