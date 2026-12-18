@@ -890,3 +890,17 @@ p{margin:0 0 1em;max-width:66ch}
   box-shadow:inset 0 1px 0 rgba(21,131,139,.25),inset 0 -1px 0 rgba(21,131,139,.25)}
 .wwd-sec .ways{gap:18px;border-top:0}
 .wwd-sec .way{background:#fff;border-radius:12px;padding:26px 28px;border-top:3px solid var(--teal);box-shadow:0 14px 32px rgba(25,43,59,.1)}
+/* How a job runs: Bob's six steps */
+.steps.steps-6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.steps-6 li{padding-right:18px}
+@media (max-width:1200px) and (min-width:901px){.steps.steps-6{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:34px}.steps-6 li:nth-child(3)::after{display:none}}
+@media (max-width:900px){.steps.steps-6{grid-template-columns:1fr}}
+/* Bob: real wood grain on Timber, real brushed aluminium on Aluminium and modern */
+#gt-timber-gates-made-in-our-workshop-tab{background:linear-gradient(180deg,rgba(255,240,210,.25),rgba(0,0,0,0) 45%,rgba(60,30,0,.18)),url(/img/wood-grain.svg) center/cover;color:#2e1a04;border-color:#9c6224;text-shadow:0 1px 0 rgba(255,225,170,.6)}
+#gt-timber-gates-made-in-our-workshop-tab small{color:#4d2e0c}
+#gt-timber-gates-made-in-our-workshop-tab[aria-selected="true"]{background:linear-gradient(180deg,rgba(255,200,120,.12),rgba(60,25,0,.35)),url(/img/wood-grain.svg) center/cover;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+#gt-timber-gates-made-in-our-workshop-tab[aria-selected="true"] small{color:#ffe6bf}
+#gt-aluminium-gates-modern-gates-and-fitting-tab{background:url(/img/brushed-alu.svg) center/cover;color:#1c2328;border-color:#8e989e;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+#gt-aluminium-gates-modern-gates-and-fitting-tab[aria-selected="true"]{background:linear-gradient(180deg,rgba(30,36,40,.55),rgba(10,12,14,.75)),url(/img/brushed-alu.svg) center/cover;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.cad-card{background:#dde6ec;box-shadow:0 24px 50px rgba(0,0,0,.45),0 0 0 1px rgba(72,184,193,.4),inset 0 0 0 1px rgba(255,255,255,.4)}
+.cad-card img{border-radius:4px;box-shadow:0 0 0 1px rgba(25,43,59,.15)}
