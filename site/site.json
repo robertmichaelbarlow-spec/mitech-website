@@ -1,0 +1,43 @@
+{
+  "name": "Mitech Electric Gates",
+  "domain": "mitechelectricgates.co.uk",
+  "phone": "01773 278782",
+  "phone_intl": "+441773278782",
+  "email": "robert@mitechjoinery.co.uk",
+  "hours": "Monday to Friday, 7:30am to 4:30pm",
+  "street": "The Unit, Mount Pleasant, Derby Road, Denby",
+  "town": "Ripley",
+  "county": "Derbyshire",
+  "postcode": "DE5 8NN",
+  "company": "Mitech Joinery Limited",
+  "company_no": "07968761",
+  "registered_office": "51 St John Street, Ashbourne, Derbyshire, DE6 1GP",
+  "founded": "1989",
+  "areas": ["Derby", "Nottingham", "Chesterfield", "Sheffield", "Leicester"],
+  "same_as": [
+    "https://www.youtube.com/@mitechjoinery",
+    "https://www.instagram.com/mitechjoinery/",
+    "https://www.facebook.com/Woodengatesforsale",
+    "https://www.yell.com/biz/mitech-joinery-ripley-9816347/"
+  ],
+  "posthog_key": "",
+  "nav": [
+    ["/electric-gates", "Electric gates"],
+    ["/hardwood-gates", "Gates we make"],
+    ["/gate-safety", "Gate safety"],
+    ["/our-work", "Our work"],
+    ["/about", "About"]
+  ],
+  "old_pages": [
+    "/", "/electric-gates", "/electric-sliding-gates", "/hardwood-automatic-gates", "/wooden-electric-gates",
+    "/hardwood-gates", "/purpose-made-wooden-gates", "/accoya-gates", "/aluminium-gates", "/aluminium-gates-nottingham",
+    "/contemporary-gates", "/straight-top-gates", "/solid-boarded-serpentine-gates", "/arts-craft-gates",
+    "/pathway-style-gates", "/entry-gates", "/wooden-five-bar-gates", "/fitting-and-delivery", "/our-work", "/blog",
+    "/post/automation-gates-on-a-grade-two-listed-sheffield-home", "/contact"
+  ],
+  "new_pages": [
+    "/gate-automation", "/gate-safety", "/iroko-gates", "/automate-my-gate", "/about",
+    "/electric-gates-derby", "/electric-gates-nottingham", "/electric-gates-chesterfield",
+    "/electric-gates-sheffield", "/electric-gates-leicester", "/privacy"
+  ]
+}

@@ -1,0 +1,13 @@
+# Mitech Electric Gates website (mitechelectricgates.co.uk)
+
+Replaces mitechjoinery.co.uk. Built the same way as the ToolsUp site: one Cloudflare Worker, pages baked in by `build.py`.
+
+- Pages: `site/pages/<name>.html` (a `<!--meta {...} -->` block with title, description and extra schema, then the page). `index.html` is `/`.
+- Shared look: `site/styles.css`, `site/site.js`, fonts in `site/fonts` (self-hosted, OFL), images in `site/img`.
+- Business details, menu and the old-page list: `site/site.json`.
+- Build: `python3 build.py` makes `dist/worker.js`. It warns until every old mitechjoinery.co.uk page has its own matching page.
+- Deploy (from the "Cloudflare" cloud environment): `npx wrangler deploy`. Preview: https://mitech-electric-gates.mitech.workers.dev (kept out of Google).
+- Quote form posts to `/api/quote` and saves to D1 `mitech-gates-site` (tables `quotes` and `quote_photos`, see `schema.sql`). Read: `npx wrangler d1 execute mitech-gates-site --remote --command "select * from quotes order by at desc"`.
+- Visit counting: PostHog EU, memory only (no cookies), with a "Don't count me" note. Switched on by putting the project key in `site.json` `posthog_key`.
+- SEO: title and description per page, canonical, Open Graph, LocalBusiness schema on every page, FAQ schema built from the visible questions, `/sitemap.xml`, `/robots.txt`, `/llms.txt`, "In short" answer boxes.
+- Launch (only with Bob's OK): move mitechelectricgates.co.uk nameservers to Cloudflare, uncomment `routes` in `wrangler.toml`, deploy. Then route mitechjoinery.co.uk to this worker: it sends every old page to the same page name on the new address (301).
