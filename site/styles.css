@@ -470,3 +470,10 @@ p{margin:0 0 1em;max-width:66ch}
 .ba-tag-a{left:12px;background:var(--amber);color:#192b3b}
 .ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .ba:has(.ba-range:focus-visible){outline:3px solid var(--teal);outline-offset:3px}
+
+/* "38 years of gates" badge at the top of the home page */
+.years-badge{display:inline-flex;align-items:center;gap:14px;margin:0 0 22px;padding:8px 20px 8px 8px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(72,184,193,.45);box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.yb-num{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;font:900 1.9rem/1 var(--display);color:#fff;letter-spacing:-.03em;background:radial-gradient(circle at 35% 30%,#5fd0d8,#15838b 60%,#0d5d63);box-shadow:inset 0 2px 3px rgba(255,255,255,.35),inset 0 -3px 6px rgba(0,0,0,.35),0 4px 12px rgba(0,0,0,.4)}
+.yb-txt{display:flex;flex-direction:column;font:900 1.35rem/1.1 var(--display);color:#fff;letter-spacing:-.01em}
+.yb-txt small{font:400 .9rem/1.3 var(--body);color:var(--mist);letter-spacing:0;margin-top:3px}
+.plaque-years{font:700 1.15rem/1.3 var(--display);color:var(--teal);margin-top:-.3em}

@@ -89,6 +89,8 @@ def category_page(c):
                         "image": BASE + "/img/types/" + c["slug"] + ".webp"}]}
     return meta, body
 
+# years of gates, counting 1989 as year one (Bob: "38 years of gates" in Dec 2026)
+YEARS = datetime.date.today().year - int(S["founded"]) + 1
 ORG_ID = BASE + "/#business"
 BUSINESS = {
     "@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": ORG_ID,
@@ -125,6 +127,7 @@ def layout(meta, body, route):
     crumbs = meta.get("crumb")
     if "{{VIDEOS}}" in body:
         meta = dict(meta, schema=meta.get("schema", []) + video_schema())
+    body = body.replace("{{YEARS}}", str(YEARS))
     body = body.replace("{{GATE_TYPES}}", gate_types()).replace("{{BEFORE_AFTER}}", before_after()).replace("{{REVIEWS}}", reviews_block()).replace("{{VIDEOS}}", videos_block())
     schema = [BUSINESS] + meta.get("schema", [])
     faqs = re.findall(r"<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>", body, re.S)
