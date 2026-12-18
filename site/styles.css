@@ -521,7 +521,6 @@ p{margin:0 0 1em;max-width:66ch}
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .gal-item{margin:0;position:relative;border-radius:6px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.16)}
 .gal-item img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.gal-item figcaption{position:absolute;left:12px;top:12px;background:var(--amber);color:#192b3b;font:700 .78rem/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:4px}
 @media (max-width:860px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:480px){.gal{grid-template-columns:1fr}}
 /* lighter shade over the hero photos (Bob: the fade was too much) */
@@ -1037,3 +1036,16 @@ a:not(.btn):hover{text-decoration-color:var(--violet)}
 .ba-dot:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 @media (max-width:700px){.ba-show{padding:0}.ba-arrow{top:auto;bottom:-6px;margin-top:0;width:44px;height:44px}.ba-view{padding-bottom:64px}.ba-dots{position:absolute;left:56px;right:56px;bottom:10px;margin:0}}
 @media (prefers-reduced-motion:reduce){.ba-track{transition:none}}
+
+/* kicker labels above section headings, coloured hero words, timber tags on job photos */
+.kicker{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:800 .78rem/1 var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--teal-ink)}
+.sec-head .kicker,.ba-head .kicker{justify-content:center}
+.kicker::before{content:"";flex:0 0 28px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--amber),var(--violet))}
+.sec-dark .kicker,.ba-sec .kicker,.vs-head .kicker,.plaque-sec .kicker{color:var(--teal)}
+.hero h1 .h1-key{color:var(--teal);text-shadow:0 2px 18px rgba(72,184,193,.35)}
+.hero h1 .h1-place{color:var(--amber)}
+.job-tag{position:absolute;left:12px;bottom:12px;z-index:2;margin:0;padding:6px 10px;border-radius:4px;background:rgba(20,24,28,.78);color:#fff;font:800 .7rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;border-left:3px solid var(--amber);pointer-events:none}
+.gal-item{position:relative}
+.rev-head .kicker{flex:0 0 100%;margin-bottom:-2px}
+.sec-head p.kicker{color:var(--teal-ink);margin-top:0}
+.sec-dark .sec-head p.kicker,.ba-sec .sec-head p.kicker,.plaque-sec p.kicker{color:var(--teal)}

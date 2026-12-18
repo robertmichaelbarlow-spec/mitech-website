@@ -195,13 +195,15 @@
       "before": "/img/ba/alu-slider-before.webp",
       "after": "/img/ba/alu-slider-after.webp",
       "title": "Aluminium slider",
-      "intro_html": "Same house. The tired timber slider out, a new anthracite aluminium slider in."
+      "intro_html": "Same house. The tired timber slider out, a new anthracite aluminium slider in.",
+      "tag": "Aluminium · Anthracite"
     },
     {
       "before": "/img/ba/iroko-pair-before.webp",
       "after": "/img/ba/iroko-pair-after.webp",
       "title": "New Iroko electric gates",
-      "intro_html": "New piers and a muddy opening, then a pair of Iroko oiled, straight top solid boarded electric gates with a keypad."
+      "intro_html": "New piers and a muddy opening, then a pair of Iroko oiled, straight top solid boarded electric gates with a keypad.",
+      "tag": "Iroko · Oiled"
     },
     {
       "before": "/img/before-after/iroko-new.webp",
@@ -209,7 +211,8 @@
       "before_label": "New",
       "after_label": "Two years on",
       "title": "Two years on",
-      "intro_html": "Iroko five bar gates, new and two years on. Iroko weathers to a soft <span class=\"silver\">silver grey</span>."
+      "intro_html": "Iroko five bar gates, new and two years on. Iroko weathers to a soft <span class=\"silver\">silver grey</span>.",
+      "tag": "Iroko · Oiled"
     }
   ],
   "brands": {

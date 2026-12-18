@@ -114,6 +114,19 @@ def brands_block(extra=""):
 <ul class="logo-row logo-trust">{trust}</ul>{extra}
 </div></section>'''
 
+# Small spaced capital label above section headings (Bob, after Innov8): "— REAL JOBS" over "Before and after"
+KICKERS = {"Gates we make and fit": "Our gates", "What our customers say": "Reviews", "Before and after": "Real jobs",
+           "Watch our jobs": "On film", "Brands we stand behind": "Kit we trust", "What we do": "Our services",
+           "How a job runs": "Start to finish", "Gate safety: the rules we work to": "Safety first",
+           "A family firm since 1989": "About us", "Where we work": "Local to you", "Thinking about electric gates?": "Free quote",
+           "All our gate styles": "More styles", "You might also like": "Keep looking", "Three finishes": "Our work", "Our work": "Our work"}
+
+def add_kickers(body):
+    def put(m):
+        k = KICKERS.get(html.unescape(m.group(2)).strip())
+        return f'<p class="kicker">{esc(k)}</p>{m.group(0)}' if k else m.group(0)
+    return re.sub(r'<h2(\s[^>]*)?>([^<]+)</h2>', put, body)
+
 def before_after():
     def head(x):  # optional punchy heading above a pair (intro_html is our own trusted text)
         return f'''<div class="ba-head"><h3>{esc(x["title"])}</h3><p>{x.get("intro_html", "")}</p></div>''' if x.get("title") else ""
@@ -122,7 +135,7 @@ def before_after():
     items = [x for x in S.get("before_after", []) if not x.get("placeholder")]
     n = len(items)
     def slide(i, x):
-        return f'''<figure class="ba-item ba-slide" role="group" aria-roledescription="slide" aria-label="{i + 1} of {n}">{head(x)}<div class="ba" data-ba><img class="ba-before" src="{x["before"]}" alt="{esc(x.get("title", ""))}: {esc(x.get("before_label", "Before"))}" width="1024" height="576" loading="lazy"><img class="ba-after" src="{x["after"]}" alt="{esc(x.get("title", ""))}: {esc(x.get("after_label", "After"))}" width="1024" height="576" loading="lazy"><span class="ba-tag ba-tag-b">{esc(x.get("before_label", "Before"))}</span><span class="ba-tag ba-tag-a">{esc(x.get("after_label", "After"))}</span><span class="ba-line" aria-hidden="true"><span class="ba-knob"></span></span><input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Slide between before and after"></div>{f'<figcaption>{esc(x["caption"])}</figcaption>' if x.get("caption") else ""}</figure>'''
+        return f'''<figure class="ba-item ba-slide" role="group" aria-roledescription="slide" aria-label="{i + 1} of {n}">{head(x)}<div class="ba" data-ba><img class="ba-before" src="{x["before"]}" alt="{esc(x.get("title", ""))}: {esc(x.get("before_label", "Before"))}" width="1024" height="576" loading="lazy"><img class="ba-after" src="{x["after"]}" alt="{esc(x.get("title", ""))}: {esc(x.get("after_label", "After"))}" width="1024" height="576" loading="lazy"><span class="ba-tag ba-tag-b">{esc(x.get("before_label", "Before"))}</span><span class="ba-tag ba-tag-a">{esc(x.get("after_label", "After"))}</span>{f'<span class="job-tag">{esc(x["tag"])}</span>' if x.get("tag") else ""}<span class="ba-line" aria-hidden="true"><span class="ba-knob"></span></span><input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Slide between before and after"></div>{f'<figcaption>{esc(x["caption"])}</figcaption>' if x.get("caption") else ""}</figure>'''
     slides = "".join(slide(i, x) for i, x in enumerate(items))
     nav = ""
     if n > 1:
@@ -136,7 +149,7 @@ def category_page(c):
     rel = "".join(f'''<a class="gt" href="/{r}"><img src="/img/types/{r}.webp" alt="{esc(CAT_BY[r]["name"])}" width="384" height="288" loading="lazy"><span>{esc(CAT_BY[r]["name"])}</span></a>''' for r in c["related"])
     gallery = ""
     if c.get("gallery"):
-        figs = "".join(f'''<figure class="gal-item"><img src="{g["src"]}" alt="{esc(g["alt"])}" width="800" height="600" loading="lazy"><figcaption>{esc(g["finish"])}</figcaption></figure>''' for g in c["gallery"])
+        figs = "".join(f'''<figure class="gal-item"><img src="{g["src"]}" alt="{esc(g["alt"])}" width="800" height="600" loading="lazy"><figcaption class="job-tag">{esc(" · ".join(w.strip() for w in g["finish"].split(",")))}</figcaption></figure>''' for g in c["gallery"])
         gallery = f'''<section class="sec sec-white"><div class="wrap"><div class="sec-head"><h2>{esc(c.get("gallery_title", "Our work"))}</h2></div><div class="gal">{figs}</div></div></section>'''
     grid = f'''<section class="sec sec-white"><div class="wrap"><div class="sec-head"><h2>All our gate styles</h2></div>{gate_types(c["slug"])}</div></section>''' if c.get("show_grid") else ""
     body = f'''<section class="hero-sub cat-hero"><div class="wrap cat-hero-grid"><div>
@@ -204,6 +217,7 @@ def layout(meta, body, route):
         body = body.replace(m.group(0), "")
     body = body.replace("{{BRANDS}}", brands_block(short))
     body = body.replace("{{GATE_TYPES}}", gate_types()).replace("{{BEFORE_AFTER}}", before_after()).replace("{{BRANDS}}", brands_block()).replace("{{REVIEWS_SIDE}}", reviews_side()).replace("{{REVIEWS}}", reviews_block()).replace("{{VIDEOS}}", videos_block())
+    body = add_kickers(body)
     schema = [BUSINESS] + meta.get("schema", [])
     faqs = re.findall(r"<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>", body, re.S)
     if faqs:  # FAQ markup always matches the questions shown on the page
