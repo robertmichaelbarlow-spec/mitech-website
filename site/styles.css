@@ -443,3 +443,11 @@ p{margin:0 0 1em;max-width:66ch}
 /* Inter headings: tighter, heavier */
 .gt span{letter-spacing:0}
 .stars{color:var(--amber)}
+
+/* buttons lean and lift a little on hover or tap (Bob) */
+.btn{transition:transform .22s cubic-bezier(.3,1.4,.5,1),box-shadow .22s ease;transform-origin:50% 100%;will-change:transform}
+.btn:hover,.btn:focus-visible{transform:perspective(500px) translateY(-3px) rotateX(8deg) rotateZ(-1.5deg);box-shadow:0 12px 22px rgba(0,0,0,.3)}
+.btn:active{transform:perspective(500px) translateY(0) rotateX(0) rotateZ(0);box-shadow:0 3px 8px rgba(0,0,0,.25);transition-duration:.08s}
+.gt{transition:transform .25s ease}
+.gt:hover,.gt:focus-visible{transform:translateY(-3px) rotateZ(-.6deg)}
+@media (prefers-reduced-motion:reduce){.btn,.gt{transition:none}.btn:hover,.btn:focus-visible,.gt:hover,.gt:focus-visible{transform:none}}
