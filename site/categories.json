@@ -308,20 +308,20 @@
  },
  {
   "slug": "straight-top-gates",
-  "name": "Straight top gates",
-  "title": "Straight Top Gates | Wooden Driveway Gates | Mitech",
-  "description": "Straight top wooden gates, solid or open, made to measure in our Denby workshop, manual or electric. Free quote: 01773 570577.",
-  "h1": "Straight top gates",
-  "lead": "A simple, level top line that suits both period and modern homes.",
-  "short": "A straight top gate has a level top rail instead of a curve. It is simple and smart, and works as a solid gate for privacy or with an open top. We make them to measure and can fit motors.",
+  "name": "Straight top solid boarded gates",
+  "title": "Straight Top Solid Boarded Gates | Wooden Gates | Mitech",
+  "description": "Straight top solid boarded wooden gates for privacy, made to measure in our Denby workshop, stained, painted or oiled, manual or electric. Free quote: 01773 570577.",
+  "h1": "Straight top solid boarded gates",
+  "lead": "Close boarded for privacy, with a simple level top that suits both period and modern homes.",
+  "short": "A straight top solid boarded gate has close boards with no gaps and a level top rail. It is simple, smart and private. We make them to measure, stained, painted or oiled, and can fit motors.",
   "sections": [
    [
     "A clean look",
     "The level top suits walls and fences with a straight line, and modern houses."
    ],
    [
-    "Solid or open",
-    "Close boarded for privacy, or with an open section at the top to let light through."
+    "Fully private",
+    "Close boards with no gaps, so you cannot see through. An open top is possible too if you want more light."
    ],
    [
     "Manual or electric",
@@ -347,7 +347,20 @@
    "contemporary-gates",
    "entry-gates"
   ],
-  "group": "Timber gates made in our workshop"
+  "group": "Timber gates made in our workshop",
+  "gallery_title": "Stained finish",
+  "gallery": [
+   {
+    "src": "/img/gallery/stb-stained-1.webp",
+    "alt": "Stained straight top solid boarded gates with braces, between brick pillars",
+    "finish": "Stained"
+   },
+   {
+    "src": "/img/gallery/stb-stained-2.webp",
+    "alt": "Stained straight top solid boarded gates between lit brick pillars",
+    "finish": "Stained"
+   }
+  ]
  },
  {
   "slug": "arts-craft-gates",

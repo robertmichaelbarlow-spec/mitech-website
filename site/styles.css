@@ -730,3 +730,4 @@ p{margin:0 0 1em;max-width:66ch}
 .logo-trust .logo-tile img{height:40px;max-width:130px}
 @media (max-width:560px){.logo-main .logo-tile,.logo-main .brand-chip{min-width:0;height:84px;padding:12px 16px}.logo-main .logo-tile img{height:52px;max-width:140px}}
 @media (min-width:861px){.gal:has(> :nth-child(8):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}}
+.gal:has(> :nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
