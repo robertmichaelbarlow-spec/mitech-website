@@ -7,7 +7,7 @@ const body = a => Uint8Array.from(atob(a.b64), c => c.charCodeAt(0));
 const clean = (v, n) => String(v ?? "").trim().slice(0, n);
 const oneLine = v => v.replace(/[\r\n]+/g, " ");
 const b64 = t => btoa(String.fromCharCode(...new TextEncoder().encode(t)));
-const WANTS = ["New electric gates", "Automate my existing gate", "Gates only, no motors", "Repair or service", "Not sure yet"];
+const WANTS = ["New electric gates", "Automate my existing gate", "Gates only, no motors", "Service or repair of a gate we fitted", "Not sure yet"];
 
 // Optional: email each new quote request to Mitech (needs the MAIL binding in wrangler.toml).
 async function alertInbox(env, r, id, photos) {
