@@ -154,10 +154,10 @@ def layout(meta, body, route):
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#2b3138">
+<meta name="theme-color" content="#2b3033">
 <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/tenor-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css?v={STYLE_V}">
 {analytics_meta}
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
