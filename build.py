@@ -61,6 +61,10 @@ def gate_types(exclude=None):
     tiles = "".join(f'''<a class="gt" href="/{c["slug"]}"><img src="/img/types/{c["slug"]}.webp" alt="{esc(c["name"])}" width="384" height="288" loading="lazy"><span>{esc(c["name"])}</span></a>''' for c in CATS if c["slug"] != exclude)
     return f'''<div class="gt-grid">{tiles}</div>'''
 
+def before_after():
+    pairs = "".join(f'''<figure class="ba-item"><div class="ba" data-ba><img class="ba-before" src="{x["before"]}" alt="Before" width="384" height="288" loading="lazy"><img class="ba-after" src="{x["after"]}" alt="After" width="384" height="288" loading="lazy"><span class="ba-tag ba-tag-b">Before</span><span class="ba-tag ba-tag-a">After</span><span class="ba-line" aria-hidden="true"><span class="ba-knob"></span></span><input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Slide between before and after"></div><figcaption>{esc(x["caption"])}</figcaption></figure>''' for x in S.get("before_after", []))
+    return f'''<section class="sec sec-dark ba-sec" aria-labelledby="ba-h"><div class="wrap"><div class="sec-head"><h2 id="ba-h">Before and after</h2><p>Move across the picture to see the change.</p></div><div class="ba-grid">{pairs}</div></div></section>'''
+
 def category_page(c):
     secs = "".join(f"<h2>{esc(h)}</h2><p>{esc(t)}</p>" for h, t in c["sections"])
     faqs = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in c["faqs"])
@@ -121,7 +125,7 @@ def layout(meta, body, route):
     crumbs = meta.get("crumb")
     if "{{VIDEOS}}" in body:
         meta = dict(meta, schema=meta.get("schema", []) + video_schema())
-    body = body.replace("{{GATE_TYPES}}", gate_types()).replace("{{REVIEWS}}", reviews_block()).replace("{{VIDEOS}}", videos_block())
+    body = body.replace("{{GATE_TYPES}}", gate_types()).replace("{{BEFORE_AFTER}}", before_after()).replace("{{REVIEWS}}", reviews_block()).replace("{{VIDEOS}}", videos_block())
     schema = [BUSINESS] + meta.get("schema", [])
     faqs = re.findall(r"<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>", body, re.S)
     if faqs:  # FAQ markup always matches the questions shown on the page

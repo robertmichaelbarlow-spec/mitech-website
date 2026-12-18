@@ -185,5 +185,19 @@
       "id": "TNZcKmKoYgM",
       "title": "What wooden electric gates really look like after 2 years"
     }
+  ],
+  "before_after": [
+    {
+      "before": "/img/before-after/solid-boarded-serpentine-gates-before.webp",
+      "after": "/img/before-after/solid-boarded-serpentine-gates-after.webp",
+      "caption": "Example pair: real before and after photos coming soon",
+      "placeholder": true
+    },
+    {
+      "before": "/img/before-after/wooden-electric-gates-before.webp",
+      "after": "/img/before-after/wooden-electric-gates-after.webp",
+      "caption": "Example pair: real before and after photos coming soon",
+      "placeholder": true
+    }
   ]
 }

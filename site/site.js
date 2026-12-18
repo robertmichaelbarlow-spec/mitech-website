@@ -90,3 +90,14 @@
   });
   }
 })();
+
+// before and after: the picture follows the mouse, a finger, or the arrow keys
+document.querySelectorAll("[data-ba]").forEach(function (box) {
+  var range = box.querySelector(".ba-range");
+  function set(p) { p = Math.max(0, Math.min(100, p)); box.style.setProperty("--x", p + "%"); range.value = Math.round(p); }
+  function fromEvent(e) { var r = box.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); }
+  box.addEventListener("pointermove", fromEvent);
+  box.addEventListener("pointerdown", fromEvent);
+  range.addEventListener("input", function () { set(+range.value); });
+  box.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") set(50); });
+});
