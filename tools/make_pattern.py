@@ -9,10 +9,10 @@ W = 640          # tile size in px
 STEP = 32        # grid the traces snap to
 DIRS = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
 
-def traces(seed):
+def traces(seed, count=15):
     rnd = random.Random(seed)
     out = []
-    for _ in range(15):
+    for _ in range(count):
         x, y = rnd.randrange(0, W, STEP), rnd.randrange(0, W, STEP)
         d = rnd.randrange(8)
         pts = [(x, y)]
@@ -25,8 +25,8 @@ def traces(seed):
         out.append(pts)
     return out, rnd
 
-def svg(line, node, glow, seed=1989, fire=None):
-    ts, rnd = traces(seed)
+def svg(line, node, glow, seed=1989, fire=None, count=15):
+    ts, rnd = traces(seed, count)
     paths, dots = [], []
     for pts in ts:
         for ox in (-W, 0, W):           # draw shifted copies so traces wrap and the tile is seamless
@@ -60,6 +60,7 @@ img = Path(__file__).resolve().parent.parent / "site" / "img"
 (img / "neural-dark.svg").write_text(svg("rgba(72,184,193,.22)", "rgba(72,184,193,.38)", "rgba(72,184,193,.05)"))
 (img / "neural-light.svg").write_text(svg("rgba(21,131,139,.14)", "rgba(21,131,139,.26)", "rgba(21,131,139,.04)", seed=1990))
 (img / "neural-dark-fire.svg").write_text(svg("rgba(72,184,193,.22)", "rgba(72,184,193,.38)", "rgba(72,184,193,.05)", fire="rgba(140,230,236,.9)"))
+(img / "neural-dark-calm.svg").write_text(svg("rgba(72,184,193,.13)", "rgba(72,184,193,.24)", "rgba(72,184,193,.03)", seed=1991, fire="rgba(140,230,236,.55)", count=6))
 (img / "neural-light-fire.svg").write_text(svg("rgba(21,131,139,.14)", "rgba(21,131,139,.26)", "rgba(21,131,139,.04)", seed=1990, fire="rgba(21,131,139,.75)"))
 
 # A neat off-white carbon-fibre weave (2x2 twill) for the light sections.
