@@ -102,6 +102,29 @@ document.querySelectorAll("[data-ba]").forEach(function (box) {
   box.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") set(50); });
 });
 
+// before and after slideshow: one pair at a time, arrows and dots move between pairs
+document.querySelectorAll("[data-ba-show]").forEach(function (show) {
+  var track = show.querySelector(".ba-track");
+  var slides = show.querySelectorAll(".ba-slide");
+  var dots = show.querySelectorAll(".ba-dot");
+  var prev = show.querySelector(".ba-prev"), next = show.querySelector(".ba-next");
+  var at = 0;
+  function go(i) {
+    at = (i + slides.length) % slides.length;
+    track.style.setProperty("--at", at);
+    slides.forEach(function (s, k) {
+      var on = k === at;
+      s.setAttribute("aria-hidden", on ? "false" : "true");
+      s.inert = !on;
+    });
+    dots.forEach(function (d, k) { d.setAttribute("aria-current", k === at ? "true" : "false"); });
+  }
+  if (prev) prev.addEventListener("click", function () { go(at - 1); });
+  if (next) next.addEventListener("click", function () { go(at + 1); });
+  dots.forEach(function (d, k) { d.addEventListener("click", function () { go(k); }); });
+  go(0);
+});
+
 // slim header once the page is scrolled. The slim bar is fixed and a spacer keeps the full header's
 // height in the page, so nothing below moves (moving it made the header jump up and down).
 (function () {

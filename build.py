@@ -117,8 +117,18 @@ def brands_block(extra=""):
 def before_after():
     def head(x):  # optional punchy heading above a pair (intro_html is our own trusted text)
         return f'''<div class="ba-head"><h3>{esc(x["title"])}</h3><p>{x.get("intro_html", "")}</p></div>''' if x.get("title") else ""
-    pairs = "".join(f'''<figure class="ba-item">{head(x)}<div class="ba" data-ba><img class="ba-before" src="{x["before"]}" alt="{esc(x.get("before_label", "Before"))}" width="1024" height="576" loading="lazy"><img class="ba-after" src="{x["after"]}" alt="{esc(x.get("after_label", "After"))}" width="1024" height="576" loading="lazy"><span class="ba-tag ba-tag-b">{esc(x.get("before_label", "Before"))}</span><span class="ba-tag ba-tag-a">{esc(x.get("after_label", "After"))}</span><span class="ba-line" aria-hidden="true"><span class="ba-knob"></span></span><input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Slide between before and after"></div>{f'<figcaption>{esc(x["caption"])}</figcaption>' if x.get("caption") else ""}</figure>''' for x in S.get("before_after", []))
-    return f'''<section class="sec sec-dark ba-sec" aria-labelledby="ba-h"><div class="wrap-wide"><div class="sec-head"><h2 id="ba-h">Before and after</h2><p>Move across the picture to see the change.</p></div><div class="ba-grid">{pairs}</div></div></section>'''
+    # Each entry in site.json "before_after" is one slide. To add a pair: put two 1024x576 webp
+    # photos (same framing) in site/img/ba/, add an entry, build, upload media, deploy.
+    items = [x for x in S.get("before_after", []) if not x.get("placeholder")]
+    n = len(items)
+    def slide(i, x):
+        return f'''<figure class="ba-item ba-slide" role="group" aria-roledescription="slide" aria-label="{i + 1} of {n}">{head(x)}<div class="ba" data-ba><img class="ba-before" src="{x["before"]}" alt="{esc(x.get("title", ""))}: {esc(x.get("before_label", "Before"))}" width="1024" height="576" loading="lazy"><img class="ba-after" src="{x["after"]}" alt="{esc(x.get("title", ""))}: {esc(x.get("after_label", "After"))}" width="1024" height="576" loading="lazy"><span class="ba-tag ba-tag-b">{esc(x.get("before_label", "Before"))}</span><span class="ba-tag ba-tag-a">{esc(x.get("after_label", "After"))}</span><span class="ba-line" aria-hidden="true"><span class="ba-knob"></span></span><input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Slide between before and after"></div>{f'<figcaption>{esc(x["caption"])}</figcaption>' if x.get("caption") else ""}</figure>'''
+    slides = "".join(slide(i, x) for i, x in enumerate(items))
+    nav = ""
+    if n > 1:
+        dots = "".join(f'<button type="button" class="ba-dot" aria-label="Show pair {i + 1}"></button>' for i in range(n))
+        nav = f'''<button type="button" class="ba-arrow ba-prev" aria-label="Previous pair"></button><button type="button" class="ba-arrow ba-next" aria-label="Next pair"></button><div class="ba-dots">{dots}</div>'''
+    return f'''<section class="sec sec-dark ba-sec" aria-labelledby="ba-h"><div class="wrap-wide"><div class="sec-head"><h2 id="ba-h">Before and after</h2><p>Move across the picture to see the change. Use the arrows for more jobs.</p></div><div class="ba-show" data-ba-show aria-roledescription="carousel" aria-label="Before and after photos"><div class="ba-view"><div class="ba-track">{slides}</div></div>{nav}</div></div></section>'''
 
 def category_page(c):
     secs = "".join(f"<h2>{esc(h)}</h2><p>{esc(t)}</p>" for h, t in c["sections"])
