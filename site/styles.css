@@ -712,3 +712,20 @@ p{margin:0 0 1em;max-width:66ch}
   .vs-sec{background-image:url(/img/neural-dark.svg),repeating-linear-gradient(135deg,rgba(255,255,255,.022) 0 2px,transparent 2px 5px)}
   .pulse-divider span{animation:none;display:none}
 }
+
+/* ---- Brands we stand behind: real logos from Bob's supplier sheet, two honest tiers ---- */
+.brands-h{text-align:center}
+.brands-sub,.brands-std{text-align:center;color:var(--ink-soft);margin:6px auto 22px;max-width:40rem}
+.brands-std{margin:22px auto 0;font-size:.95rem}
+.brands-std b{color:var(--ink)}
+.logo-row{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:14px}
+.logo-tile{display:flex;align-items:center;justify-content:center;background:#fff;border-radius:10px;box-shadow:0 6px 18px rgba(25,43,59,.1),0 0 0 1px rgba(25,43,59,.06);transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.logo-tile:hover{transform:translateY(-3px)}
+.logo-tile img{width:auto;object-fit:contain}
+.logo-main .logo-tile{padding:16px 26px;min-width:170px;height:104px}
+.logo-main .logo-tile img{height:68px;max-width:200px}
+.logo-main .brand-chip{display:flex;align-items:center;justify-content:center;min-width:170px;height:104px;padding:0 26px;font-size:1.5rem;background:#fff;border:0;border-radius:10px;box-shadow:0 6px 18px rgba(25,43,59,.1),0 0 0 1px rgba(25,43,59,.06)}
+.brands-h3{text-align:center;font:700 .8rem/1.4 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin:40px auto 14px;max-width:40rem}
+.logo-trust .logo-tile{padding:10px 16px;height:64px;min-width:110px;opacity:.92}
+.logo-trust .logo-tile img{height:40px;max-width:130px}
+@media (max-width:560px){.logo-main .logo-tile,.logo-main .brand-chip{min-width:0;height:84px;padding:12px 16px}.logo-main .logo-tile img{height:52px;max-width:140px}}

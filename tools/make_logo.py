@@ -19,7 +19,7 @@ def drop_dot(m):
     return f'<path fill="{m.group(1)}" d="{"".join(keep)}"'
 src = re.sub(r'<path fill="(#ffffff)" d="([^"]+)"', drop_dot, src, count=1)
 
-CX, CY, R = 467.5, 50.5, 35
+CX, CY, R = 467.5, 46, 41   # orb made a little bigger (Bob, 18 Dec 2026)
 defs = f'''<defs>
 <style>
 .tone{{animation:tone 6s ease-in-out infinite}}
@@ -52,7 +52,7 @@ defs = f'''<defs>
 <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
 </defs>'''
 orb = f'''<g class="orb">
-<circle class="glow" cx="{CX}" cy="{CY}" r="{R*1.9}" fill="url(#halo)"/>
+<circle class="glow" cx="{CX}" cy="{CY}" r="{R*1.75}" fill="url(#halo)"/>
 <circle cx="{CX+4}" cy="{CY+7}" r="{R}" fill="#000" opacity=".35" filter="url(#soft)"/>
 <circle cx="{CX}" cy="{CY}" r="{R}" fill="url(#orb)"/>
 <g clip-path="url(#ball)" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="2.2">
@@ -66,9 +66,9 @@ orb = f'''<g class="orb">
 out = re.sub(r"(<svg[^>]*>)", r"\1" + defs.replace("\\", "\\\\"), src, count=1)
 out = out.replace('<g fill-rule="evenodd">', '<g fill-rule="evenodd" filter="url(#bevel)">', 1)
 out = out.replace("</svg>", orb + "</svg>")
-out = out.replace('viewBox="0 0 1368 550"', 'viewBox="0 -20 1368 570"')
+out = out.replace('viewBox="0 0 1368 550"', 'viewBox="0 -28 1368 578"')
 (root / "site" / "img" / "logo.svg").write_text(out)
-hdr = out.replace('viewBox="0 -20 1368 570"', 'viewBox="0 -20 1368 475"').replace(
+hdr = out.replace('viewBox="0 -28 1368 578"', 'viewBox="0 -28 1368 483"').replace(
     'aria-label="Mitech Electric Gates Established 1989"', 'aria-label="Mitech Electric Gates"')
 (root / "site" / "img" / "logo-header.svg").write_text(hdr)
 print("logo.svg and logo-header.svg made")

@@ -78,13 +78,28 @@ def gate_types(exclude=None):
         panels.append(f'''<div class="gt-panel" role="tabpanel" id="{gid}" aria-labelledby="{gid}-tab"><h3 class="gt-h">{esc(g)}</h3><div class="{grid}">{"".join(gt_tile(c) for c in cs)}</div></div>''')
     return f'''<div class="gt-tabs" data-tabs><div class="gt-tablist" role="tablist" aria-label="Gate types">{"".join(tabs)}</div>{"".join(panels)}</div>'''
 
+LOGOS = {  # from Bob's supplier sheet (Dec 2026); name, file, size in px
+    "dea": ("DEA", 123, 78), "nice": ("Nice", 89, 89), "aes": ("AES Global", 166, 85), "accoya": ("Accoya", 230, 134),
+    "bft": ("BFT", 101, 77), "came": ("CAME", 195, 57), "roger": ("Roger Technology", 196, 77), "daitem": ("Daitem", 164, 75),
+    "videx": ("Videx", 203, 43), "aso": ("ASO Safety Solutions", 191, 73), "tricoya": ("Tricoya", 245, 93)}
+
 def brands_block():
-    B = S["brands"]
+    """Brands we stand behind (Bob): what we fit every day, big; brands we trust for repairs and upgrades, smaller.
+    Never implies we fit the second row as standard."""
+    def logo(k):
+        n, w, h = LOGOS[k]
+        return f'<li class="logo-tile"><img src="/img/brands/{k}.png" alt="{esc(n)}" width="{w}" height="{h}" loading="lazy"></li>'
     chip = lambda n: f'<li class="brand-chip">{esc(n)}</li>'
-    return f'''<section class="brands" aria-labelledby="br-h"><div class="wrap"><h2 id="br-h" class="brands-h">Kit we fit and standards we work to</h2>
-<div class="brand-cols"><div><h3>Gate motors</h3><ul>{"".join(chip(n) for n in B["motors"])}</ul></div>
-<div><h3>Intercoms</h3><ul>{"".join(chip(n) for n in B["intercoms"])}</ul></div>
-<div><h3>Trade body and timber</h3><ul>{"".join(chip(n) for n in B["accreditations"])}</ul></div></div></div></section>'''
+    main = "".join(logo(k) for k in ("dea", "nice", "aes")) + chip("Akuvox") + logo("accoya")
+    trust = "".join(logo(k) for k in ("bft", "came", "roger", "daitem", "videx", "aso", "tricoya"))
+    return f'''<section class="brands" aria-labelledby="br-h"><div class="wrap">
+<h2 id="br-h" class="brands-h">Brands we stand behind</h2>
+<p class="brands-sub">The motors, intercoms and timber we fit every day.</p>
+<ul class="logo-row logo-main">{main}</ul>
+<p class="brands-std">Members of the <b>DHF</b> (Door &amp; Hardware Federation) and <b>Safety Assured</b>.</p>
+<h3 class="brands-h3">Other brands we trust and work with, on repairs and motor upgrades</h3>
+<ul class="logo-row logo-trust">{trust}</ul>
+</div></section>'''
 
 def before_after():
     pairs = "".join(f'''<figure class="ba-item"><div class="ba" data-ba><img class="ba-before" src="{x["before"]}" alt="Before" width="384" height="288" loading="lazy"><img class="ba-after" src="{x["after"]}" alt="After" width="384" height="288" loading="lazy"><span class="ba-tag ba-tag-b">Before</span><span class="ba-tag ba-tag-a">After</span><span class="ba-line" aria-hidden="true"><span class="ba-knob"></span></span><input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Slide between before and after"></div><figcaption>{esc(x["caption"])}</figcaption></figure>''' for x in S.get("before_after", []))
@@ -206,7 +221,7 @@ def layout(meta, body, route):
   <div class="wrap bar">
     <a class="phone" href="tel:{S['phone_intl']}"><span class="phone-label">Call</span> {S['phone']}</a>
     <a class="brand" href="/" aria-label="{esc(S['name'])}, home">
-      <img src="/img/logo-header.svg" alt="Mitech Electric Gates" width="420" height="146">
+      <img src="/img/logo-header.svg" alt="Mitech Electric Gates" width="420" height="148">
     </a>
     <div class="bar-end">
       <a class="btn btn-big nav-quote" href="/contact"><span>Get a free quote</span><svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -223,7 +238,7 @@ def layout(meta, body, route):
 <footer class="foot">
   <div class="wrap foot-grid">
     <div>
-      <img class="foot-logo" src="/img/logo.svg" alt="Mitech Electric Gates, established 1989" width="260" height="105">
+      <img class="foot-logo" src="/img/logo.svg" alt="Mitech Electric Gates, established 1989" width="260" height="110">
       <p>Electric gates and gate automation for homes in {areas}. Made and fitted by one team since {S['founded']}.</p>
     </div>
     <div>
