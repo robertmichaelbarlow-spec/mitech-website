@@ -102,7 +102,9 @@ def brands_block():
 </div></section>'''
 
 def before_after():
-    pairs = "".join(f'''<figure class="ba-item"><div class="ba" data-ba><img class="ba-before" src="{x["before"]}" alt="{esc(x.get("before_label", "Before"))}" width="1024" height="576" loading="lazy"><img class="ba-after" src="{x["after"]}" alt="{esc(x.get("after_label", "After"))}" width="1024" height="576" loading="lazy"><span class="ba-tag ba-tag-b">{esc(x.get("before_label", "Before"))}</span><span class="ba-tag ba-tag-a">{esc(x.get("after_label", "After"))}</span><span class="ba-line" aria-hidden="true"><span class="ba-knob"></span></span><input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Slide between before and after"></div><figcaption>{esc(x["caption"])}</figcaption></figure>''' for x in S.get("before_after", []))
+    def head(x):  # optional punchy heading above a pair (intro_html is our own trusted text)
+        return f'''<div class="ba-head"><h3>{esc(x["title"])}</h3><p>{x.get("intro_html", "")}</p></div>''' if x.get("title") else ""
+    pairs = "".join(f'''<figure class="ba-item">{head(x)}<div class="ba" data-ba><img class="ba-before" src="{x["before"]}" alt="{esc(x.get("before_label", "Before"))}" width="1024" height="576" loading="lazy"><img class="ba-after" src="{x["after"]}" alt="{esc(x.get("after_label", "After"))}" width="1024" height="576" loading="lazy"><span class="ba-tag ba-tag-b">{esc(x.get("before_label", "Before"))}</span><span class="ba-tag ba-tag-a">{esc(x.get("after_label", "After"))}</span><span class="ba-line" aria-hidden="true"><span class="ba-knob"></span></span><input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Slide between before and after"></div>{f'<figcaption>{esc(x["caption"])}</figcaption>' if x.get("caption") else ""}</figure>''' for x in S.get("before_after", []))
     return f'''<section class="sec sec-dark ba-sec" aria-labelledby="ba-h"><div class="wrap"><div class="sec-head"><h2 id="ba-h">Before and after</h2><p>Move across the picture to see the change.</p></div><div class="ba-grid">{pairs}</div></div></section>'''
 
 def category_page(c):

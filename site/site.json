@@ -196,13 +196,15 @@
       "after": "/img/before-after/iroko-two-years.webp",
       "before_label": "New",
       "after_label": "Two years on",
-      "caption": "Iroko five bar gates, new and two years later. Iroko naturally weathers to a soft silver grey."
+      "title": "Two years on",
+      "intro_html": "Iroko five bar gates, new and two years later. Iroko naturally weathers to a soft <span class=\"silver\">silver grey</span>."
     },
     {
       "before": "/img/before-after/wooden-electric-gates-before.webp",
       "after": "/img/before-after/wooden-electric-gates-after.webp",
-      "caption": "Example pair: real before and after photos coming soon",
-      "placeholder": true
+      "placeholder": true,
+      "title": "Your job here next",
+      "intro_html": "Real before and after photos from our jobs are coming soon."
     }
   ],
   "brands": {
