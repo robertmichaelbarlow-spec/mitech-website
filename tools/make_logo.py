@@ -61,8 +61,9 @@ orb = f'''<g class="orb">
 out = re.sub(r"(<svg[^>]*>)", r"\1" + defs.replace("\\", "\\\\"), src, count=1)
 out = out.replace('<g fill-rule="evenodd">', '<g fill-rule="evenodd" filter="url(#bevel)">', 1)
 out = out.replace("</svg>", orb + "</svg>")
+out = out.replace('viewBox="0 0 1368 550"', 'viewBox="0 -20 1368 570"')
 (root / "site" / "img" / "logo.svg").write_text(out)
-hdr = out.replace('viewBox="0 0 1368 550"', 'viewBox="0 -14 1368 469"').replace(
+hdr = out.replace('viewBox="0 -20 1368 570"', 'viewBox="0 -20 1368 475"').replace(
     'aria-label="Mitech Electric Gates Established 1989"', 'aria-label="Mitech Electric Gates"')
 (root / "site" / "img" / "logo-header.svg").write_text(hdr)
 print("logo.svg and logo-header.svg made")
