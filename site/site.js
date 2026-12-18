@@ -102,16 +102,72 @@ document.querySelectorAll("[data-ba]").forEach(function (box) {
   box.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") set(50); });
 });
 
-// slim header once the page is scrolled (gap between the two points stops it flickering)
+// slim header once the page is scrolled. The slim bar is fixed and a spacer keeps the full header's
+// height in the page, so nothing below moves (moving it made the header jump up and down).
 (function () {
   var head = document.querySelector(".masthead");
   if (!head) return;
-  var small = false;
+  var spacer = document.createElement("div");
+  spacer.className = "mast-spacer";
+  head.parentNode.insertBefore(spacer, head);
+  var small = false, ticking = false;
   function check() {
+    ticking = false;
     var y = window.scrollY;
-    if (!small && y > 160) { small = true; head.classList.add("is-small"); }
-    else if (small && y < 40) { small = false; head.classList.remove("is-small"); }
+    if (!small && y > spacer.offsetTop + head.offsetHeight) {
+      spacer.style.height = head.offsetHeight + "px";
+      spacer.classList.add("on"); head.classList.add("is-small"); small = true;
+    } else if (small && y < spacer.offsetTop + 10) {
+      head.classList.remove("is-small"); spacer.classList.remove("on"); small = false;
+    }
   }
-  window.addEventListener("scroll", check, { passive: true });
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(check); } }, { passive: true });
   check();
 })();
+
+// hero slideshow: each half of the hero fades through its own list of gate photos
+(function () {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll(".hp-slot[data-slides]").forEach(function (slot) {
+    var list = slot.getAttribute("data-slides").split(","), i = 0;
+    var cur = slot.querySelector("img");
+    function next() {
+      if (document.hidden) return;
+      i = (i + 1) % list.length;
+      var img = new Image();
+      img.alt = ""; img.width = 1000; img.height = 680; img.decoding = "async";
+      img.onload = function () {
+        slot.appendChild(img);
+        requestAnimationFrame(function () { requestAnimationFrame(function () {
+          img.classList.add("on");
+          var old = cur; cur = img;
+          setTimeout(function () { old.remove(); }, 1500);
+        }); });
+      };
+      img.src = list[i];
+    }
+    setTimeout(function () { next(); setInterval(next, 7000); }, 7000 + Number(slot.getAttribute("data-delay") || 0));
+  });
+})();
+
+// gate type groups: press a group button to show its gates
+document.querySelectorAll("[data-tabs]").forEach(function (box) {
+  var tabs = box.querySelectorAll("[role=tab]");
+  box.classList.add("js");
+  function show(t) {
+    tabs.forEach(function (x) {
+      var on = x === t;
+      x.setAttribute("aria-selected", on ? "true" : "false");
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { show(t); });
+    t.addEventListener("keydown", function (e) {
+      var k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (k) { var n = tabs[(i + k + tabs.length) % tabs.length]; n.focus(); show(n); }
+    });
+  });
+  show(tabs[0]);
+});

@@ -60,24 +60,23 @@ CAT_BY = {c["slug"]: c for c in CATS}
 def gt_tile(c):
     return f'''<a class="gt{" gt-hub" if c.get("hub") else ""}" href="/{c["slug"]}"><img src="/img/types/{c["slug"]}.webp" alt="{esc(c["name"])}" width="384" height="288" loading="lazy"><span>{esc(c["name"])}</span></a>'''
 
+SHORT = {"Electric gates": "Electric gates", "Timber gates made in our workshop": "Timber gates",
+         "Aluminium gates, modern gates and fitting": "Aluminium and modern"}
+
 def gate_types(exclude=None):
+    """Gate types as pressable group buttons (tabs). Without JavaScript every group simply shows."""
     groups = {}
     for c in CATS:
         if c["slug"] != exclude:
             groups.setdefault(c["group"], []).append(c)
-    if len(groups) > 1:  # small groups share a row
-        out, row = [], []
-        for g, cs in groups.items():
-            if len(cs) >= 4:
-                out.append(f'''<div class="gt-group"><h3 class="gt-h">{esc(g)}</h3><div class="gt-grid">{"".join(gt_tile(c) for c in cs)}</div></div>''')
-            else:
-                row.append((g, cs))
-        if row:
-            heads = " and ".join(g.lower() if i else g for i, (g, _) in enumerate(row))
-            tiles = [c for _, cs in row for c in cs]
-            out.append(f'''<div class="gt-group"><h3 class="gt-h">{esc(heads)}</h3><div class="gt-grid{" gt-3" if len(tiles) == 3 else ""}">{"".join(gt_tile(c) for c in tiles)}</div></div>''')
-        return "".join(out)
-    return f'''<div class="gt-grid">{"".join(gt_tile(c) for cs in groups.values() for c in cs)}</div>'''
+    tabs, panels = [], []
+    for n, (g, cs) in enumerate(groups.items()):
+        gid = "gt-" + re.sub(r"[^a-z]+", "-", g.lower()).strip("-")
+        sel = "true" if n == 0 else "false"
+        tabs.append(f'''<button class="gt-tab" type="button" role="tab" id="{gid}-tab" aria-controls="{gid}" aria-selected="{sel}"><span>{esc(SHORT.get(g, g))}</span><small>{len(cs)} styles</small></button>''')
+        grid = "gt-grid" + (" gt-3" if len(cs) == 3 else "")
+        panels.append(f'''<div class="gt-panel" role="tabpanel" id="{gid}" aria-labelledby="{gid}-tab"><h3 class="gt-h">{esc(g)}</h3><div class="{grid}">{"".join(gt_tile(c) for c in cs)}</div></div>''')
+    return f'''<div class="gt-tabs" data-tabs><div class="gt-tablist" role="tablist" aria-label="Gate types">{"".join(tabs)}</div>{"".join(panels)}</div>'''
 
 def brands_block():
     B = S["brands"]
@@ -85,7 +84,7 @@ def brands_block():
     return f'''<section class="brands" aria-labelledby="br-h"><div class="wrap"><h2 id="br-h" class="brands-h">Kit we fit and standards we work to</h2>
 <div class="brand-cols"><div><h3>Gate motors</h3><ul>{"".join(chip(n) for n in B["motors"])}</ul></div>
 <div><h3>Intercoms</h3><ul>{"".join(chip(n) for n in B["intercoms"])}</ul></div>
-<div><h3>Safety and trade bodies</h3><ul>{"".join(chip(n) for n in B["accreditations"])}</ul></div></div></div></section>'''
+<div><h3>Trade body and timber</h3><ul>{"".join(chip(n) for n in B["accreditations"])}</ul></div></div></div></section>'''
 
 def before_after():
     pairs = "".join(f'''<figure class="ba-item"><div class="ba" data-ba><img class="ba-before" src="{x["before"]}" alt="Before" width="384" height="288" loading="lazy"><img class="ba-after" src="{x["after"]}" alt="After" width="384" height="288" loading="lazy"><span class="ba-tag ba-tag-b">Before</span><span class="ba-tag ba-tag-a">After</span><span class="ba-line" aria-hidden="true"><span class="ba-knob"></span></span><input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Slide between before and after"></div><figcaption>{esc(x["caption"])}</figcaption></figure>''' for x in S.get("before_after", []))
@@ -280,10 +279,25 @@ for route, (meta, body) in pages.items():
 add("/styles.css", css, "text/css; charset=utf-8")
 add("/site.js", js, "text/javascript; charset=utf-8")
 types = {".jpg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".txt": "text/plain; charset=utf-8"}
+# Photos and fonts are served as Workers static assets from dist/public (not baked into the worker),
+# so the worker stays small however many photos we add.
+import shutil
+pub = here / "dist" / "public"
+shutil.rmtree(pub, ignore_errors=True)
 for folder in ("fonts", "img"):
     for f in sorted((site / folder).rglob("*")):
         if f.is_file() and f.suffix in types:
-            add(f"/{folder}/{f.relative_to(site / folder).as_posix()}", f.read_bytes(), types[f.suffix])
+            dest = pub / folder / f.relative_to(site / folder)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(f, dest)
+(pub / "_headers").write_text("""/*
+  X-Content-Type-Options: nosniff
+  Cross-Origin-Resource-Policy: same-origin
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/img/*
+  Cache-Control: public, max-age=86400
+""")
 if (site / "llms.txt").exists():
     add("/llms.txt", (site / "llms.txt").read_bytes(), "text/plain; charset=utf-8")
 
