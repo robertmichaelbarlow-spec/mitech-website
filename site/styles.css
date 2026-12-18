@@ -661,3 +661,32 @@ p{margin:0 0 1em;max-width:66ch}
 .intro-in{max-width:62rem;text-align:center;padding-top:clamp(26px,3.5vw,40px);padding-bottom:clamp(26px,3.5vw,40px)}
 .intro-in p{margin:0 auto;font-size:clamp(1.05rem,1.4vw,1.25rem);line-height:1.6;color:var(--ink)}
 .intro-in p+p{margin-top:.6em;color:var(--ink-soft)}
+
+/* ---- Bob's section-by-section pass ---- */
+/* hero: lighter shade on the left so the photo shows through more */
+.hero-photos::after{background:linear-gradient(90deg,rgba(20,24,27,.5) 0%,rgba(20,24,27,.32) 34%,rgba(20,24,27,.06) 58%,rgba(20,24,27,0) 72%)}
+@media (max-width:980px){.hero-photos::after{background:rgba(20,24,27,.42)}}
+
+/* customer reviews and Where we work: a neat off-white carbon-fibre weave, no lines */
+.reviews,.where-sec{background-color:#f4f7f8;background-image:url(/img/weave-light.svg);background-position:0 0}
+
+/* Kit we fit: light weave with the fine lines, and the nodes firing */
+.brands{background-color:#f7f9fa;background-image:url(/img/neural-light-fire.svg),repeating-linear-gradient(45deg,rgba(43,48,51,.032) 0 2px,transparent 2px 6px),repeating-linear-gradient(-45deg,rgba(43,48,51,.032) 0 2px,transparent 2px 6px)}
+.brand-chip{background:#fff;box-shadow:0 4px 12px rgba(25,43,59,.08)}
+
+/* Gates we make and fit: black carbon with the nodes firing */
+.gt-sec{background-color:var(--slate);box-shadow:none;background-image:url(/img/neural-dark-fire.svg),repeating-linear-gradient(135deg,rgba(255,255,255,.022) 0 2px,transparent 2px 5px)}
+.gt-sec .sec-head h2{color:#fff}
+.gt-sec .sec-head p{color:var(--mist)}
+.gt-sec .gt-tab{box-shadow:0 4px 0 #9aa6ad,0 10px 20px rgba(0,0,0,.35)}
+.gt-sec .gt-tab[aria-selected="true"]{box-shadow:0 4px 0 #0b5459,0 0 0 2px rgba(72,184,193,.45),0 12px 26px rgba(72,184,193,.3)}
+.gt-sec .gt-h{color:#fff}
+
+/* Before and after: just the carbon, so nothing argues with the pictures */
+.ba-sec{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.022) 0 2px,transparent 2px 5px)}
+
+@media (prefers-reduced-motion:reduce){
+  .brands{background-image:url(/img/neural-light.svg),repeating-linear-gradient(45deg,rgba(43,48,51,.032) 0 2px,transparent 2px 6px),repeating-linear-gradient(-45deg,rgba(43,48,51,.032) 0 2px,transparent 2px 6px)}
+  .gt-sec{background-image:url(/img/neural-dark.svg),repeating-linear-gradient(135deg,rgba(255,255,255,.022) 0 2px,transparent 2px 5px)}
+}
+.reviews .rev-card{background:#fff;box-shadow:0 8px 22px rgba(25,43,59,.08)}
