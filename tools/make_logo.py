@@ -53,6 +53,7 @@ defs = f'''<defs>
 </radialGradient>
 <radialGradient id="halo"><stop offset="0" stop-color="#48b8c2" stop-opacity=".9"/><stop offset="1" stop-color="#48b8c2" stop-opacity="0"/></radialGradient>
 <clipPath id="ball"><circle cx="{CX}" cy="{CY}" r="{R}"/></clipPath>
+<filter id="crisp" x="-2%" y="-20%" width="104%" height="160%"><feDropShadow dx="1.5" dy="2.5" stdDeviation="1.2" flood-color="#000" flood-opacity=".7"/></filter>
 <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
 </defs>'''
 orb = f'''<g class="orb">
@@ -69,6 +70,12 @@ orb = f'''<g class="orb">
 </g>'''
 out = re.sub(r"(<svg[^>]*>)", r"\1" + defs.replace("\\", "\\\\"), src, count=1)
 out = out.replace('<g fill-rule="evenodd">', '<g fill-rule="evenodd" filter="url(#bevel)">', 1)
+# the small "ELECTRIC GATES" line stays out of the bevel: the blur and deep shadow smeared its thin letters
+# on phones (Bob, 18 Dec 2026). It gets flat silver and a tight shadow instead.
+sub = re.search(r'<g transform="translate\(-12 13\) scale\(\.70\)">.*?</g>', out, re.S).group(0)
+out = out.replace(sub, "", 1)
+sub = sub.replace('<g transform=', '<g fill-rule="evenodd" filter="url(#crisp)" transform=', 1).replace('fill="#ffffff"', 'fill="#e9eef1"')
+out = out.replace("</g></svg>", "</g>" + sub + "</svg>", 1)
 out = out.replace("</svg>", orb + "</svg>")
 out = out.replace('viewBox="0 0 1368 550"', 'viewBox="0 -28 1368 578"')
 (root / "site" / "img" / "logo.svg").write_text(out)

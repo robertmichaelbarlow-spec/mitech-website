@@ -265,7 +265,7 @@ def layout(meta, body, route):
   <div class="wrap bar">
     <a class="phone" href="tel:{S['phone_intl']}"><span class="phone-label">Call</span> {S['phone']}</a>
     <a class="brand" href="/" aria-label="{esc(S['name'])}, home">
-      <img src="/img/logo-header.svg" alt="Mitech Electric Gates" width="420" height="148">
+      <span class="logo-wrap"><img src="/img/logo-header-1x.webp" srcset="/img/logo-header-1x.webp 470w, /img/logo-header-2x.webp 940w, /img/logo-header-3x.webp 1410w" sizes="(max-width: 980px) 260px, 470px" alt="Mitech Electric Gates" width="470" height="166" fetchpriority="high"><img class="logo-orb" src="/img/logo-orb.svg" alt="" width="470" height="166"></span>
     </a>
     <div class="bar-end">
       <a class="btn btn-big nav-quote" href="/contact"><span>Get a free quote</span><svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>

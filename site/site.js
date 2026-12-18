@@ -151,7 +151,15 @@ document.querySelectorAll("[data-ba-show]").forEach(function (show) {
 // hero slideshow: each half of the hero fades through its own list of gate photos
 (function () {
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  document.querySelectorAll(".hp-slot[data-slides]").forEach(function (slot) {
+  var slots = document.querySelectorAll(".hp-slot[data-slides]");
+  // phones and tablets show one photo at a time: the first slot fades through both lists, the second is hidden
+  if (slots.length > 1 && window.matchMedia && window.matchMedia("(max-width: 980px)").matches) {
+    var a = slots[0].getAttribute("data-slides").split(","), b = slots[1].getAttribute("data-slides").split(","), mix = [];
+    for (var k = 0; k < Math.max(a.length, b.length); k++) { if (a[k]) mix.push(a[k]); if (b[k]) mix.push(b[k]); }
+    slots[0].setAttribute("data-slides", mix.join(","));
+    slots = [slots[0]];
+  }
+  Array.prototype.forEach.call(slots, function (slot) {
     var list = slot.getAttribute("data-slides").split(","), i = 0;
     var cur = slot.querySelector("img");
     function next() {
