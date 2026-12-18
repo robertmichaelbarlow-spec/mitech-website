@@ -872,3 +872,10 @@ p{margin:0 0 1em;max-width:66ch}
   background:linear-gradient(180deg,#22a0a9,#15838b 55%,#0f6f76);box-shadow:0 4px 0 #0b5459,0 10px 20px rgba(21,131,139,.3)}
 .short-band .in-short p{max-width:none}
 @media (max-width:640px){.short-band .in-short{grid-template-columns:1fr}.short-band .in-short h2{justify-self:start}}
+/* Bob: nudge the Gates we make heading and buttons up */
+.gt-sec{padding-top:clamp(34px,4vw,52px)}
+.gt-sec .sec-head{margin-bottom:22px}
+.gt-sec .sec-head h2::after{margin-top:12px}
+.gt-sec .sec-head p{margin-top:12px}
+.gt-sec .gt-tablist{margin-bottom:22px}
+.gt-sec{padding-bottom:clamp(40px,4.5vw,60px)}
