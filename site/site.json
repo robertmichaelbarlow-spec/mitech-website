@@ -29,6 +29,10 @@
   "posthog_key": "",
   "nav": [
     [
+      "/",
+      "Home"
+    ],
+    [
       "/electric-gates",
       "Electric gates"
     ],

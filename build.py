@@ -209,7 +209,7 @@ def layout(meta, body, route):
       <img src="/img/logo-header.svg" alt="Mitech Electric Gates" width="420" height="146">
     </a>
     <div class="bar-end">
-      <a class="btn btn-teal nav-quote" href="/contact">Get a free quote</a>
+      <a class="btn btn-big nav-quote" href="/contact"><span>Get a free quote</span><svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
   </div>
