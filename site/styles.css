@@ -505,3 +505,14 @@ p{margin:0 0 1em;max-width:66ch}
 .gt-grid .gt-hub{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
 .gt-hub span{font-size:1.6rem}
 @media (max-width:980px){.gt-grid .gt-hub{grid-row:span 1;aspect-ratio:8/3}}
+
+/* two real gate photos behind the hero, nearly edge to edge so the carbon still shows at the sides (Bob) */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero-photos{position:absolute;z-index:-1;top:clamp(14px,2vw,26px);bottom:clamp(14px,2vw,26px);left:clamp(18px,3.2vw,64px);right:clamp(18px,3.2vw,64px);display:grid;grid-template-columns:1fr 1fr;gap:8px;border-radius:10px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(72,184,193,.3)}
+.hero-photos img{width:100%;height:100%;object-fit:cover}
+.hero-photos::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,28,31,.9) 0%,rgba(24,28,31,.72) 42%,rgba(24,28,31,.25) 70%,rgba(24,28,31,.1) 100%),linear-gradient(0deg,rgba(24,28,31,.45),transparent 40%)}
+.hero .hero-grid{padding-top:clamp(36px,5vw,72px);padding-bottom:clamp(36px,5vw,72px)}
+.hero-copy{text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.hero .lead{color:#e3e9ec}
+@media (max-width:980px){.hero-photos{left:10px;right:10px;grid-template-columns:1fr;grid-template-rows:1fr 1fr}.hero-photos::after{background:rgba(24,28,31,.72)}}
+.job-drawing{max-width:760px;margin:clamp(28px,4vw,48px) auto 0}
