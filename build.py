@@ -136,16 +136,18 @@ def layout(meta, body, route):
 <div class="topbar"><div class="wrap topbar-in"><span class="topbar-note">Watch our gates being made and fitted</span><span class="topbar-social">{social_links("top-soc")}</span></div></div>
 <header class="masthead">
   <div class="wrap bar">
-    <a class="brand" href="/" aria-label="{esc(S['name'])}, home">
-      <img src="/img/logo-header.svg" alt="Mitech Electric Gates" width="150" height="50">
-    </a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav id="site-nav" class="site-nav" aria-label="Main">
-      <ul>{nav_html(route)}</ul>
-      <a class="btn btn-teal nav-quote" href="/contact">Get a quote</a>
-    </nav>
     <a class="phone" href="tel:{S['phone_intl']}"><span class="phone-label">Call</span> {S['phone']}</a>
+    <a class="brand" href="/" aria-label="{esc(S['name'])}, home">
+      <img src="/img/logo-header.svg" alt="Mitech Electric Gates" width="420" height="146">
+    </a>
+    <div class="bar-end">
+      <a class="btn btn-teal nav-quote" href="/contact">Get a free quote</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
   </div>
+  <nav id="site-nav" class="site-nav" aria-label="Main">
+    <ul class="wrap">{nav_html(route)}</ul>
+  </nav>
 </header>
 <main id="main">
 {body}
