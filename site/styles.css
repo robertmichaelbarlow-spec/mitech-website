@@ -1064,3 +1064,8 @@ a:not(.btn):hover{text-decoration-color:var(--violet)}
 
 /* Our work page: a clear gap above each gate style */
 .ow .ow-h{margin:1.8em 0 .6em}.ow .ow-h:first-child{margin-top:0}.ow .ow-h a{text-decoration:none}
+
+/* footer logo: sharp baked picture (1x/2x/3x) with the live orb SVG on top, like the header (Bob: soft on iPhone) */
+.foot-logo{display:block;position:relative;line-height:0;max-width:100%}
+.foot-logo img{display:block;width:100%;height:auto}
+.foot-logo img.logo-orb{position:absolute;inset:0;height:100%;pointer-events:none}

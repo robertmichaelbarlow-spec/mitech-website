@@ -284,7 +284,7 @@ def layout(meta, body, route):
 <footer class="foot">
   <div class="wrap foot-grid">
     <div>
-      <img class="foot-logo" src="/img/logo.svg" alt="Mitech Electric Gates, established 1989" width="260" height="110">
+      <span class="foot-logo"><img src="/img/logo-foot-1x.webp" srcset="/img/logo-foot-1x.webp 300w, /img/logo-foot-2x.webp 600w, /img/logo-foot-3x.webp 900w" sizes="260px" alt="Mitech Electric Gates, established 1989" width="300" height="127" loading="lazy"><img class="logo-orb" src="/img/logo-foot-orb.svg" alt="" width="300" height="127" loading="lazy"></span>
       <p>Electric gates and gate automation for homes in {areas}. Made and fitted by one team since {S['founded']}.</p>
     </div>
     <div>
