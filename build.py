@@ -11,6 +11,8 @@ TODAY = datetime.date.today().isoformat()
 esc = html.escape
 
 ICONS = {  # simple 24px icons, drawn with currentColor
+    "phone": '<path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/>',
+    "whatsapp": '<path fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8ZM9.2 7.4c.2 0 .4 0 .6.4l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.1.3 0 .5.6 1.1 1.5 2 2.6 2.6.2.1.3.1.5 0l.6-.7c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.3.4.5 0 .9-.6 1.8-1.5 2-1 .2-2.6-.1-4.4-1.6-1.6-1.4-2.6-3-2.9-4.2-.2-1 .3-2 1.1-2.4.1-.1.2-.1.3-.1Z"/>',
     "youtube": '<path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8ZM10 15.1V8.9l5.2 3.1Z"/>',
     "instagram": '<path d="M12 7.2A4.8 4.8 0 1 0 12 16.8 4.8 4.8 0 0 0 12 7.2Zm0 7.9a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2ZM17.1 5.8a1.1 1.1 0 1 0 0 2.3 1.1 1.1 0 0 0 0-2.3ZM16.5 2H7.5A5.5 5.5 0 0 0 2 7.5v9A5.5 5.5 0 0 0 7.5 22h9a5.5 5.5 0 0 0 5.5-5.5v-9A5.5 5.5 0 0 0 16.5 2Zm3.7 14.5a3.7 3.7 0 0 1-3.7 3.7h-9a3.7 3.7 0 0 1-3.7-3.7v-9a3.7 3.7 0 0 1 3.7-3.7h9a3.7 3.7 0 0 1 3.7 3.7Z"/>',
     "facebook": '<path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22Z"/>',
@@ -18,6 +20,10 @@ ICONS = {  # simple 24px icons, drawn with currentColor
 }
 def icon(name, size=20):
     return f'<svg class="ico" viewBox="0 0 24 24" width="{size}" height="{size}" fill="currentColor" aria-hidden="true">{ICONS[name]}</svg>'
+import urllib.parse
+WA_LINK = "https://wa.me/" + S["whatsapp"] + "?text=" + urllib.parse.quote("Hi Mitech, I'd like to ask about electric gates.")
+
+
 def social_links(cls):
     return "".join(f'<a class="{cls}" href="{x["url"]}" rel="noopener" aria-label="Mitech on {x["name"]}">{icon(x["icon"])}<span>{x["name"]}</span></a>'
                    for x in S["social"] if x["url"])
@@ -265,7 +271,7 @@ def layout(meta, body, route):
 <div class="topbar"><div class="wrap topbar-in"><span class="topbar-note">Watch our gates being made and fitted</span><span class="topbar-social">{social_links("top-soc")}</span></div></div>
 <header class="masthead">
   <div class="wrap bar">
-    <a class="phone" href="tel:{S['phone_intl']}"><span class="phone-label">Call</span> {S['phone']}</a>
+    <a class="phone phone-btn" href="tel:{S['phone_intl']}" aria-label="Call us on {S['phone']}">{icon("phone", 18)}<span class="phone-label">Call</span> {S['phone']}</a>
     <a class="brand" href="/" aria-label="{esc(S['name'])}, home">
       <span class="logo-wrap"><img src="/img/logo-header-1x.webp" srcset="/img/logo-header-1x.webp 470w, /img/logo-header-2x.webp 940w, /img/logo-header-3x.webp 1410w" sizes="(max-width: 980px) 260px, 470px" alt="Mitech Electric Gates" width="470" height="166" fetchpriority="high"><img class="logo-orb" src="/img/logo-orb.svg" alt="" width="470" height="166"></span>
     </a>
@@ -281,6 +287,7 @@ def layout(meta, body, route):
 <main id="main">
 {body}
 </main>
+<a class="wa-float" href="{WA_LINK}" rel="noopener" aria-label="Message Mitech on WhatsApp">{icon("whatsapp", 30)}<span>WhatsApp us</span></a>
 <footer class="foot">
   <div class="wrap foot-grid">
     <div>
@@ -289,7 +296,7 @@ def layout(meta, body, route):
     </div>
     <div>
       <h2 class="foot-h">Talk to us</h2>
-      <p><a href="tel:{S['phone_intl']}">{S['phone']}</a><br><a href="mailto:{S['email']}">{S['email']}</a><br>{S['hours']}</p>
+      <p><a href="tel:{S['phone_intl']}">{S['phone']}</a><br>WhatsApp: <a href="{WA_LINK}" rel="noopener">{S['whatsapp_display']}</a><br><a href="mailto:{S['email']}">{S['email']}</a><br>{S['hours']}</p>
     </div>
     <div>
       <h2 class="foot-h">Find us</h2>
