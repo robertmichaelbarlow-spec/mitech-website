@@ -5,6 +5,12 @@ compatibility_date = "2026-12-01"
 workers_dev = true          # preview: https://mitech-electric-gates.mitech.workers.dev (kept out of Google)
 preview_urls = false
 
+# Live address. Left off until Bob says go: mitechelectricgates.co.uk must first be moved onto Cloudflare.
+# routes = [
+#   { pattern = "mitechelectricgates.co.uk", custom_domain = true },
+#   { pattern = "www.mitechelectricgates.co.uk", custom_domain = true },
+# ]
+
 
 # Quote requests and their photos. Create once: npx wrangler d1 create mitech-gates-site
 # then paste the database_id it prints below, and run: npx wrangler d1 execute mitech-gates-site --remote --file schema.sql
@@ -25,17 +31,17 @@ name = "LIMIT"
 namespace_id = "2612"
 simple = { limit = 5, period = 60 }
 
-# Live address. Left off until Bob says go: mitechelectricgates.co.uk must first be moved onto Cloudflare.
-# routes = [
-#   { pattern = "mitechelectricgates.co.uk", custom_domain = true },
-#   { pattern = "www.mitechelectricgates.co.uk", custom_domain = true },
-# ]
-
 # Email each quote request to Mitech's own inbox (Mitech account only). Needs Cloudflare Email Routing
-# switched on for the sending domain and robert@mitechjoinery.co.uk verified there. Then uncomment:
+# switched on for the sending domain and robert@mitechjoinery.co.uk verified there. Then uncomment this block
+# and the two MAIL lines under [vars]:
 # [[send_email]]
 # name = "MAIL"
 # destination_address = "robert@mitechjoinery.co.uk"
-# [vars]
+
+[vars]
+# Google switch. "off": every page is sent with noindex, so the site stays out of Google even on the real
+# address (Bob's plan: live for adverts first). "on": Google may list it, and the old mitechjoinery.co.uk
+# pages are sent on to their new pages. Only turn on with Bob's OK.
+INDEX = "off"
 # MAIL_TO = "robert@mitechjoinery.co.uk"
 # MAIL_FROM = "website@mitechelectricgates.co.uk"

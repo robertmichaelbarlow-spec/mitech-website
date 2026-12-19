@@ -139,13 +139,26 @@ async function blogCards(env) {
     return results.map(p => `<article class="post-card"><p class="post-date"><time datetime="${escH(p.date)}">${niceDate(p.date)}</time></p><h2><a href="/post/${escH(p.slug)}">${escH(p.title)}</a></h2><p>${escH(p.summary)}</p><a class="more" href="/post/${escH(p.slug)}">Read the story</a></article>`).join("");
   } catch (e) { console.log("blog list", e.message); return ""; }
 }
+async function blogSitemap(env) { // posts written at /blog-admin go in the sitemap too
+  if (!env.DB) return "";
+  try {
+    const { results } = await env.DB.prepare("SELECT slug, date FROM posts ORDER BY date DESC LIMIT 1000").all();
+    return results.map(p => `<url><loc>https://${DOMAIN}/post/${escH(p.slug)}</loc><lastmod>${escH(p.date)}</lastmod></url>`).join("");
+  } catch (e) { console.log("blog sitemap", e.message); return ""; }
+}
 async function blogPost(env, slug) {
   const p = await env.DB.prepare("SELECT * FROM posts WHERE slug = ?").bind(slug).first().catch(() => null);
   if (!p) return null;
   bin["/__post"] ??= body(ASSETS["/__post"]);
   const photo = p.photo ? `<figure class="post-photo"><img src="${escH(p.photo)}" alt="${escH(p.title)}" loading="eager"></figure>` : "";
+  const url = `https://${DOMAIN}/post/${p.slug}`, org = { "@id": `https://${DOMAIN}/#business` };
+  const ld = JSON.stringify([{ "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.summary,
+    datePublished: p.date, dateModified: p.date, url, mainEntityOfPage: url, inLanguage: "en-GB", author: org, publisher: org,
+    ...(p.photo ? { image: `https://${DOMAIN}${p.photo}` } : {}) }]).replace(/</g, "\\u003c");
   return new TextDecoder().decode(bin["/__post"])
     .replaceAll("/__post", "/post/" + escH(p.slug)).replace('<meta name="robots" content="noindex">', "")
+    .replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">')
+    .replace("</head>", () => `<script type="application/ld+json">${ld}</script>\n</head>`)
     .replaceAll("__P_TITLE__", escH(p.title)).replaceAll("__P_SUMMARY__", escH(p.summary))
     .replaceAll("__P_DATEISO__", escH(p.date)).replaceAll("__P_DATE__", niceDate(p.date))
     .replace("__P_PHOTO__", photo).replace("__P_BODY__", storyHtml(p.body));
@@ -155,25 +168,31 @@ export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     const host = url.hostname;
-    if (url.protocol === "http:" && host !== "localhost") return Response.redirect("https://" + url.host + url.pathname + url.search, 301);
-    // Old site: every old page goes to its own matching page (same name) on the new address. Only switched on
-    // once mitechjoinery.co.uk is routed to this worker, at launch.
+    // Old site: every old page goes to its own matching page (same name) on the new address, in one hop.
+    // Only once mitechjoinery.co.uk is routed to this worker AND the new site is open to Google (INDEX = "on"):
+    // sending the old pages to a hidden site would throw their Google places away.
     if (host === "mitechjoinery.co.uk" || host === "www.mitechjoinery.co.uk") {
+      if (env.INDEX !== "on") return new Response("The new site is not switched on yet.", { status: 503, headers: { "retry-after": "86400" } });
       const p = url.pathname.replace(/\/$/, "") || "/";
       return Response.redirect("https://" + DOMAIN + p, 301);
     }
+    if (url.protocol === "http:" && host !== "localhost") return Response.redirect("https://" + url.host + url.pathname + url.search, 301);
     if (host === "www." + DOMAIN) return Response.redirect("https://" + DOMAIN + url.pathname + url.search, 301);
     if (url.pathname === "/api/quote" && req.method === "POST") return saveQuote(req, env, ctx, url);
     const bm = url.pathname.match(/^\/api\/blog\/(list|save|delete)$/);
     if (bm && req.method === "POST") return blogApi(req, env, url, bm[1]);
 
-    const live = host === DOMAIN;
+    // Open to Google only on the real address AND when INDEX = "on" in wrangler.toml. Until Bob says go, every
+    // page is sent with "noindex", so the site can be live for adverts without showing in Google.
+    const live = host === DOMAIN && env.INDEX === "on";
     const sec = { "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin", "x-frame-options": "DENY",
       "strict-transport-security": "max-age=31536000", "permissions-policy": "camera=(), microphone=(), geolocation=()",
       "content-security-policy": "__CSP__", "cross-origin-opener-policy": "same-origin" };
     if (!live || url.pathname === "/blog-admin") sec["x-robots-tag"] = "noindex"; // preview addresses and the editor stay out of Google
-    if (url.pathname === "/robots.txt") return new Response(live ? `User-agent: *\nAllow: /\nSitemap: https://${DOMAIN}/sitemap.xml\n` : "User-agent: *\nDisallow: /\n", { headers: { "content-type": "text/plain", ...sec } });
-    if (url.pathname === "/sitemap.xml") return new Response('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">__SITEMAP_URLS__</urlset>', { headers: { "content-type": "application/xml", ...sec } });
+    // While hidden, robots.txt does NOT block crawling: Google has to be able to fetch a page to see its
+    // "noindex". Blocking instead can leave a bare address showing in the results.
+    if (url.pathname === "/robots.txt") return new Response(live ? `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /blog-admin\n\nSitemap: https://${DOMAIN}/sitemap.xml\n` : "# Not open to search engines yet: every page is sent with noindex.\nUser-agent: *\nDisallow: /api/\n", { headers: { "content-type": "text/plain; charset=utf-8", ...sec } });
+    if (url.pathname === "/sitemap.xml") return new Response('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">__SITEMAP_URLS__' + await blogSitemap(env) + '</urlset>', { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600", ...sec } });
 
     const path = url.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
     if (path !== url.pathname && ASSETS[path] && url.pathname !== "/") return Response.redirect("https://" + url.host + path + url.search, 301);

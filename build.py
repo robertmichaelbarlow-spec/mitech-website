@@ -76,7 +76,7 @@ def gate_types(exclude=None):
     """Gate types as pressable group buttons (tabs). Without JavaScript every group simply shows."""
     groups = {}
     for c in CATS:
-        if c["slug"] != exclude:
+        if c["slug"] != exclude and not c.get("no_tile"):
             groups.setdefault(c["group"], []).append(c)
     tabs, panels = [], []
     for n, (g, cs) in enumerate(groups.items()):
@@ -177,8 +177,9 @@ YEARS = datetime.date.today().year - int(S["founded"]) + 1
 ORG_ID = BASE + "/#business"
 BUSINESS = {
     "@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": ORG_ID,
-    "name": S["name"], "legalName": S["company"], "url": BASE + "/", "telephone": S["phone_intl"], "email": S["email"],
-    "foundingDate": S["founded"], "logo": BASE + "/img/logo.png",
+    "name": S["name"], "alternateName": ["Mitech Joinery", "Mitech"], "legalName": S["company"], "url": BASE + "/", "telephone": S["phone_intl"], "email": S["email"],
+    "foundingDate": S["founded"], "logo": BASE + "/img/logo.png", "image": BASE + "/img/og.jpg",
+    "founder": {"@type": "Person", "name": "Robert Barlow"},
     "description": "Electric gates and gate automation for homes in Derbyshire, Nottinghamshire and South Yorkshire. Gates designed, made, fitted and automated by one team since 1989.",
     "address": {"@type": "PostalAddress", "streetAddress": S["street"], "addressLocality": S["town"],
                 "addressRegion": S["county"], "postalCode": S["postcode"], "addressCountry": "GB"},
@@ -224,10 +225,11 @@ def layout(meta, body, route):
         strip = lambda t: html.unescape(re.sub(r"<[^>]+>", "", t)).strip()
         schema.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": strip(q), "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in faqs]})
-    if crumbs:
+    trail = meta.get("crumbs") or ([[crumbs, route]] if crumbs else [])
+    if trail:
         schema.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
-            {"@type": "ListItem", "position": 2, "name": crumbs, "item": canonical}]})
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"}] + [
+            {"@type": "ListItem", "position": n + 2, "name": name, "item": BASE + r} for n, (name, r) in enumerate(trail)]})
     ph = S.get("posthog_key", "")
     analytics_meta = f'<meta name="ph-key" content="{esc(ph)}">' if ph else ""
     year = datetime.date.today().year
@@ -240,7 +242,7 @@ def layout(meta, body, route):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canonical}">{'<meta name="robots" content="noindex">' if meta.get("noindex") else ""}
-<meta property="og:type" content="website">
+<meta property="og:type" content="{meta.get('og_type', 'website')}">
 <meta property="og:site_name" content="{esc(S['name'])}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -314,11 +316,21 @@ def layout(meta, body, route):
 """
 
 
+# The day a page's own file last changed (from git), for the sitemap. Google only trusts "lastmod" when it is true.
+import subprocess
+def changed(path):
+    try:
+        d = subprocess.run(["git", "log", "-1", "--format=%cs", "--", str(path)], cwd=here, capture_output=True, text=True).stdout.strip()
+    except OSError:
+        d = ""
+    return d or TODAY
+
 # ---- collect pages ----
 pages = {}
 for p in sorted((site / "pages").glob("*.html")):
     meta, body = page_meta(p)
     route = "/" if p.stem == "index" else "/" + p.stem.replace("__", "/")
+    meta.setdefault("lastmod", changed(p))
     pages[route] = (meta, body)
 # ---- blog: each post is site/posts/<slug>.html (a meta block then the post). It is published at
 # /post/<slug> (the old site's addresses) and listed on /blog, newest first. To add a post, add a file.
@@ -336,9 +348,10 @@ for meta, body, slug in posts:
 <section class="sec"><div class="wrap two-col"><article class="prose post">{body}</article>
 <aside class="side-card"><h2>Free quote</h2><p>Tell us about your gate and we will call you back.</p><p><a class="btn btn-teal" href="/contact">Get a free quote</a></p><p>Or call <a href="tel:{S["phone_intl"]}">{S["phone"]}</a></p></aside></div></section>
 {{{{REVIEWS}}}}'''
-    pmeta = {"title": meta["title"], "description": meta["description"], "crumb": "Blog",
+    pmeta = {"title": meta["title"], "description": meta["description"], "crumbs": [["Blog", "/blog"], [meta["h1"], "/post/" + slug]],
+             "og_type": "article", "lastmod": meta.get("updated", meta["date"]),
              "schema": [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": meta["h1"], "datePublished": meta["date"],
-                         "dateModified": meta.get("updated", meta["date"]), "description": meta["description"], "url": url,
+                         "dateModified": meta.get("updated", meta["date"]), "description": meta["description"], "url": url, "mainEntityOfPage": url,
                          "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID}, "inLanguage": "en-GB"}]}
     pages["/post/" + slug] = (pmeta, page)
 if posts:
@@ -351,7 +364,7 @@ if posts:
 
 # ---- posts Bob writes himself at /blog-admin live in D1 (table posts). The worker fills this template for
 # /post/<slug> when the address is not a baked post. Everything put into it is escaped by the worker.
-pages["/__post"] = ({"title": "__P_TITLE__ | Mitech Electric Gates", "description": "__P_SUMMARY__", "crumb": "Blog", "noindex": True},
+pages["/__post"] = ({"title": "__P_TITLE__ | Mitech Electric Gates", "description": "__P_SUMMARY__", "crumbs": [["Blog", "/blog"]], "noindex": True},
     f'''<section class="hero-sub"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/blog">Blog</a></p>
 <h1>__P_TITLE__</h1><p class="post-date"><time datetime="__P_DATEISO__">__P_DATE__</time></p></div></section>
 <section class="sec"><div class="wrap two-col"><article class="prose post">__P_PHOTO____P_BODY__</article>
@@ -376,6 +389,26 @@ pages["/blog-admin"] = ({"title": "Write a blog post | Mitech Electric Gates", "
 for c in CATS:  # one page per gate type, unless a hand-written page exists
     if not c.get("tile_only") and "/" + c["slug"] not in pages:
         pages["/" + c["slug"]] = category_page(c)
+        pages["/" + c["slug"]][0]["lastmod"] = changed(site / "categories.json")
+
+# ---- /our-work: every job photo we have, by gate style (the old site's "Our work" page keeps its own page) ----
+def our_work():
+    groups = "".join(
+        f'''<h2 class="ow-h"><a href="/{c["slug"]}">{esc(c["name"])}</a></h2><div class="gal">{"".join(f'<figure class="gal-item"><img src="{g["src"]}" alt="{esc(g["alt"])}" width="800" height="600" loading="lazy"><figcaption class="job-tag">{esc(" · ".join(w.strip() for w in g["finish"].split(",")))}</figcaption></figure>' for g in c["gallery"])}</div>'''
+        for c in CATS if c.get("gallery") and not c.get("no_tile"))
+    body = f'''<section class="hero-sub"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Our work</p>
+<h1>Our work</h1><p class="lead">Gates we have made in our Denby workshop and fitted at homes around Derbyshire and Nottinghamshire. Every one was made to measure.</p>
+<p class="hero-call">Call <a href="tel:{S["phone_intl"]}">{S["phone"]}</a> for a free quote.</p></div></section>
+<section class="sec sec-white"><div class="wrap ow">{groups}
+<p class="mt">Looking for a different style? See all the <a href="/hardwood-gates">gates we make</a>, or read about <a href="/electric-gates">electric gates</a>.</p></div></section>
+{{{{BEFORE_AFTER}}}}
+{{{{VIDEOS}}}}
+{{{{REVIEWS}}}}'''
+    return ({"title": "Our Work: Gates We Have Made and Fitted | Mitech", "crumb": "Our work",
+             "description": "Photos of timber and electric gates made in our Denby workshop and fitted at homes across Derbyshire and Nottinghamshire, with before and after photos.",
+             "schema": [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Our work", "url": BASE + "/our-work", "inLanguage": "en-GB", "about": {"@id": ORG_ID}}]}, body)
+if "/our-work" not in pages:
+    pages["/our-work"] = our_work()
 
 css = (site / "styles.css").read_bytes()
 js = (site / "site.js").read_bytes()
@@ -411,15 +444,17 @@ for folder in ("fonts", "img"):
             dest = media / rel.lstrip("/")
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(f, dest)
-if (site / "llms.txt").exists():
-    add("/llms.txt", (site / "llms.txt").read_bytes(), "text/plain; charset=utf-8")
 
 # ---- sitemap: every real page, the home page first ----
-def prio(r):
-    return "1.0" if r == "/" else ("0.9" if r in ("/electric-gates", "/gate-automation", "/contact") else "0.7")
+listed = [r for r in sorted(pages, key=lambda r: (r != "/", r)) if not pages[r][0].get("noindex")]
 sitemap_urls = "".join(
-    f"<url><loc>{BASE}{r}</loc><lastmod>{TODAY}</lastmod><priority>{prio(r)}</priority></url>"
-    for r in sorted(pages, key=lambda r: (r != "/", r)) if not pages[r][0].get("noindex"))
+    f"<url><loc>{BASE}{r}</loc><lastmod>{pages[r][0].get('lastmod', TODAY)}</lastmod></url>" for r in listed)
+
+# ---- llms.txt: the hand-written top of site/llms.txt, then every public page with its one-line summary ----
+if (site / "llms.txt").exists():
+    head = (site / "llms.txt").read_text().split("## Pages")[0].rstrip()
+    lines = "\n".join(f"- [{pages[r][0]['title'].split(' | ')[0]}]({BASE}{r}): {pages[r][0]['description']}" for r in listed)
+    add("/llms.txt", (head + "\n\n## Pages\n\n" + lines + "\n").encode(), "text/plain; charset=utf-8")
 
 # ---- Content-Security-Policy ----
 ph_on = bool(S.get("posthog_key"))
@@ -439,5 +474,28 @@ src = ((here / "src" / "worker.js").read_text()
 # ---- launch check: every old page must have its own matching new page ----
 missing = [r for r in S["old_pages"] if r not in pages]
 print(f"built {len(src) // 1024} KB, {len(pages)} pages: {', '.join(sorted(pages))}")
+
+# ---- SEO checks: every link must land on a real page, and every public page needs its own title, description and one H1 ----
+built = {r: base64.b64decode(a["b64"]).decode() for r, a in assets.items() if a["ct"].startswith("text/html")}
+have = set(assets) | {"/" + f.relative_to(media).as_posix() for f in media.rglob("*") if f.is_file()} | {"/sitemap.xml", "/robots.txt"}
+problems, seen_t, seen_d = [], {}, {}
+for r, h in built.items():
+    for l in sorted(set(re.findall(r'(?:href|src)="(/[^"#?]*)', h))):
+        if l not in have:
+            problems.append(f"{r}: link to {l}, which does not exist")
+    if pages[r][0].get("noindex"):
+        continue
+    t, d = pages[r][0]["title"], pages[r][0]["description"]
+    if len(t) > 65: problems.append(f"{r}: title is {len(t)} letters (keep to 65)")
+    if not 70 <= len(d) <= 160: problems.append(f"{r}: description is {len(d)} letters (keep between 70 and 160)")
+    if t in seen_t: problems.append(f"{r}: same title as {seen_t[t]}")
+    if d in seen_d: problems.append(f"{r}: same description as {seen_d[d]}")
+    seen_t[t], seen_d[d] = r, r
+    n = len(re.findall(r"<h1[\s>]", h))
+    if n != 1: problems.append(f"{r}: has {n} main headings (H1), needs exactly 1")
+    for im in re.findall(r"<main.*?</main>", h, re.S)[0].split("<img")[1:]:
+        if "alt=" not in im.split(">")[0]: problems.append(f"{r}: a photo has no description (alt)")
+for x in problems:
+    print("SEO CHECK:", x)
 if missing:
     print(f"NOT READY TO LAUNCH: {len(missing)} old pages still need their new page: {', '.join(missing)}")

@@ -224,7 +224,7 @@
   "slug": "pathway-style-gates",
   "name": "Classic Pathways gates",
   "title": "Classic Pathways Gates | Spindle Top Wooden Gates | Mitech",
-  "description": "Classic Pathways wooden gates: boarded below, curved spindle top above. Made to measure in Denby in painted or stained Accoya, or oiled Iroko, manual or electric. Free quote: 01773 570577.",
+  "description": "Classic Pathways wooden gates: boarded below, curved spindle top above. Made in Denby in painted or stained Accoya, or oiled Iroko. Free quote: 01773 570577.",
   "h1": "Classic Pathways gates",
   "lead": "Our Classic Pathways design: a boarded lower half with a curved, open spindle top. Privacy low down and a lighter look up top.",
   "short": "A Classic Pathways gate has solid boards on the bottom and a row of spindles under a curved top rail. It gives some privacy and keeps pets in, without looking heavy. We make it to measure in three finishes: Accoya painted, Accoya stained, or Iroko oiled. It can be manual or electric, as a driveway pair or a matching side gate.",
@@ -319,7 +319,7 @@
   "slug": "straight-top-gates",
   "name": "Straight top solid boarded gates",
   "title": "Straight Top Solid Boarded Gates | Wooden Gates | Mitech",
-  "description": "Straight top solid boarded wooden gates for privacy, made to measure in our Denby workshop in Accoya (stained or painted) or oiled Iroko, manual or electric. Free quote: 01773 570577.",
+  "description": "Straight top solid boarded wooden gates for privacy, made to measure in Denby in stained or painted Accoya or oiled Iroko. Free quote: 01773 570577.",
   "h1": "Straight top solid boarded gates",
   "lead": "Close boarded for privacy, with a simple level top that suits both period and modern homes.",
   "short": "A straight top solid boarded gate has close boards with no gaps and a level top rail. It is simple, smart and private. We make them to measure in Accoya, stained or painted, or in oiled Iroko, and can fit motors.",
@@ -454,8 +454,8 @@
   ],
   "related": [
    "accoya-gates",
-   "hardwood-automatic-gates",
-   "purpose-made-wooden-gates"
+   "iroko-gates",
+   "hardwood-automatic-gates"
   ],
   "show_grid": true,
   "group": "Timber gates made in our workshop"
@@ -627,10 +627,85 @@
   ],
   "related": [
    "wooden-electric-gates",
-   "hardwood-gates",
+   "iroko-gates",
    "solid-boarded-serpentine-gates"
   ],
   "group": "Timber gates made in our workshop"
+ },
+ {
+  "slug": "iroko-gates",
+  "name": "Iroko gates",
+  "no_tile": true,
+  "title": "Iroko Gates | Oiled Hardwood Gates Made to Measure | Mitech",
+  "description": "Iroko hardwood gates made to measure in our Denby workshop, oiled to show the grain. Manual or electric, for homes in Derbyshire and Notts. 01773 570577.",
+  "h1": "Iroko gates",
+  "lead": "Iroko is the hardwood we use when you want to see the timber itself: oiled, not painted.",
+  "short": "Iroko is a tough, oily hardwood that stands up well outdoors. We use it for gates that are oiled and left natural, so the grain shows. It is golden when new and weathers to a soft silver grey over time. For painted or stained gates we use Accoya. Iroko gates can be manual or electric.",
+  "sections": [
+   [
+    "Oiled, not painted",
+    "We oil Iroko to bring out the grain and help it shed water. If you want a painted or stained gate, we make it in Accoya, which holds a finish better."
+   ],
+   [
+    "How it ages",
+    "New Iroko is a warm golden brown. Left alone it mellows and then weathers to a soft silver grey. A fresh coat of oil now and then slows that down and keeps more of the colour."
+   ],
+   [
+    "Any of our styles",
+    "We make Iroko gates in our own designs, such as solid boarded serpentine, Classic Pathways and straight top, as well as five bar gates and garage doors to match."
+   ],
+   [
+    "Made to measure",
+    "Every gate is drawn and made for your opening in our Denby workshop, then fitted by our own team."
+   ]
+  ],
+  "faqs": [
+   [
+    "Does Iroko go grey?",
+    "Yes. Like most hardwoods left outdoors, Iroko weathers to a silver grey. Oiling it now and then slows this down."
+   ],
+   [
+    "Iroko or Accoya?",
+    "Choose Iroko if you want a natural, oiled timber look. Choose Accoya if you want the gate painted or stained. We make both and will show you samples."
+   ],
+   [
+    "Can Iroko gates be electric?",
+    "Yes. We design the gate, hinges and motors together, so an Iroko gate can be automated from new."
+   ],
+   [
+    "How do I look after an Iroko gate?",
+    "Wash it down and oil it when it starts to look dry. Ask us which oil to use."
+   ]
+  ],
+  "related": [
+   "accoya-gates",
+   "solid-boarded-serpentine-gates",
+   "pathway-style-gates"
+  ],
+  "group": "Timber gates made in our workshop",
+  "gallery_title": "Our work",
+  "gallery": [
+   {
+    "src": "/img/gallery/sbs-iroko-1.webp",
+    "alt": "Oiled Iroko solid boarded serpentine gates between stone pillars",
+    "finish": "Iroko, oiled"
+   },
+   {
+    "src": "/img/gallery/sbs-iroko-2.webp",
+    "alt": "Oiled Iroko solid boarded serpentine gates in front of a stone cottage",
+    "finish": "Iroko, oiled"
+   },
+   {
+    "src": "/img/gallery/cp-iroko-1.webp",
+    "alt": "Oiled Iroko Classic Pathways gates",
+    "finish": "Iroko, oiled"
+   },
+   {
+    "src": "/img/gallery/cp-iroko-2.webp",
+    "alt": "Oiled Iroko Classic Pathways gates with braces",
+    "finish": "Iroko, oiled"
+   }
+  ]
  },
  {
   "slug": "wooden-garage-doors",
@@ -715,8 +790,8 @@
  {
   "slug": "aluminium-gates",
   "name": "Aluminium gates",
-  "title": "Aluminium Gates | Electric & Manual | Derby & Nottingham | Mitech",
-  "description": "Made-to-measure aluminium gates, manual or electric, fitted by Mitech across Derbyshire and Nottinghamshire. Strong, light and low upkeep. Free quote: 01773 570577.",
+  "title": "Aluminium Gates | Electric and Manual | Mitech",
+  "description": "Made-to-measure aluminium gates, manual or electric, fitted by Mitech across Derbyshire and Nottinghamshire. Strong, light and low upkeep. Call 01773 570577.",
   "h1": "Aluminium gates",
   "lead": "Strong, light gates that need very little looking after, made to measure for your opening and fitted by us.",
   "short": "Aluminium gates are light, strong and do not rot or need painting. They suit modern homes and work very well with electric motors because they are light. We measure, supply, fit and automate aluminium gates across Derbyshire and Nottinghamshire.",
@@ -751,7 +826,59 @@
   "related": [
    "contemporary-gates",
    "electric-sliding-gates",
-   "wooden-electric-gates"
+   "aluminium-gates-nottingham"
+  ],
+  "group": "Aluminium gates, modern gates and fitting"
+ },
+ {
+  "slug": "aluminium-gates-nottingham",
+  "name": "Aluminium gates in Nottingham",
+  "no_tile": true,
+  "title": "Aluminium Gates Nottingham | Electric and Manual | Mitech",
+  "description": "Aluminium driveway gates for homes in Nottingham, measured, fitted and automated by Mitech from our base in nearby Denby. Free quote: 01773 570577.",
+  "h1": "Aluminium gates in Nottingham",
+  "lead": "Made-to-measure aluminium driveway gates for homes in and around Nottingham, fitted and automated by our own team.",
+  "short": "Mitech fits made-to-measure aluminium gates at homes in Nottingham and across Nottinghamshire. We are based in Denby, Derbyshire, about half an hour away. We measure your opening, supply the gate in the style and colour you choose, fit it and can automate it with motors, remotes and an intercom.",
+  "sections": [
+   [
+    "A local firm, not a call centre",
+    "We have made and fitted gates since 1989. The person who measures your drive works with the team that fits your gate."
+   ],
+   [
+    "Swing or sliding",
+    "Aluminium is light, so it suits both. A sliding gate is often the answer on a short or sloping Nottingham drive where swing gates would not have room to open."
+   ],
+   [
+    "Styles and colours",
+    "Slatted, solid, vertical or horizontal boards, in a wide choice of colours, including anthracite grey."
+   ],
+   [
+    "Electric from day one",
+    "We fit the motors, safety devices and intercom ourselves, then test the gate and hand it over with its paperwork."
+   ]
+  ],
+  "faqs": [
+   [
+    "Do you cover all of Nottingham?",
+    "Yes. We fit gates across Nottingham and Nottinghamshire, as well as Derbyshire. Call us with your postcode if you are not sure."
+   ],
+   [
+    "Can you automate aluminium gates?",
+    "Yes. Aluminium gates are light and stiff, so they work well with swing or sliding motors. We fit and test the whole system."
+   ],
+   [
+    "How do I get a price?",
+    "Call 01773 570577 or send us the width of your opening and a few photos. The quote is free."
+   ],
+   [
+    "Do aluminium gates need much looking after?",
+    "Very little. The colour is a baked-on powder coat, so there is no painting. A wash now and then is enough."
+   ]
+  ],
+  "related": [
+   "aluminium-gates",
+   "contemporary-gates",
+   "electric-sliding-gates"
   ],
   "group": "Aluminium gates, modern gates and fitting"
  },
@@ -759,7 +886,7 @@
   "slug": "contemporary-gates",
   "name": "Contemporary gates",
   "title": "Contemporary Gates | Modern Electric Gates | Mitech",
-  "description": "Modern slatted and horizontal-board gates in aluminium or timber, made to measure, manual or electric. Fitted across Derbyshire and Nottinghamshire. 01773 570577.",
+  "description": "Modern slatted and horizontal-board gates in aluminium or timber, made to measure, manual or electric. Fitted in Derbyshire and Nottinghamshire. 01773 570577.",
   "h1": "Contemporary gates",
   "lead": "Clean lines, slatted or horizontal boards, in aluminium or timber. Made to suit modern homes.",
   "short": "Contemporary gates use simple, straight lines, often with horizontal slats. We make them in aluminium or timber, swing or sliding, and fit motors to suit. Every gate is made to measure.",
