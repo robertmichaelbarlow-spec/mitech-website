@@ -79,33 +79,112 @@ async function saveQuote(req, env, ctx, url) {
   return Response.json({ ok: true });
 }
 
-// Live Google reviews: when GOOGLE_PLACES_KEY (secret) and GOOGLE_PLACE_ID are set, the reviews band on each page
-// is rebuilt from Google Places (New), cached for 6 hours. Without them, the reviews baked in by build.py show.
+// Live parts of each page, refreshed by the Worker itself (no rebuild needed):
+//  - Google reviews: GOOGLE_PLACES_KEY (secret) + GOOGLE_PLACE_ID, Places (New), cached 6 hours.
+//  - Facebook rating: FB_PAGE_TOKEN (secret) + FB_PAGE_ID, Graph API, cached 6 hours. Off until Bob's one-time login.
+//  - One review total across Google, Facebook and Yell (Yell typed by hand in site.json review_totals).
+//  - YouTube: the channel's own feeds (long videos and Shorts), cached 12 hours, so new uploads show within a day.
+// Anything that fails keeps what build.py baked in.
+const TOTALS = __TOTALS__;
+const YT = __YT__;
 const escH = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const starsH = n => `<span class="stars" aria-hidden="true">${"&#9733;".repeat(Math.round(n))}</span>`;
-let memo = null;
-async function googleReviews(env, ctx) {
-  if (memo && Date.now() - memo.at < 3_600_000) return memo.html;
-  const key = new Request("https://reviews.cache/google/" + env.GOOGLE_PLACE_ID);
-  const cache = caches.default;
-  let res = await cache.match(key);
-  if (!res) {
+const memo = {};
+async function cachedJson(ctx, name, ttl, get) {
+  const m = memo[name];
+  if (m && Date.now() - m.at < Math.min(ttl, 3600) * 1000) return m.v;
+  const key = new Request("https://live.cache/" + name);
+  let res = await caches.default.match(key);
+  let v;
+  if (res) v = await res.json();
+  else {
+    v = await get();
+    if (v == null) return m ? m.v : null;
+    ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(v), { headers: { "content-type": "application/json", "cache-control": `public, max-age=${ttl}` } })));
+  }
+  memo[name] = { at: Date.now(), v };
+  return v;
+}
+async function googlePlace(env, ctx) {
+  if (!env.GOOGLE_PLACES_KEY || !env.GOOGLE_PLACE_ID) return null;
+  return cachedJson(ctx, "google/" + env.GOOGLE_PLACE_ID, 21600, async () => {
     const api = await fetch(`https://places.googleapis.com/v1/places/${encodeURIComponent(env.GOOGLE_PLACE_ID)}?languageCode=en-GB`, {
       headers: { "X-Goog-Api-Key": env.GOOGLE_PLACES_KEY, "X-Goog-FieldMask": "rating,userRatingCount,reviews,googleMapsUri" } });
     if (!api.ok) { console.log("places failed", api.status); return null; }
-    res = new Response(await api.text(), { headers: { "content-type": "application/json", "cache-control": "public, max-age=21600" } });
-    ctx.waitUntil(cache.put(key, res.clone()));
-  }
-  const p = await res.json();
-  const reviews = (p.reviews || []).filter(r => r.text?.text);
-  if (!reviews.length) return null;
+    return api.json();
+  });
+}
+async function facebookRating(env, ctx) {
+  if (!env.FB_PAGE_TOKEN || !env.FB_PAGE_ID) return null;
+  return cachedJson(ctx, "facebook/" + env.FB_PAGE_ID, 21600, async () => {
+    const api = await fetch(`https://graph.facebook.com/v21.0/${encodeURIComponent(env.FB_PAGE_ID)}?fields=overall_star_rating,rating_count&access_token=${encodeURIComponent(env.FB_PAGE_TOKEN)}`);
+    if (!api.ok) { console.log("facebook failed", api.status); return null; }
+    const j = await api.json();
+    return j.rating_count ? { rating: j.overall_star_rating, count: j.rating_count } : null;
+  });
+}
+// Same sum as build.py review_total_text(): keep the two in step.
+function totalText(tot) {
+  const have = [["google", "Google"], ["facebook", "Facebook"], ["yell", "Yell"]].filter(([k]) => tot[k]?.count).map(([k, n]) => [n, tot[k]]);
+  if (!have.length) return null;
+  const count = have.reduce((a, [, v]) => a + v.count, 0);
+  const avg = have.reduce((a, [, v]) => a + v.rating * v.count, 0) / count;
+  const names = have.map(([n]) => n);
+  return { avg, text: `${avg.toFixed(1)} average from ${count} reviews on ${names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names.at(-1) : names[0]}` };
+}
+async function reviewsLive(env, ctx) {
+  const [p, fb] = await Promise.all([googlePlace(env, ctx).catch(() => null), facebookRating(env, ctx).catch(() => null)]);
+  if (!p && !fb) return null;
+  const tot = { ...TOTALS };
+  if (p?.userRatingCount) tot.google = { rating: p.rating, count: p.userRatingCount };
+  if (fb) tot.facebook = fb;
+  const t = totalText(tot);
+  const score = t ? `${starsH(t.avg)} <span>${escH(t.text)}</span>` : "";
+  const reviews = (p?.reviews || []).filter(r => r.text?.text);
+  if (!reviews.length) return { score };
   const cards = reviews.map(r => `<figure class="rev-card">${starsH(r.rating || 5)}<blockquote>${escH(r.text.text)}</blockquote><figcaption><b>${escH(r.authorAttribution?.displayName || "Google user")}</b> on Google, ${escH(r.relativePublishTimeDescription || "")}</figcaption></figure>`).join("");
-  const score = p.rating ? `${starsH(p.rating)} <span>${p.rating.toFixed(1)} from ${p.userRatingCount} Google reviews</span>` : "";
   const links = `<a href="${escH(p.googleMapsUri)}" rel="noopener">See all our Google reviews</a>, or read them on <a href="https://www.facebook.com/Woodengatesforsale/reviews" rel="noopener">Facebook</a> and <a href="https://www.yell.com/biz/mitech-joinery-ripley-9816347/" rel="noopener">Yell</a>`;
-  const band = `<section class="reviews" aria-labelledby="rev-h"><div class="wrap"><div class="rev-head"><h2 id="rev-h">What our customers say</h2><p class="rev-score">${score}</p><p class="rev-links">${links}</p></div><div class="rev-row">${cards}</div><p class="rev-src">Reviews from Google</p></div></section>`;
-  const side = `<div class="rev-side" aria-labelledby="rev-h"><div class="rev-head"><h2 id="rev-h">What our customers say</h2><p class="rev-score">${score}</p></div><div class="rev-row">${cards}</div><p class="rev-links">${links}</p></div>`;
-  memo = { at: Date.now(), html: { band, side } };
-  return memo.html;
+  return { score,
+    band: `<section class="reviews" aria-labelledby="rev-h"><div class="wrap"><div class="rev-head"><h2 id="rev-h">What our customers say</h2><p class="rev-score">${score}</p><p class="rev-links">${links}</p></div><div class="rev-row">${cards}</div><p class="rev-src">Reviews from Google</p></div></section>`,
+    side: `<div class="rev-side" aria-labelledby="rev-h"><div class="rev-head"><h2 id="rev-h">What our customers say</h2><p class="rev-score">${score}</p></div><div class="rev-row">${cards}</div><p class="rev-links">${links}</p></div>` };
+}
+const unXml = t => t.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, "&");
+async function ytFeed(list) {
+  const r = await fetch(`https://www.youtube.com/feeds/videos.xml?playlist_id=${list}`, { headers: { "user-agent": "Mozilla/5.0 (Mitech website)" } });
+  if (!r.ok) { console.log("youtube feed failed", list, r.status); return null; }
+  const xml = await r.text();
+  return [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, e]) => ({
+    id: (e.match(/<yt:videoId>([\w-]{11})<\/yt:videoId>/) || [])[1],
+    title: unXml((e.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || ""),
+    published: (e.match(/<published>([^<]+)<\/published>/) || [])[1] || "" })).filter(v => v.id);
+}
+async function videosLive(ctx) {
+  const ch = YT.channel.slice(2); // UCxxxx -> xxxx; UULF = long videos only, UUSH = Shorts only
+  const v = await cachedJson(ctx, "youtube/" + ch, 43200, async () => {
+    const [long, shorts] = await Promise.all([ytFeed("UULF" + ch), ytFeed("UUSH" + ch)]);
+    if (!long?.length && !shorts?.length) return null;
+    return { long: (long || []).slice(0, YT.long), shorts: (shorts || []).slice(0, YT.shorts) };
+  });
+  if (!v) return null;
+  const mins = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  const thumb = id => `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">`;
+  const vids = v.long.map(x => `<a class="vs-item vs-long" href="https://www.youtube.com/watch?v=${x.id}" data-yt="${x.id}" rel="noopener"><span class="vs-thumb">${thumb(x.id)}<span class="vs-play" aria-hidden="true">${YT.ico40}</span><span class="vs-len">${YT.secs[x.id] ? mins(YT.secs[x.id]) : "Video"}</span></span><span class="vs-title">${escH(x.title)}</span></a>`).join("");
+  const shorts = v.shorts.map(x => `<a class="vs-item vs-short" href="https://www.youtube.com/shorts/${x.id}" data-yt="${x.id}" data-tall rel="noopener"><span class="vs-thumb">${thumb(x.id)}<span class="vs-play" aria-hidden="true">${YT.ico30}</span><span class="vs-len">Short</span></span><span class="vs-title">${escH(x.title)}</span></a>`).join("");
+  return vids + shorts;
+}
+async function livePage(page, env, ctx) {
+  const wantRev = page.includes("<!--REVIEWS") , wantVid = page.includes("<!--VSTRIP-->");
+  if (!wantRev && !wantVid) return null;
+  const [rev, vid] = await Promise.all([
+    wantRev ? reviewsLive(env, ctx).catch(e => (console.log("reviews", e.message), null)) : null,
+    wantVid ? videosLive(ctx).catch(e => (console.log("videos", e.message), null)) : null]);
+  if (!rev && !vid) return null;
+  let out = page;
+  if (rev?.band) out = out.replace(/<!--REVIEWS-->[\s\S]*?<!--\/REVIEWS-->/, () => rev.band);
+  if (rev?.side) out = out.replace(/<!--REVIEWS_SIDE-->[\s\S]*?<!--\/REVIEWS_SIDE-->/, () => rev.side);
+  if (rev?.score && !rev.band) out = out.replace(/(<p class="rev-score">)[\s\S]*?(<\/p>)/g, (_, a, b) => a + rev.score + b);
+  if (vid) out = out.replace(/<!--VSTRIP-->[\s\S]*?<!--\/VSTRIP-->/g, () => vid);
+  return out;
 }
 
 
@@ -280,14 +359,9 @@ export default {
     }
     if (!a) return new Response(notFound(), { status: 404, headers: { "content-type": "text/html; charset=utf-8", ...sec } });
     bin[path] ??= body(a);
-    if (a.ct.startsWith("text/html") && env.GOOGLE_PLACES_KEY && env.GOOGLE_PLACE_ID) {
-      const page = new TextDecoder().decode(bin[path]);
-      if (page.includes("<!--REVIEWS-->") || page.includes("<!--REVIEWS_SIDE-->")) {
-        const live = await googleReviews(env, ctx).catch(e => (console.log("reviews", e.message), null));
-        if (live) return new Response(page.replace(/<!--REVIEWS-->[\s\S]*?<!--\/REVIEWS-->/, () => live.band)
-            .replace(/<!--REVIEWS_SIDE-->[\s\S]*?<!--\/REVIEWS_SIDE-->/, () => live.side),
-          { headers: { "content-type": a.ct, "cache-control": "public, max-age=300", ...sec } });
-      }
+    if (a.ct.startsWith("text/html")) {
+      const live = await livePage(new TextDecoder().decode(bin[path]), env, ctx);
+      if (live) return new Response(live, { headers: { "content-type": a.ct, "cache-control": "public, max-age=300", ...sec } });
     }
     const long = /^\/(fonts|img)\//.test(path) || /\?v=/.test(req.url);
     return new Response(bin[path], { headers: { "content-type": a.ct,

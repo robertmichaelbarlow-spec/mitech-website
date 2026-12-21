@@ -1,70 +1,326 @@
 {
-  "_note": "Gate planner on the home page (Bob, 21 Dec 2026). Each answer can have Bob's tip and a photo. Tips starting with [TIP TO COME] are placeholders until Bob writes them. 'part' tells the drawing what to add.",
-  "intro": "Answer a few quick taps and watch your gate come together. At the end, Robert gets your answers and calls you back.",
-  "tip_placeholder": "[TIP TO COME] Bob's tip for this answer goes here.",
-  "questions": [
-    {"id": "area", "q": "Where's the gate?", "options": [
-      {"a": "Derby and around", "img": "/img/types/wooden-electric-gates.webp"},
-      {"a": "Nottingham and around", "img": "/img/types/aluminium-gates-nottingham.webp"},
-      {"a": "Chesterfield or Sheffield", "img": "/img/types/iroko-gates.webp"},
-      {"a": "Leicester and around", "img": "/img/types/straight-top-gates.webp"},
-      {"a": "Somewhere else", "img": "/img/types/hardwood-gates.webp"}]},
-    {"id": "type", "q": "Swing or sliding?", "options": [
-      {"a": "Swing", "part": "swing", "img": "/img/types/wooden-electric-gates.webp"},
-      {"a": "Sliding", "part": "slide", "img": "/img/types/electric-sliding-gates.webp"},
-      {"a": "Not sure yet", "part": "swing", "img": "/img/types/hardwood-automatic-gates.webp"}]},
-    {"id": "leaves", "q": "A pair, or a single gate?", "options": [
-      {"a": "A pair", "part": "pair", "img": "/img/gallery/sbs-iroko-1.webp"},
-      {"a": "A single gate", "part": "single", "img": "/img/types/contemporary-gates.webp"},
-      {"a": "Not sure yet", "part": "pair", "img": "/img/gallery/cp-painted-1.webp"}]},
-    {"id": "width", "q": "Roughly how wide is the opening?", "sub": "Between the posts or piers.", "options": [
-      {"a": "Under 3 metres", "part": "w:under 3 m"},
-      {"a": "3 to 4 metres", "part": "w:3 to 4 m"},
-      {"a": "4 to 5 metres", "part": "w:4 to 5 m"},
-      {"a": "Over 5 metres", "part": "w:over 5 m"},
-      {"a": "Not sure", "part": "w:we'll measure"}]},
-    {"id": "ground", "q": "What's the ground at the gate?", "options": [
-      {"a": "Tarmac", "part": "g:#3a3f44"},
-      {"a": "Gravel", "part": "g:#b9ab92"},
-      {"a": "Resin", "part": "g:#a88a62"},
-      {"a": "Block paved", "part": "g:#9a6b55"},
-      {"a": "Concrete", "part": "g:#a9adb0"}]},
-    {"id": "slope", "q": "Does the drive slope?", "options": [
-      {"a": "Flat", "part": "s:0"},
-      {"a": "A gentle slope", "part": "s:1"},
-      {"a": "A steep slope", "part": "s:2"},
-      {"a": "Not sure", "part": "s:0"}]},
-    {"id": "power", "q": "Is there power at the gateway?", "options": [
-      {"a": "Yes", "part": "p:0"},
-      {"a": "No", "part": "p:1", "next": "powerdist"},
-      {"a": "Not sure", "part": "p:1"}]},
-    {"id": "powerdist", "q": "How far away is the nearest power?", "only_after": "power", "options": [
-      {"a": "Under 10 metres", "part": "p:1"},
-      {"a": "10 to 25 metres", "part": "p:2"},
-      {"a": "25 to 50 metres", "part": "p:3"},
-      {"a": "Over 50 metres", "part": "p:3"}]},
-    {"id": "want", "q": "What do you most want from it?", "options": [
-      {"a": "Privacy", "img": "/img/gallery/sbs-stained-1.webp"},
-      {"a": "Security", "img": "/img/types/solid-boarded-serpentine-gates.webp"},
-      {"a": "Style", "img": "/img/gallery/cp-painted-2.webp"},
-      {"a": "All three", "img": "/img/gallery/sbs-painted-grey.webp"}]},
-    {"id": "material", "q": "Which material?", "options": [
-      {"a": "Accoya, painted or stained", "part": "m:accoya", "img": "/img/gallery/cp-painted-3.webp"},
-      {"a": "Iroko, oiled", "part": "m:iroko", "img": "/img/gallery/sbs-iroko-2.webp"},
-      {"a": "Aluminium, fully welded (not bonded)", "part": "m:alu", "img": "/img/types/aluminium-gates.webp"},
-      {"a": "Not sure yet", "part": "m:accoya", "img": "/img/gallery/cp-stained-1.webp"}]},
-    {"id": "intercom", "q": "Would you like an intercom?", "options": [
-      {"a": "Yes, with video", "part": "i:1"},
-      {"a": "Yes, sound only", "part": "i:1"},
-      {"a": "A keypad is enough", "part": "i:2"},
-      {"a": "No thanks", "part": "i:0"}]},
-    {"id": "new", "q": "New gates, or automate the ones you have?", "options": [
-      {"a": "New gates", "want": "New electric gates"},
-      {"a": "Automate my existing gates", "want": "Automate my existing gate", "note": "We automate existing gates only after a site survey. Old hinges and posts often need changing."}]},
-    {"id": "when", "q": "When would you like it done?", "options": [
-      {"a": "As soon as possible"},
-      {"a": "In the next 3 months"},
-      {"a": "Later in the year"},
-      {"a": "Just looking for now"}]}
-  ]
+ "_note": "Gate planner on the home page (Bob, 21 Dec 2026). Each answer can have Bob's tip and a photo. Tips starting with [TIP TO COME] are placeholders until Bob writes them. 'part' tells the drawing what to add.",
+ "intro": "Answer a few quick taps and watch your gate come together. At the end, Robert gets your answers and calls you back.",
+ "tip_placeholder": "[TIP TO COME] Bob's tip for this answer goes here.",
+ "questions": [
+  {
+   "id": "area",
+   "q": "Where's the gate?",
+   "options": [
+    {
+     "a": "Derby and around",
+     "img": "/img/types/wooden-electric-gates.webp"
+    },
+    {
+     "a": "Nottingham and around",
+     "img": "/img/types/aluminium-gates-nottingham.webp"
+    },
+    {
+     "a": "Chesterfield or Sheffield",
+     "img": "/img/types/iroko-gates.webp"
+    },
+    {
+     "a": "Leicester and around",
+     "img": "/img/types/straight-top-gates.webp"
+    },
+    {
+     "a": "Somewhere else",
+     "img": "/img/types/hardwood-gates.webp"
+    }
+   ]
+  },
+  {
+   "id": "type",
+   "q": "Swing or sliding?",
+   "options": [
+    {
+     "a": "Swing",
+     "part": "swing",
+     "img": "/img/types/wooden-electric-gates.webp"
+    },
+    {
+     "a": "Sliding",
+     "part": "slide",
+     "img": "/img/sliding/cream-front.webp"
+    },
+    {
+     "a": "Not sure yet",
+     "part": "swing",
+     "img": "/img/types/hardwood-automatic-gates.webp"
+    }
+   ]
+  },
+  {
+   "id": "leaves",
+   "q": "A pair, or a single gate?",
+   "options": [
+    {
+     "a": "A pair",
+     "part": "pair",
+     "img": "/img/gallery/sbs-iroko-1.webp"
+    },
+    {
+     "a": "A single gate",
+     "part": "single",
+     "img": "/img/types/contemporary-gates.webp"
+    },
+    {
+     "a": "Not sure yet",
+     "part": "pair",
+     "img": "/img/gallery/cp-painted-1.webp"
+    }
+   ]
+  },
+  {
+   "id": "width",
+   "q": "Roughly how wide is the opening?",
+   "sub": "Between the posts or piers.",
+   "options": [
+    {
+     "a": "Under 3 metres",
+     "part": "w:under 3 m",
+     "img": "/img/sliding/black-single-front.webp"
+    },
+    {
+     "a": "3 to 4 metres",
+     "part": "w:3 to 4 m",
+     "img": "/img/sliding/black-flat-front.webp"
+    },
+    {
+     "a": "4 to 5 metres",
+     "part": "w:4 to 5 m",
+     "img": "/img/sliding/sage-front.webp"
+    },
+    {
+     "a": "Over 5 metres",
+     "part": "w:over 5 m",
+     "img": "/img/sliding/grey-flat-back.webp"
+    },
+    {
+     "a": "Not sure",
+     "part": "w:we'll measure",
+     "img": "/img/sliding/stone-black-front.webp"
+    }
+   ]
+  },
+  {
+   "id": "ground",
+   "q": "What's the ground at the gate?",
+   "options": [
+    {
+     "a": "Tarmac",
+     "part": "g:#3a3f44",
+     "img": "/img/sliding/grey-flat-front.webp"
+    },
+    {
+     "a": "Gravel",
+     "part": "g:#b9ab92",
+     "img": "/img/sliding/black-flat-back.webp"
+    },
+    {
+     "a": "Resin",
+     "part": "g:#a88a62",
+     "img": "/img/sliding/grey-rail.webp"
+    },
+    {
+     "a": "Block paved",
+     "part": "g:#9a6b55",
+     "img": "/img/sliding/sage-front.webp"
+    },
+    {
+     "a": "Concrete",
+     "part": "g:#a9adb0",
+     "img": "/img/sliding/peak-iroko-back.webp"
+    }
+   ]
+  },
+  {
+   "id": "slope",
+   "q": "Does the drive slope?",
+   "options": [
+    {
+     "a": "Flat",
+     "part": "s:0",
+     "img": "/img/sliding/black-flat-front.webp"
+    },
+    {
+     "a": "A gentle slope",
+     "part": "s:1",
+     "img": "/img/sliding/stone-black-front.webp"
+    },
+    {
+     "a": "A steep slope",
+     "part": "s:2",
+     "img": "/img/sliding/stone-black-back.webp"
+    },
+    {
+     "a": "Not sure",
+     "part": "s:0",
+     "img": "/img/sliding/cream-front.webp"
+    }
+   ]
+  },
+  {
+   "id": "power",
+   "q": "Is there power at the gateway?",
+   "options": [
+    {
+     "a": "Yes",
+     "part": "p:0",
+     "img": "/img/sliding/cedar-back.webp"
+    },
+    {
+     "a": "No",
+     "part": "p:1",
+     "next": "powerdist",
+     "img": "/img/sliding/peak-iroko-front.webp"
+    },
+    {
+     "a": "Not sure",
+     "part": "p:1",
+     "img": "/img/sliding/black-single-back.webp"
+    }
+   ]
+  },
+  {
+   "id": "powerdist",
+   "q": "How far away is the nearest power?",
+   "only_after": "power",
+   "options": [
+    {
+     "a": "Under 10 metres",
+     "part": "p:1",
+     "img": "/img/sliding/cedar-back.webp"
+    },
+    {
+     "a": "10 to 25 metres",
+     "part": "p:2",
+     "img": "/img/sliding/black-single-back.webp"
+    },
+    {
+     "a": "25 to 50 metres",
+     "part": "p:3",
+     "img": "/img/sliding/peak-iroko-back.webp"
+    },
+    {
+     "a": "Over 50 metres",
+     "part": "p:3",
+     "img": "/img/sliding/peak-iroko-front.webp"
+    }
+   ]
+  },
+  {
+   "id": "want",
+   "q": "What do you most want from it?",
+   "options": [
+    {
+     "a": "Privacy",
+     "img": "/img/gallery/sbs-stained-1.webp"
+    },
+    {
+     "a": "Security",
+     "img": "/img/types/solid-boarded-serpentine-gates.webp"
+    },
+    {
+     "a": "Style",
+     "img": "/img/gallery/cp-painted-2.webp"
+    },
+    {
+     "a": "All three",
+     "img": "/img/gallery/sbs-painted-grey.webp"
+    }
+   ]
+  },
+  {
+   "id": "material",
+   "q": "Which material?",
+   "options": [
+    {
+     "a": "Accoya, painted or stained",
+     "part": "m:accoya",
+     "img": "/img/gallery/cp-painted-3.webp"
+    },
+    {
+     "a": "Iroko, oiled",
+     "part": "m:iroko",
+     "img": "/img/gallery/sbs-iroko-2.webp"
+    },
+    {
+     "a": "Aluminium, fully welded (not bonded)",
+     "part": "m:alu",
+     "img": "/img/types/aluminium-gates.webp"
+    },
+    {
+     "a": "Not sure yet",
+     "part": "m:accoya",
+     "img": "/img/gallery/cp-stained-1.webp"
+    }
+   ]
+  },
+  {
+   "id": "intercom",
+   "q": "Would you like an intercom?",
+   "options": [
+    {
+     "a": "Yes, with video",
+     "part": "i:1",
+     "img": "/img/sliding/cedar-back.webp"
+    },
+    {
+     "a": "Yes, sound only",
+     "part": "i:1",
+     "img": "/img/sliding/cedar-front.webp"
+    },
+    {
+     "a": "A keypad is enough",
+     "part": "i:2",
+     "img": "/img/sliding/black-slat.webp"
+    },
+    {
+     "a": "No thanks",
+     "part": "i:0",
+     "img": "/img/sliding/black-curve.webp"
+    }
+   ]
+  },
+  {
+   "id": "new",
+   "q": "New gates, or automate the ones you have?",
+   "options": [
+    {
+     "a": "New gates",
+     "want": "New electric gates",
+     "img": "/img/sliding/cream-back.webp"
+    },
+    {
+     "a": "Automate my existing gates",
+     "want": "Automate my existing gate",
+     "note": "We automate existing gates only after a site survey. Old hinges and posts often need changing.",
+     "img": "/img/types/hardwood-automatic-gates.webp"
+    }
+   ]
+  },
+  {
+   "id": "when",
+   "q": "When would you like it done?",
+   "options": [
+    {
+     "a": "As soon as possible",
+     "img": "/img/sliding/iroko-swan.webp"
+    },
+    {
+     "a": "In the next 3 months",
+     "img": "/img/sliding/alu-slat-front.webp"
+    },
+    {
+     "a": "Later in the year",
+     "img": "/img/sliding/grey-rail.webp"
+    },
+    {
+     "a": "Just looking for now",
+     "img": "/img/sliding/peak-iroko-front.webp"
+    }
+   ]
+  }
+ ]
 }

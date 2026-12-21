@@ -133,7 +133,92 @@
    "aluminium-gates",
    "wooden-electric-gates"
   ],
-  "group": "Electric gates"
+  "group": "Electric gates",
+  "pairs_title": "Front and back",
+  "pairs_intro": "Every sliding gate has two faces: the side your visitors see, and the side you see from the house, with the frame, braces and motor. Press a photo to turn it round.",
+  "pairs": [
+   {
+    "front": "/img/sliding/cream-front.webp",
+    "back": "/img/sliding/cream-back.webp",
+    "alt": "Cream painted sliding gate with a curved spindle top",
+    "finish": "Painted, spindle top",
+    "other": "back"
+   },
+   {
+    "front": "/img/sliding/sage-front.webp",
+    "back": "/img/sliding/sage-back.webp",
+    "alt": "Sage painted sliding gate with a curved top",
+    "finish": "Painted, curved top",
+    "other": "back"
+   },
+   {
+    "front": "/img/sliding/peak-iroko-front.webp",
+    "back": "/img/sliding/peak-iroko-back.webp",
+    "alt": "Iroko sliding gate with spindles in the Peak District",
+    "finish": "Iroko, oiled, Peak District",
+    "other": "back"
+   },
+   {
+    "front": "/img/sliding/stone-black-front.webp",
+    "back": "/img/sliding/stone-black-back.webp",
+    "alt": "Black painted sliding gate with a curved top between stone walls",
+    "finish": "Painted black, curved top",
+    "other": "back"
+   },
+   {
+    "front": "/img/sliding/black-flat-front.webp",
+    "back": "/img/sliding/black-flat-back.webp",
+    "alt": "Black painted straight top sliding gate",
+    "finish": "Painted black, straight top",
+    "other": "back"
+   },
+   {
+    "front": "/img/sliding/grey-flat-front.webp",
+    "back": "/img/sliding/grey-flat-back.webp",
+    "alt": "Grey painted straight top sliding gate",
+    "finish": "Painted grey, straight top",
+    "other": "back"
+   },
+   {
+    "front": "/img/sliding/cedar-front.webp",
+    "back": "/img/sliding/cedar-back.webp",
+    "alt": "Oiled timber straight top sliding gate",
+    "finish": "Oiled timber, straight top",
+    "other": "back"
+   },
+   {
+    "front": "/img/sliding/black-single-front.webp",
+    "back": "/img/sliding/black-single-back.webp",
+    "alt": "Black sliding gate between brick piers",
+    "finish": "Black, straight top",
+    "other": "back"
+   },
+   {
+    "front": "/img/sliding/alu-slat-front.webp",
+    "back": "/img/sliding/alu-slat-back.webp",
+    "alt": "Grey aluminium sliding gate with open slats at the top",
+    "finish": "Aluminium, slatted",
+    "other": "other view"
+   }
+  ],
+  "gallery_title": "More sliding gates we have made",
+  "gallery": [
+   {
+    "src": "/img/sliding/grey-rail.webp",
+    "alt": "Grey painted sliding gate with a railed top",
+    "finish": "Painted grey, railed top"
+   },
+   {
+    "src": "/img/sliding/black-curve.webp",
+    "alt": "Black painted curved top sliding gate between brick piers",
+    "finish": "Painted black, curved top"
+   },
+   {
+    "src": "/img/sliding/black-slat.webp",
+    "alt": "Black aluminium slatted sliding gate",
+    "finish": "Aluminium, slatted"
+   }
+  ]
  },
  {
   "slug": "solid-boarded-serpentine-gates",

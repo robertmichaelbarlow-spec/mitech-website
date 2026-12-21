@@ -31,13 +31,25 @@ def social_links(cls):
 def stars(n=5):
     return '<span class="stars" aria-hidden="true">' + "&#9733;" * n + "</span>"
 
+PLATFORMS = (("google", "Google"), ("facebook", "Facebook"), ("yell", "Yell"))
+
+def review_total_text(tot):
+    """One line for every platform together: weighted average and total count (the platforms give no 5-star count).
+    The Worker has the same sum in totalText() for the live numbers: keep the two in step."""
+    have = [(n, tot[k]) for k, n in PLATFORMS if tot.get(k) and tot[k].get("count")]
+    count = sum(v["count"] for _, v in have)
+    avg = sum(v["rating"] * v["count"] for _, v in have) / count
+    names = [n for n, _ in have]
+    where = ", ".join(names[:-1]) + " and " + names[-1] if len(names) > 1 else names[0]
+    return f"{avg:.1f} average from {count} reviews on {where}"
+
 def reviews_side():
     """What our customers say, as the right-hand column beside the intro (Bob: gets people to the gates sooner)."""
     L = S["review_links"]
     items = [f'<a href="{u}" rel="noopener">{n}</a>' for n, u in (("Google", L.get("google")), ("Facebook", L.get("facebook")), ("Yell", L.get("yell"))) if u]
     links = ", ".join(items[:-1]) + " and " + items[-1] if len(items) > 1 else "".join(items)
     cards = "".join(f'''<figure class="rev-card">{stars()}<blockquote>{esc(r["text"])}</blockquote><figcaption><b>{esc(r["name"])}</b> on {esc(r["source"])}</figcaption></figure>''' for r in S["reviews_fallback"])
-    return f'''<!--REVIEWS_SIDE--><div class="rev-side" aria-labelledby="rev-h"><div class="rev-head"><h2 id="rev-h">What our customers say</h2><p class="rev-score">{stars()} <span>Rated 5 stars on Yell</span></p></div>
+    return f'''<!--REVIEWS_SIDE--><div class="rev-side" aria-labelledby="rev-h"><div class="rev-head"><h2 id="rev-h">What our customers say</h2><p class="rev-score">{stars()} <span>{review_total_text(S["review_totals"])}</span></p></div>
 <div class="rev-row">{cards}</div><p class="rev-links">Read more reviews on {links}</p></div><!--/REVIEWS_SIDE-->'''
 
 def reviews_block():
@@ -46,7 +58,7 @@ def reviews_block():
     links = ", ".join(items[:-1]) + " and " + items[-1] if len(items) > 1 else "".join(items)
     cards = "".join(f'''<figure class="rev-card">{stars()}<blockquote>{esc(r["text"])}</blockquote><figcaption><b>{esc(r["name"])}</b> on {esc(r["source"])}</figcaption></figure>''' for r in S["reviews_fallback"])
     return f'''<!--REVIEWS--><section class="reviews" aria-labelledby="rev-h"><div class="wrap">
-<div class="rev-head"><h2 id="rev-h">What our customers say</h2><p class="rev-score">{stars()} <span>Rated 5 stars on Yell</span></p><p class="rev-links">Read more reviews on {links}</p></div>
+<div class="rev-head"><h2 id="rev-h">What our customers say</h2><p class="rev-score">{stars()} <span>{review_total_text(S["review_totals"])}</span></p><p class="rev-links">Read more reviews on {links}</p></div>
 <div class="rev-row">{cards}</div></div></section><!--/REVIEWS-->'''
 
 def mins(secs):
@@ -59,7 +71,7 @@ def videos_block():
     shorts = "".join(f'''<a class="vs-item vs-short" href="https://www.youtube.com/shorts/{v["id"]}" data-yt="{v["id"]}" data-tall rel="noopener"><span class="vs-thumb"><img src="https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="vs-play" aria-hidden="true">{icon("youtube", 30)}</span><span class="vs-len">Short</span></span><span class="vs-title">{esc(v["title"])}</span></a>''' for v in S["shorts"])
     return f'''<section class="sec sec-dark social-sec vs-sec" aria-labelledby="vid-h"><div class="wrap-wide">
 <div class="vs-head"><div><h2 id="vid-h">Watch our jobs</h2><p>Real gates, real customers, filmed by us. Press any video to play it here.</p></div><div class="follow"><span>Follow us</span>{social_links("follow-btn")}</div></div>
-<div class="vstrip">{vids}{shorts}</div>
+<div class="vstrip"><!--VSTRIP-->{vids}{shorts}<!--/VSTRIP--></div>
 </div></section>
 <dialog class="vs-box" aria-label="Video"><button class="vs-close" type="button" aria-label="Close video">&times;</button><div class="vs-frame"></div></dialog>'''
 
@@ -192,6 +204,9 @@ def category_page(c):
     if c.get("gallery"):
         figs = "".join(f'''<figure class="gal-item"><img src="{g["src"]}" alt="{esc(g["alt"])}" width="800" height="600" loading="lazy"><figcaption class="job-tag">{esc(" · ".join(w.strip() for w in g["finish"].split(",")))}</figcaption></figure>''' for g in c["gallery"])
         gallery = f'''<section class="sec sec-white"><div class="wrap"><div class="sec-head"><h2>{esc(c.get("gallery_title", "Our work"))}</h2></div><div class="gal">{figs}</div></div></section>'''
+    if c.get("pairs"):
+        cards = "".join(f'''<figure class="fb-card"><button class="fb-flip" type="button" aria-pressed="false" aria-label="Turn round: {esc(p["alt"])}"><span class="fb-face fb-front"><img src="{p["front"]}" alt="{esc(p["alt"])}, front" width="1024" height="768" loading="lazy"><span class="fb-hint">Front</span></span><span class="fb-face fb-back"><img src="{p["back"]}" alt="{esc(p["alt"])}, {esc(p.get("other", "back"))}" width="1024" height="768" loading="lazy"><span class="fb-hint">{esc(p.get("other", "back").capitalize())}</span></span></button><figcaption class="job-tag">{esc(" · ".join(w.strip() for w in p["finish"].split(",")))}</figcaption></figure>''' for p in c["pairs"])
+        gallery = f'''<section class="sec sec-white fb-sec"><div class="wrap"><div class="sec-head"><h2>{esc(c.get("pairs_title", "Front and back"))}</h2><p>{esc(c.get("pairs_intro", ""))}</p></div><div class="fb-grid">{cards}</div></div></section>''' + gallery
     grid = f'''<section class="sec sec-white"><div class="wrap"><div class="sec-head"><h2>All our gate styles</h2></div>{gate_types(c["slug"])}</div></section>''' if c.get("show_grid") else ""
     body = f'''<section class="hero-sub cat-hero"><div class="wrap cat-hero-grid"><div>
 <p class="crumbs"><a href="/">Home</a> / {esc(c["name"])}</p>
@@ -303,7 +318,7 @@ def layout(meta, body, route):
 </head>
 <body class="{meta.get('body_class', '')}">
 <a class="skip" href="#main">Skip to the page</a>
-<div class="topbar"><div class="wrap topbar-in"><span class="topbar-note">Watch our gates being made and fitted</span><span class="topbar-social">{social_links("top-soc")}</span></div></div>
+<div class="topbar"><div class="wrap topbar-in"><span class="topbar-note"><span class="tb-areas">Fitting across {", ".join(S["counties"][:-1])} and {S["counties"][-1]}</span><span class="tb-trade">{S["trade"]}</span></span><span class="topbar-social">{social_links("top-soc")}</span></div></div>
 <header class="masthead">
   <div class="wrap bar">
     <a class="phone phone-btn" href="tel:{S['phone_intl']}" aria-label="Call us on {S['phone']}">{icon("phone", 18)}<span class="phone-label">Call</span> {S['phone']}</a>
@@ -327,7 +342,8 @@ def layout(meta, body, route):
   <div class="wrap foot-grid">
     <div>
       <span class="foot-logo"><img src="/img/logo-foot-1x.webp" srcset="/img/logo-foot-1x.webp 300w, /img/logo-foot-2x.webp 600w, /img/logo-foot-3x.webp 900w" sizes="260px" alt="Mitech Electric Gates, established 1989" width="300" height="127" loading="lazy"><img class="logo-orb" src="/img/logo-foot-orb.svg" alt="" width="300" height="127" loading="lazy"></span>
-      <p>Electric gates and gate automation for homes in {areas}. Made and fitted by one team since {S['founded']}.</p>
+      <p>Electric gates and gate automation for homes in {areas}. Made and fitted by one team since {S['founded']}. We fit across {', '.join(S['counties'][:-1])} and {S['counties'][-1]}.</p>
+      <p>{S['trade']}.</p>
     </div>
     <div>
       <h2 class="foot-h">Talk to us</h2>
@@ -522,7 +538,10 @@ src = ((here / "src" / "worker.js").read_text()
        .replace("__CSP__", csp)
        .replace("__RULES__", json.dumps({k: RULES[k] for k in ("block", "warn")}))
        .replace("__SITEMAP_URLS__", sitemap_urls)
-       .replace("__DOMAIN__", S["domain"]))
+       .replace("__DOMAIN__", S["domain"])
+       .replace("__TOTALS__", json.dumps({k: v for k, v in S["review_totals"].items() if not k.startswith("_")}))
+       .replace("__YT__", json.dumps({"channel": S["youtube_channel"], "long": len(S["videos"]), "shorts": len(S["shorts"]),
+                                      "secs": {v["id"]: v["secs"] for v in S["videos"]}, "ico40": icon("youtube", 40), "ico30": icon("youtube", 30)})))
 (here / "dist").mkdir(exist_ok=True)
 (here / "dist" / "worker.js").write_text(src)
 

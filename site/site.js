@@ -407,3 +407,14 @@ document.querySelectorAll("[data-tabs]").forEach(function (box) {
     b.addEventListener("pointerleave", function () { b.style.setProperty("--mx", "0px"); b.style.setProperty("--my", "0px"); });
   });
 })();
+
+// Sliding gates: press a photo to turn it round and see the back (Bob, 21 Dec 2026)
+(function () {
+  document.querySelectorAll(".fb-card").forEach(function (card) {
+    var b = card.querySelector(".fb-flip");
+    b.addEventListener("click", function () {
+      var on = card.classList.toggle("turned");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  });
+})();

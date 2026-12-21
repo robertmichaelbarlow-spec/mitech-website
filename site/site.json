@@ -231,5 +231,26 @@
       "Safety Assured",
       "Accoya wood"
     ]
-  }
+  },
+  "counties": [
+    "Derbyshire",
+    "Nottinghamshire",
+    "Leicestershire",
+    "Staffordshire",
+    "South Yorkshire"
+  ],
+  "trade": "Supply to the trade: delivered up and down the UK",
+  "review_totals": {
+    "_note": "google is refreshed live by the Worker; facebook live once FB_PAGE_TOKEN is set; yell is typed by hand from yell.com",
+    "google": {
+      "rating": 4.8,
+      "count": 50
+    },
+    "facebook": null,
+    "yell": {
+      "rating": 5.0,
+      "count": 43
+    }
+  },
+  "youtube_channel": "UCKTjsj3s5BgZfJizVLIj-3w"
 }
