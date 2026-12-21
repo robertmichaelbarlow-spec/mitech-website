@@ -1256,3 +1256,15 @@ a:not(.btn):hover{text-decoration-color:var(--violet)}
   .home .hero h1 .h1-place{text-shadow:0 2px 0 #15838b,0 4px 10px rgba(0,0,0,.45)}
   .home .hero h1 .h1-key,.home .hero h1{text-shadow:0 2px 8px rgba(0,0,0,.4)}
 }
+/* Phones: headline option A (Bob 21 Dec): small teal label, big white counties, teal bar */
+@media (max-width:700px){
+  .home .hero h1{font-size:2.3rem;line-height:1.04;letter-spacing:-.03em;text-shadow:none}
+  .home .hero h1 .h1-key{display:flex;align-items:center;gap:10px;font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:var(--teal);text-shadow:none;margin-bottom:10px}
+  .home .hero h1 .h1-key::before{content:"";width:26px;height:3px;border-radius:2px;background:var(--teal)}
+  .home .hero h1 .h1-in{display:none}
+  .home .hero h1 .h1-place{color:#fff;text-shadow:none}
+  .home .hero h1 .h1-and{font-size:0}
+  .home .hero h1 .h1-and::before{content:" & ";font-size:2.3rem;white-space:pre}
+  .home .hero h1 .h1-and::after{content:"";display:block}
+  .home .hero h1::after{content:"";display:block;width:70px;height:5px;border-radius:3px;background:linear-gradient(90deg,#48b8c1,#15838b);margin-top:14px}
+}
