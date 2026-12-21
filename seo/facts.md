@@ -33,7 +33,7 @@ Bob checks and changes this file. Lines marked [CONFIRM] still need his yes.
 ## Safety (the strictest section)
 - We are members of the DHF (Door & Hardware Federation).
 - We are NOT Gate Safe members. Never write that we are, or that we are Gate Safe trained or approved.
-- The site says "Safety Assured member". [CONFIRM this is right, or remove it]
+- We are NOT Safety Assured members (Bob 21 Dec 2026). DHF qualified member only.
 - Every powered gate is set up, force tested to BS EN 12453 and handed over with a Declaration of Conformity. [CONFIRM wording]
 - Never promise a gate is "100% safe", "fully compliant" or "guaranteed safe". Say what we do, not what we promise.
 - Any safety claim must name what we actually do on site (for example: force testing, photocells, safety edges, regulation hinges).

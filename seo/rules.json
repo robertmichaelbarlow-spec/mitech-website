@@ -12,6 +12,10 @@
     {
       "re": "100\\s?%\\s?safe|guarantee[ds]?\\s+(to\\s+be\\s+)?safe|completely safe|totally safe|fully safe|perfectly safe|fully compliant|always compliant",
       "why": "A safety promise. Say what we do on site instead."
+    },
+    {
+      "re": "safety\\s?assured",
+      "why": "Mitech is not a Safety Assured member. DHF qualified member only."
     }
   ],
   "warn": [

@@ -229,7 +229,6 @@
     ],
     "accreditations": [
       "DHF member (Door & Hardware Federation)",
-      "Safety Assured",
       "Accoya wood"
     ]
   },
@@ -260,5 +259,13 @@
       "count": 55
     }
   },
-  "youtube_channel": "UCKTjsj3s5BgZfJizVLIj-3w"
+  "youtube_channel": "UCKTjsj3s5BgZfJizVLIj-3w",
+  "towns": [
+    "Loughborough",
+    "the East Midlands Airport area",
+    "Stafford",
+    "Uttoxeter",
+    "Burton",
+    "Stoke"
+  ]
 }

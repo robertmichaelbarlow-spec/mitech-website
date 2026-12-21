@@ -33,6 +33,10 @@ def stars(n=5):
 
 PLATFORMS = (("google", "Google"), ("facebook", "Facebook"), ("yell", "Yell"), ("freeindex", "FreeIndex"))
 
+def towns_text():
+    T = S["towns"]
+    return ", ".join(T[:-1]) + " and " + T[-1]
+
 def review_total_text(tot):
     """One line for every platform together: weighted average and total count (the platforms give no 5-star count).
     The Worker has the same sum in totalText() for the live numbers: keep the two in step."""
@@ -127,7 +131,7 @@ def brands_block(extra=""):
 <h2 id="br-h" class="brands-h">Brands we stand behind</h2>
 <p class="brands-sub">The motors, intercoms and timber we fit every day.</p>
 <ul class="logo-row logo-main">{main}</ul>
-<p class="brands-std">Members of the <b>DHF</b> (Door &amp; Hardware Federation) and <b>Safety Assured</b>.</p>
+<p class="brands-std">DHF qualified members (<b>DHF</b>, the Door &amp; Hardware Federation).</p>
 <h3 class="brands-h3">Other brands we trust and work with, on repairs and motor upgrades</h3>
 <ul class="logo-row logo-trust">{trust}</ul>{extra}
 </div></section>'''
@@ -241,7 +245,7 @@ BUSINESS = {
                 "addressRegion": S["county"], "postalCode": S["postcode"], "addressCountry": "GB"},
     "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
         "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "07:30", "closes": "16:30"}],
-    "areaServed": [{"@type": "City", "name": a} for a in S["areas"]],
+    "areaServed": [{"@type": "City", "name": a} for a in S["areas"]] + [{"@type": "AdministrativeArea", "name": c} for c in S["counties"]] + [{"@type": "City", "name": a} for a in S["towns"] if not a.startswith("the ")],
     "sameAs": [x["url"] for x in S["social"] if x["url"]] + [S["review_links"]["yell"]],
 }
 
@@ -273,7 +277,7 @@ def layout(meta, body, route):
     if m:
         body = body.replace(m.group(0), "")
     body = body.replace("{{BRANDS}}", brands_block(short))
-    body = body.replace("{{GATE_TYPES}}", gate_types()).replace("{{BEFORE_AFTER}}", before_after()).replace("{{BRANDS}}", brands_block()).replace("{{REVIEWS_SIDE}}", reviews_side()).replace("{{REVIEWS}}", reviews_block()).replace("{{VIDEOS}}", videos_block()).replace("{{QUIZ}}", quiz_block() if "{{QUIZ}}" in body else "")
+    body = body.replace("{{GATE_TYPES}}", gate_types()).replace("{{BEFORE_AFTER}}", before_after()).replace("{{BRANDS}}", brands_block()).replace("{{TOWNS}}", towns_text()).replace("{{REVIEWS_SIDE}}", reviews_side()).replace("{{REVIEWS}}", reviews_block()).replace("{{VIDEOS}}", videos_block()).replace("{{QUIZ}}", quiz_block() if "{{QUIZ}}" in body else "")
     body = add_kickers(body)
     schema = [BUSINESS] + meta.get("schema", [])
     faqs = re.findall(r"<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>", body, re.S)
@@ -342,7 +346,7 @@ def layout(meta, body, route):
   <div class="wrap foot-grid">
     <div>
       <span class="foot-logo"><img src="/img/logo-foot-1x.webp" srcset="/img/logo-foot-1x.webp 300w, /img/logo-foot-2x.webp 600w, /img/logo-foot-3x.webp 900w" sizes="260px" alt="Mitech Electric Gates, established 1989" width="300" height="127" loading="lazy"><img class="logo-orb" src="/img/logo-foot-orb.svg" alt="" width="300" height="127" loading="lazy"></span>
-      <p>Electric gates and gate automation for homes in {areas}. Made and fitted by one team since {S['founded']}. We fit across {', '.join(S['counties'][:-1])} and {S['counties'][-1]}.</p>
+      <p>Electric gates and gate automation for homes in {areas}. Made and fitted by one team since {S['founded']}. We fit across {', '.join(S['counties'][:-1])} and {S['counties'][-1]}, including {towns_text()}.</p>
       <p>{S['trade']}.</p>
     </div>
     <div>
