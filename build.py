@@ -175,7 +175,7 @@ def quiz_block():
       </aside>
     </div>
     <div class="quiz-human">
-      <div class="quiz-face" title="Photo of Robert to come"><span>R</span><small>[PHOTO OF ROBERT TO COME]</small></div>
+      <div class="quiz-face has-photo"><img src="/img/robert.webp" alt="Robert Barlow of Mitech" width="120" height="120" loading="lazy"></div>
       <div><p class="quiz-human-t">Rather just talk it through? There's a real person on the end of the phone.</p>
       <a class="btn btn-big quiz-call" href="tel:{S['phone_intl']}">{icon("phone", 22)}<span>Call Robert on {S['phone']}</span></a></div>
     </div>

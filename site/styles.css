@@ -1268,3 +1268,6 @@ a:not(.btn):hover{text-decoration-color:var(--violet)}
   .home .hero h1 .h1-and::after{content:"";display:block}
   .home .hero h1::after{content:"";display:block;width:70px;height:5px;border-radius:3px;background:linear-gradient(90deg,#48b8c1,#15838b);margin-top:14px}
 }
+/* Robert's portrait in the quiz circle (Bob's own teal-ringed photo, 21 Dec) */
+.quiz-face.has-photo{background:none;padding:0;box-shadow:none}
+.quiz-face.has-photo img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
