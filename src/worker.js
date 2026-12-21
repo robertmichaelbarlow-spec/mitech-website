@@ -125,17 +125,28 @@ async function facebookRating(env, ctx) {
 }
 // Same sum as build.py review_total_text(): keep the two in step.
 function totalText(tot) {
-  const have = [["google", "Google"], ["facebook", "Facebook"], ["yell", "Yell"]].filter(([k]) => tot[k]?.count).map(([k, n]) => [n, tot[k]]);
+  const have = [["google", "Google"], ["facebook", "Facebook"], ["yell", "Yell"], ["freeindex", "FreeIndex"]].filter(([k]) => tot[k]?.count).map(([k, n]) => [n, tot[k]]);
   if (!have.length) return null;
   const count = have.reduce((a, [, v]) => a + v.count, 0);
   const avg = have.reduce((a, [, v]) => a + v.rating * v.count, 0) / count;
   const names = have.map(([n]) => n);
   return { avg, text: `${avg.toFixed(1)} average from ${count} reviews on ${names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names.at(-1) : names[0]}` };
 }
+const FREEINDEX = "https://www.freeindex.co.uk/profile(mitech-joinery-ltd)_642968.htm";
+async function freeindexRating(ctx) { // their page carries schema.org aggregateRating; read it once a day
+  return cachedJson(ctx, "freeindex", 86400, async () => {
+    const r = await fetch(FREEINDEX, { headers: { "user-agent": "Mozilla/5.0 (Mitech website)" } });
+    if (!r.ok) { console.log("freeindex failed", r.status); return null; }
+    const h = await r.text();
+    const m = h.match(/"aggregateRating"\s*:\s*\{[^}]*?"ratingValue"\s*:\s*"?([\d.]+)"?[^}]*?"reviewCount"\s*:\s*"?(\d+)/);
+    return m ? { rating: +m[1], count: +m[2] } : null;
+  });
+}
 async function reviewsLive(env, ctx) {
-  const [p, fb] = await Promise.all([googlePlace(env, ctx).catch(() => null), facebookRating(env, ctx).catch(() => null)]);
-  if (!p && !fb) return null;
+  const [p, fb, fi] = await Promise.all([googlePlace(env, ctx).catch(() => null), facebookRating(env, ctx).catch(() => null), freeindexRating(ctx).catch(() => null)]);
+  if (!p && !fb && !fi) return null;
   const tot = { ...TOTALS };
+  if (fi) tot.freeindex = fi;
   if (p?.userRatingCount) tot.google = { rating: p.rating, count: p.userRatingCount };
   if (fb) tot.facebook = fb;
   const t = totalText(tot);
@@ -143,7 +154,7 @@ async function reviewsLive(env, ctx) {
   const reviews = (p?.reviews || []).filter(r => r.text?.text);
   if (!reviews.length) return { score };
   const cards = reviews.map(r => `<figure class="rev-card">${starsH(r.rating || 5)}<blockquote>${escH(r.text.text)}</blockquote><figcaption><b>${escH(r.authorAttribution?.displayName || "Google user")}</b> on Google, ${escH(r.relativePublishTimeDescription || "")}</figcaption></figure>`).join("");
-  const links = `<a href="${escH(p.googleMapsUri)}" rel="noopener">See all our Google reviews</a>, or read them on <a href="https://www.facebook.com/Woodengatesforsale/reviews" rel="noopener">Facebook</a> and <a href="https://www.yell.com/biz/mitech-joinery-ripley-9816347/" rel="noopener">Yell</a>`;
+  const links = `<a href="${escH(p.googleMapsUri)}" rel="noopener">See all our Google reviews</a>, or read them on <a href="https://www.facebook.com/Woodengatesforsale/reviews" rel="noopener">Facebook</a>, <a href="https://www.yell.com/biz/mitech-joinery-ripley-9816347/" rel="noopener">Yell</a> and <a href="${FREEINDEX}" rel="noopener">FreeIndex</a>`;
   return { score,
     band: `<section class="reviews" aria-labelledby="rev-h"><div class="wrap"><div class="rev-head"><h2 id="rev-h">What our customers say</h2><p class="rev-score">${score}</p><p class="rev-links">${links}</p></div><div class="rev-row">${cards}</div><p class="rev-src">Reviews from Google</p></div></section>`,
     side: `<div class="rev-side" aria-labelledby="rev-h"><div class="rev-head"><h2 id="rev-h">What our customers say</h2><p class="rev-score">${score}</p></div><div class="rev-row">${cards}</div><p class="rev-links">${links}</p></div>` };

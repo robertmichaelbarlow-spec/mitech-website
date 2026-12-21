@@ -31,7 +31,7 @@ def social_links(cls):
 def stars(n=5):
     return '<span class="stars" aria-hidden="true">' + "&#9733;" * n + "</span>"
 
-PLATFORMS = (("google", "Google"), ("facebook", "Facebook"), ("yell", "Yell"))
+PLATFORMS = (("google", "Google"), ("facebook", "Facebook"), ("yell", "Yell"), ("freeindex", "FreeIndex"))
 
 def review_total_text(tot):
     """One line for every platform together: weighted average and total count (the platforms give no 5-star count).
@@ -46,7 +46,7 @@ def review_total_text(tot):
 def reviews_side():
     """What our customers say, as the right-hand column beside the intro (Bob: gets people to the gates sooner)."""
     L = S["review_links"]
-    items = [f'<a href="{u}" rel="noopener">{n}</a>' for n, u in (("Google", L.get("google")), ("Facebook", L.get("facebook")), ("Yell", L.get("yell"))) if u]
+    items = [f'<a href="{u}" rel="noopener">{n}</a>' for n, u in (("Google", L.get("google")), ("Facebook", L.get("facebook")), ("Yell", L.get("yell")), ("FreeIndex", L.get("freeindex"))) if u]
     links = ", ".join(items[:-1]) + " and " + items[-1] if len(items) > 1 else "".join(items)
     cards = "".join(f'''<figure class="rev-card">{stars()}<blockquote>{esc(r["text"])}</blockquote><figcaption><b>{esc(r["name"])}</b> on {esc(r["source"])}</figcaption></figure>''' for r in S["reviews_fallback"])
     return f'''<!--REVIEWS_SIDE--><div class="rev-side" aria-labelledby="rev-h"><div class="rev-head"><h2 id="rev-h">What our customers say</h2><p class="rev-score">{stars()} <span>{review_total_text(S["review_totals"])}</span></p></div>
@@ -54,7 +54,7 @@ def reviews_side():
 
 def reviews_block():
     L = S["review_links"]
-    items = [f'<a href="{u}" rel="noopener">{n}</a>' for n, u in (("Google", L.get("google")), ("Facebook", L.get("facebook")), ("Yell", L.get("yell"))) if u]
+    items = [f'<a href="{u}" rel="noopener">{n}</a>' for n, u in (("Google", L.get("google")), ("Facebook", L.get("facebook")), ("Yell", L.get("yell")), ("FreeIndex", L.get("freeindex"))) if u]
     links = ", ".join(items[:-1]) + " and " + items[-1] if len(items) > 1 else "".join(items)
     cards = "".join(f'''<figure class="rev-card">{stars()}<blockquote>{esc(r["text"])}</blockquote><figcaption><b>{esc(r["name"])}</b> on {esc(r["source"])}</figcaption></figure>''' for r in S["reviews_fallback"])
     return f'''<!--REVIEWS--><section class="reviews" aria-labelledby="rev-h"><div class="wrap">

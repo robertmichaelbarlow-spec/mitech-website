@@ -117,7 +117,8 @@
   "review_links": {
     "google": "https://maps.google.com/?cid=4910143469800321459",
     "facebook": "https://www.facebook.com/Woodengatesforsale/reviews",
-    "yell": "https://www.yell.com/biz/mitech-joinery-ripley-9816347/"
+    "yell": "https://www.yell.com/biz/mitech-joinery-ripley-9816347/",
+    "freeindex": "https://www.freeindex.co.uk/profile(mitech-joinery-ltd)_642968.htm"
   },
   "reviews_fallback": [
     {
@@ -241,7 +242,7 @@
   ],
   "trade": "Supply to the trade: delivered up and down the UK",
   "review_totals": {
-    "_note": "google is refreshed live by the Worker; facebook live once FB_PAGE_TOKEN is set; yell is typed by hand from yell.com",
+    "_note": "google is refreshed live by the Worker; facebook live once FB_PAGE_TOKEN is set; yell is typed by hand from yell.com; freeindex is refreshed live by the Worker from the FreeIndex page",
     "google": {
       "rating": 4.8,
       "count": 50
@@ -250,6 +251,10 @@
     "yell": {
       "rating": 5.0,
       "count": 43
+    },
+    "freeindex": {
+      "rating": 5.0,
+      "count": 55
     }
   },
   "youtube_channel": "UCKTjsj3s5BgZfJizVLIj-3w"
