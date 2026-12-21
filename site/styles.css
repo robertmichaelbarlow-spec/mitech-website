@@ -1242,3 +1242,12 @@ a:not(.btn):hover{text-decoration-color:var(--violet)}
   .home .rev-side .rev-card blockquote{-webkit-line-clamp:4;font-size:.92rem}
   .home .rev-side .rev-links{font-size:.86rem}
 }
+/* Phone hero v2 (proposal 21 Dec): clear photo on top, words and button underneath */
+@media (max-width:700px){
+  .home .hero{display:flex;flex-direction:column}
+  .home .hero-photos{position:relative;inset:auto;width:100%;aspect-ratio:4/3;height:auto;z-index:0;order:0}
+  .home .hero-photos .hp-slot{position:absolute;inset:0}
+  .home .hero-photos::after{background:linear-gradient(180deg,transparent 70%,rgba(24,28,31,.55) 100%)}
+  .home .hero .hero-grid{order:1;padding-top:18px;padding-bottom:22px}
+  .home .hero-copy{text-shadow:none}
+}
