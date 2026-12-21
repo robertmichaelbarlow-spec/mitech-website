@@ -1088,3 +1088,23 @@ a:not(.btn):hover{text-decoration-color:var(--violet)}
 .wa-float:hover,.wa-float:focus-visible{transform:translateY(-3px);color:#fff}
 @media (max-width:760px){.wa-float{right:14px;bottom:calc(80px + env(safe-area-inset-bottom));padding:10px}.wa-float span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 @media print{.wa-float{display:none}}
+
+/* SEO system: drafts, the fact checker and Bob's view (2026-12-21) */
+.admin-card select{font:inherit;padding:11px 13px;border:1.5px solid #cfd8dd;border-radius:8px;width:100%;background:#fff}
+.admin-note{margin:4px 0;color:var(--ink-soft)}
+#ba-editing{background:#fff6e6;border-left:4px solid #FFB547;padding:8px 12px;border-radius:6px;color:var(--ink)}
+.admin-check{background:#F4F7F9;border-radius:8px;padding:10px 14px}
+.admin-check p{margin:0 0 4px;font-weight:700}
+.admin-check ul{margin:0;padding-left:18px}
+.admin-check .stop{color:#b3261e;font-weight:700}
+.admin-check .look{color:#7a4b00}
+.admin-check .ok{color:var(--teal-ink)}
+.admin-list .btn + .btn{margin-left:0}
+.ba-status{font-size:.75rem;font-weight:900;letter-spacing:.06em;padding:3px 8px;border-radius:99px;background:#FFB547;color:#2B3033}
+.admin-list .is-live .ba-status{background:#15838B;color:#fff}
+.draft-banner{background:#FFB547;color:#2B3033;font-weight:700;padding:12px 16px;border-radius:8px;margin:0 0 18px}
+.bobs-view{background:#F4F7F9;border-left:5px solid #15838B;border-radius:10px;padding:16px 20px;margin:0 0 24px}
+.bobs-view .bv-label{margin:0 0 6px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;color:#15838B}
+.bobs-view blockquote{margin:0;font-size:1.08rem}
+.bobs-view blockquote p{margin:0 0 8px}
+.bobs-view .bv-by{margin:6px 0 0;font-weight:700;font-size:.9rem;color:var(--ink-soft)}

@@ -7,6 +7,30 @@ const body = a => Uint8Array.from(atob(a.b64), c => c.charCodeAt(0));
 const clean = (v, n) => String(v ?? "").trim().slice(0, n);
 const oneLine = v => v.replace(/[\r\n]+/g, " ");
 const b64 = t => btoa(String.fromCharCode(...new TextEncoder().encode(t)));
+const RULES = __RULES__; // seo/rules.json: the fact and safety checker
+const HEARD = ["Google search", "Google Maps", "ChatGPT, Gemini or another AI tool", "YouTube", "Facebook or Instagram",
+  "Recommended by someone", "Saw one of our gates or our van", "Yell", "Other"];
+const ORIGINS = { self: "Bob wrote it himself", voice: "Bob's voice note", answers: "Bob's answers to questions", question: "A customer's question, Bob's answer" };
+// Every problem the checker finds in some text: [{level: "block"|"warn", why, found}]
+function checkText(t) {
+  const out = [];
+  for (const level of ["block", "warn"]) for (const r of RULES[level]) {
+    const m = String(t).match(new RegExp(r.re, "i"));
+    if (m) out.push({ level, why: r.why, found: m[0] });
+  }
+  return out;
+}
+// Where an enquiry came from, from the first page the visitor landed on and the site that sent them.
+function sourceOf(landing, ref) {
+  const q = new URLSearchParams(landing.split("?")[1] || "");
+  if (q.has("gclid") || q.has("gbraid") || q.has("wbraid") || /^(cpc|ppc|paid)/i.test(q.get("utm_medium") || "")) return "Google Ads";
+  const from = (q.get("utm_source") || ref || "").toLowerCase();
+  const map = [[/chatgpt|openai/, "ChatGPT"], [/perplexity/, "Perplexity"], [/gemini\./, "Gemini"], [/copilot|bing\.com\/chat/, "Copilot"],
+    [/claude\.ai/, "Claude"], [/google/, "Google"], [/bing\./, "Bing"], [/facebook|fb\.|instagram/, "Facebook or Instagram"],
+    [/youtube|youtu\.be/, "YouTube"], [/yell/, "Yell"], [/mitechjoinery/, "Old Mitech site"]];
+  for (const [re, name] of map) if (re.test(from)) return name;
+  return from ? "Link from " + from : "Typed the address, or a bookmark";
+}
 const WANTS = ["New electric gates", "Automate my existing gate", "Gates only, no motors", "Service or repair of a gate we fitted", "Not sure yet"];
 
 // Optional: email each new quote request to Mitech (needs the MAIL binding in wrangler.toml).
@@ -15,7 +39,8 @@ async function alertInbox(env, r, id, photos) {
   const text = [
     "Someone just asked for a quote on " + DOMAIN + ".", "",
     `Name:      ${r.name}`, `Phone:     ${r.phone || "-"}`, `Email:     ${r.email || "-"}`,
-    `Postcode:  ${r.postcode || "-"}`, `Wants:     ${r.want}`, `Photos:    ${photos}`, `Ref:       ${id}`, "",
+    `Postcode:  ${r.postcode || "-"}`, `Wants:     ${r.want}`, `Photos:    ${photos}`,
+    `Found us:  ${r.heard || "-"} (they said)`, `Came from: ${r.source}, first page ${r.landing || "-"}`, `Ref:       ${id}`, "",
     "Message:", r.msg || "-", "", r.email ? "Press Reply to answer them directly." : "No email given: please phone them."].join("\r\n");
   const from = env.MAIL_FROM, to = env.MAIL_TO;
   const raw = [
@@ -35,14 +60,17 @@ async function saveQuote(req, env, ctx, url) {
   if (d.website) return Response.json({ ok: true }); // bot trap: people never see this box
   if (d.t && Date.now() - Number(d.t) < 3000) return Response.json({ ok: true }); // filled in too fast: a bot
   const r = { name: clean(d.name, 120), phone: clean(d.phone, 40), email: clean(d.email, 160), postcode: clean(d.postcode, 10).toUpperCase(),
-    want: WANTS.includes(d.want) ? d.want : "Not sure yet", msg: clean(d.msg, 3000), page: clean(d.page, 120) };
+    want: WANTS.includes(d.want) ? d.want : "Not sure yet", msg: clean(d.msg, 3000), page: clean(d.page, 120),
+    landing: clean(d.landing, 200), referrer: clean(d.ref, 120).toLowerCase(), heard: HEARD.includes(d.heard) ? d.heard : "" };
+  r.source = sourceOf(r.landing, r.referrer);
   const emailOk = !r.email || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(r.email);
   if (!r.name || (!r.phone && !r.email) || !emailOk) return new Response("missing", { status: 400 });
   const photos = (Array.isArray(d.photos) ? d.photos : []).slice(0, 4)
     .map(p => String(p || "")).filter(p => p.startsWith("data:image/jpeg;base64,") && p.length < 700_000);
   const id = crypto.randomUUID();
-  await env.DB.prepare("INSERT INTO quotes (id,at,name,phone,email,postcode,want,msg,page,photos,ip_country,status) VALUES (?,?,?,?,?,?,?,?,?,?,?,'new')")
-    .bind(id, new Date().toISOString(), r.name, r.phone, r.email, r.postcode, r.want, r.msg, r.page, photos.length, req.cf?.country ?? "").run();
+  await env.DB.prepare("INSERT INTO quotes (id,at,name,phone,email,postcode,want,msg,page,photos,ip_country,status,landing,referrer,source,heard) VALUES (?,?,?,?,?,?,?,?,?,?,?,'new',?,?,?,?)")
+    .bind(id, new Date().toISOString(), r.name, r.phone, r.email, r.postcode, r.want, r.msg, r.page, photos.length, req.cf?.country ?? "",
+      r.landing, r.referrer, r.source, r.heard).run();
   for (const [i, p] of photos.entries()) {
     const bytes = Uint8Array.from(atob(p.slice(23)), c => c.charCodeAt(0));
     await env.DB.prepare("INSERT INTO quote_photos (quote_id,n,jpeg) VALUES (?,?,?)").bind(id, i + 1, bytes).run();
@@ -90,6 +118,10 @@ async function sameKey(a, b) {
 }
 const slugify = t => t.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 70) || "post";
 const niceDate = iso => new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+function bobsView(text) {
+  if (!text) return "";
+  return `<aside class="bobs-view"><p class="bv-label">Bob's view</p><blockquote>${storyHtml(text)}</blockquote><p class="bv-by">Robert Barlow, Mitech, making gates since 1989</p></aside>`;
+}
 function storyHtml(text) {
   return String(text).replace(/\r/g, "").split(/\n\s*\n/).map(b => b.trim()).filter(Boolean)
     .map(b => b.startsWith("## ") ? `<h2>${escH(b.slice(3))}</h2>` : `<p>${escH(b).replace(/\n/g, "<br>")}</p>`).join("\n");
@@ -104,8 +136,27 @@ async function blogApi(req, env, url, what) {
     return new Response("no", { status: 401 });
   }
   if (what === "list") {
-    const { results } = await env.DB.prepare("SELECT slug, title, date FROM posts ORDER BY date DESC, at DESC").all();
+    const { results } = await env.DB.prepare("SELECT slug, title, date, status, token FROM posts ORDER BY (status = 'draft') DESC, date DESC, at DESC").all();
     return Response.json({ posts: results });
+  }
+  if (what === "get") {
+    const p = await env.DB.prepare("SELECT slug, title, summary, body, bob, origin, status, token, photo FROM posts WHERE slug = ?").bind(clean(d.slug, 80)).first();
+    if (!p) return new Response("That post has gone.", { status: 404 });
+    return Response.json({ post: p, checks: checkText([p.title, p.summary, p.body, p.bob].join("\n")) });
+  }
+  if (what === "approve") { // only Bob's tap puts a post live, and never with a "block" problem in it
+    const p = await env.DB.prepare("SELECT * FROM posts WHERE slug = ?").bind(clean(d.slug, 80)).first();
+    if (!p) return new Response("That post has gone.", { status: 404 });
+    const stops = checkText([p.title, p.summary, p.body, p.bob].join("\n")).filter(c => c.level === "block");
+    if (stops.length) return new Response("Not published. Fix this first: " + stops.map(c => `${c.why} (found "${c.found}")`).join(" "), { status: 400 });
+    if (p.origin !== "self" && !p.bob) return new Response("Not published. Add Bob's view first: your own words, word for word.", { status: 400 });
+    const now = new Date().toISOString();
+    await env.DB.prepare("UPDATE posts SET status = 'live', approved_at = ?, date = ? WHERE slug = ?").bind(now, now.slice(0, 10), p.slug).run();
+    return Response.json({ ok: true, slug: p.slug });
+  }
+  if (what === "unpublish") {
+    await env.DB.prepare("UPDATE posts SET status = 'draft' WHERE slug = ?").bind(clean(d.slug, 80)).run();
+    return Response.json({ ok: true });
   }
   if (what === "delete") {
     const slug = clean(d.slug, 80);
@@ -115,53 +166,65 @@ async function blogApi(req, env, url, what) {
     return Response.json({ ok: true });
   }
   if (what === "save") {
-    const title = clean(d.title, 120), summary = clean(d.summary, 200), text = clean(d.body, 20000);
+    const title = clean(d.title, 120), summary = clean(d.summary, 200), text = clean(d.body, 20000), bob = clean(d.bob, 3000);
+    const origin = ORIGINS[d.origin] ? d.origin : "";
     if (!title || !summary || !text) return new Response("Please fill in the title, the one line and the story.", { status: 400 });
-    let slug = slugify(title), n = 1;
-    while (ASSETS["/post/" + slug] || await env.DB.prepare("SELECT 1 FROM posts WHERE slug = ?").bind(slug).first()) slug = slugify(title) + "-" + (++n);
-    let photo = "";
+    if (!origin) return new Response("Please say where this post came from.", { status: 400 });
+    const was = d.slug ? await env.DB.prepare("SELECT slug, photo, token FROM posts WHERE slug = ?").bind(clean(d.slug, 80)).first() : null;
+    let slug = was?.slug, n = 1;
+    if (!slug) { slug = slugify(title); while (ASSETS["/post/" + slug] || await env.DB.prepare("SELECT 1 FROM posts WHERE slug = ?").bind(slug).first()) slug = slugify(title) + "-" + (++n); }
+    let photo = was?.photo || "";
     const p = String(d.photo || "");
     if (p) {
       if (!p.startsWith("data:image/jpeg;base64,") || !env.MEDIA) return new Response("That photo could not be used.", { status: 400 });
+      if (was?.photo && env.MEDIA) await env.MEDIA.delete(was.photo.slice(1));
       photo = `/img/blog/${slug}-${crypto.randomUUID().slice(0, 8)}.jpg`;
       await env.MEDIA.put(photo.slice(1), Uint8Array.from(atob(p.slice(23)), c => c.charCodeAt(0)), { httpMetadata: { contentType: "image/jpeg" } });
     }
-    const date = new Date().toISOString().slice(0, 10);
-    await env.DB.prepare("INSERT INTO posts (slug, at, date, title, summary, body, photo) VALUES (?,?,?,?,?,?,?)")
-      .bind(slug, new Date().toISOString(), date, title, summary, text, photo).run();
-    return Response.json({ ok: true, slug });
+    // Every save is a draft. A change to a live post takes it back to draft until Bob approves it again.
+    const date = new Date().toISOString().slice(0, 10), token = was?.token || crypto.randomUUID().replace(/-/g, "");
+    if (was) await env.DB.prepare("UPDATE posts SET title = ?, summary = ?, body = ?, bob = ?, origin = ?, photo = ?, status = 'draft' WHERE slug = ?")
+      .bind(title, summary, text, bob, origin, photo, slug).run();
+    else await env.DB.prepare("INSERT INTO posts (slug, at, date, title, summary, body, photo, bob, origin, status, token) VALUES (?,?,?,?,?,?,?,?,?,'draft',?)")
+      .bind(slug, new Date().toISOString(), date, title, summary, text, photo, bob, origin, token).run();
+    return Response.json({ ok: true, slug, token, checks: checkText([title, summary, text, bob].join("\n")) });
   }
   return new Response("not found", { status: 404 });
 }
 async function blogCards(env) {
   try {
-    const { results } = await env.DB.prepare("SELECT slug, title, summary, date FROM posts ORDER BY date DESC, at DESC LIMIT 100").all();
+    const { results } = await env.DB.prepare("SELECT slug, title, summary, date FROM posts WHERE status = 'live' ORDER BY date DESC, at DESC LIMIT 100").all();
     return results.map(p => `<article class="post-card"><p class="post-date"><time datetime="${escH(p.date)}">${niceDate(p.date)}</time></p><h2><a href="/post/${escH(p.slug)}">${escH(p.title)}</a></h2><p>${escH(p.summary)}</p><a class="more" href="/post/${escH(p.slug)}">Read the story</a></article>`).join("");
   } catch (e) { console.log("blog list", e.message); return ""; }
 }
 async function blogSitemap(env) { // posts written at /blog-admin go in the sitemap too
   if (!env.DB) return "";
   try {
-    const { results } = await env.DB.prepare("SELECT slug, date FROM posts ORDER BY date DESC LIMIT 1000").all();
+    const { results } = await env.DB.prepare("SELECT slug, date FROM posts WHERE status = 'live' ORDER BY date DESC LIMIT 1000").all();
     return results.map(p => `<url><loc>https://${DOMAIN}/post/${escH(p.slug)}</loc><lastmod>${escH(p.date)}</lastmod></url>`).join("");
   } catch (e) { console.log("blog sitemap", e.message); return ""; }
 }
-async function blogPost(env, slug) {
+async function blogPost(env, slug, token) {
   const p = await env.DB.prepare("SELECT * FROM posts WHERE slug = ?").bind(slug).first().catch(() => null);
   if (!p) return null;
+  const draft = p.status !== "live";
+  if (draft && !(token && p.token && await sameKey(token, p.token))) return null; // a draft shows only with its preview link
   bin["/__post"] ??= body(ASSETS["/__post"]);
   const photo = p.photo ? `<figure class="post-photo"><img src="${escH(p.photo)}" alt="${escH(p.title)}" loading="eager"></figure>` : "";
   const url = `https://${DOMAIN}/post/${p.slug}`, org = { "@id": `https://${DOMAIN}/#business` };
   const ld = JSON.stringify([{ "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.summary,
-    datePublished: p.date, dateModified: p.date, url, mainEntityOfPage: url, inLanguage: "en-GB", author: org, publisher: org,
+    datePublished: p.date, dateModified: p.date, url, mainEntityOfPage: url, inLanguage: "en-GB",
+    author: { "@type": "Person", name: "Robert Barlow", worksFor: org }, publisher: org,
     ...(p.photo ? { image: `https://${DOMAIN}${p.photo}` } : {}) }]).replace(/</g, "\\u003c");
-  return new TextDecoder().decode(bin["/__post"])
-    .replaceAll("/__post", "/post/" + escH(p.slug)).replace('<meta name="robots" content="noindex">', "")
+  const banner = draft ? `<p class="draft-banner">DRAFT: not on the website yet. Only people with this link can see it. Approve it in the blog editor to publish it.</p>` : "";
+  const html = new TextDecoder().decode(bin["/__post"])
+    .replaceAll("/__post", "/post/" + escH(p.slug));
+  return { draft, html: (draft ? html : html.replace('<meta name="robots" content="noindex">', ""))
     .replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">')
     .replace("</head>", () => `<script type="application/ld+json">${ld}</script>\n</head>`)
     .replaceAll("__P_TITLE__", escH(p.title)).replaceAll("__P_SUMMARY__", escH(p.summary))
     .replaceAll("__P_DATEISO__", escH(p.date)).replaceAll("__P_DATE__", niceDate(p.date))
-    .replace("__P_PHOTO__", photo).replace("__P_BODY__", storyHtml(p.body));
+    .replace("__P_PHOTO__", banner + photo).replace("__P_BODY__", bobsView(p.bob) + storyHtml(p.body)) };
 }
 
 export default {
@@ -179,7 +242,7 @@ export default {
     if (url.protocol === "http:" && host !== "localhost") return Response.redirect("https://" + url.host + url.pathname + url.search, 301);
     if (host === "www." + DOMAIN) return Response.redirect("https://" + DOMAIN + url.pathname + url.search, 301);
     if (url.pathname === "/api/quote" && req.method === "POST") return saveQuote(req, env, ctx, url);
-    const bm = url.pathname.match(/^\/api\/blog\/(list|save|delete)$/);
+    const bm = url.pathname.match(/^\/api\/blog\/(list|get|save|approve|unpublish|delete)$/);
     if (bm && req.method === "POST") return blogApi(req, env, url, bm[1]);
 
     // Open to Google only on the real address AND when INDEX = "on" in wrangler.toml. Until Bob says go, every
@@ -198,8 +261,9 @@ export default {
     if (path !== url.pathname && ASSETS[path] && url.pathname !== "/") return Response.redirect("https://" + url.host + path + url.search, 301);
     if (path === "/__post") return new Response(notFound(), { status: 404, headers: { "content-type": "text/html; charset=utf-8", ...sec } });
     if (env.DB && path.startsWith("/post/") && !ASSETS[path]) {
-      const page = await blogPost(env, path.slice(6));
-      if (page) return new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=60", ...sec } });
+      const page = await blogPost(env, path.slice(6), url.searchParams.get("preview"));
+      if (page) return new Response(page.html, { headers: { "content-type": "text/html; charset=utf-8",
+        "cache-control": page.draft ? "private, no-store" : "public, max-age=60", ...sec, ...(page.draft ? { "x-robots-tag": "noindex" } : {}) } });
     }
     if (env.DB && path === "/blog") {
       bin[path] ??= body(ASSETS[path]);

@@ -33,6 +33,16 @@
     }
   }
 
+  // Where this visit started (first page, and the site that sent them), kept for this tab only, so a quote
+  // request can say whether it came from Google, a map, an AI tool or an advert. No cookie, nothing shared.
+  var first = { landing: location.pathname + location.search, ref: "" };
+  try {
+    var r = document.referrer ? new URL(document.referrer).hostname : "";
+    first.ref = r && r !== location.hostname ? r : "";
+    var kept = JSON.parse(sessionStorage.getItem("mt-first") || "null");
+    if (kept) first = kept; else sessionStorage.setItem("mt-first", JSON.stringify(first));
+  } catch (e) {}
+
   // Quote forms (the full one on /contact, and the short one at the top of the home page)
   Array.prototype.forEach.call(document.querySelectorAll("form.quote-form"), setup);
 
@@ -78,7 +88,8 @@
     send.disabled = true; send.textContent = "Sending...";
     fetch("/api/quote", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({
       name: val("name"), phone: val("phone"), email: val("email"), postcode: val("postcode"), want: val("want"),
-      msg: val("msg"), website: val("website"), t: started, page: location.pathname, photos: photos }) })
+      msg: val("msg"), website: val("website"), t: started, page: location.pathname, photos: photos,
+      heard: val("heard"), landing: first.landing.slice(0, 200), ref: first.ref }) })
       .then(function (r) {
         if (!r.ok) throw new Error(r.status);
         form.reset(); photos = []; if (thumbs) thumbs.innerHTML = "";

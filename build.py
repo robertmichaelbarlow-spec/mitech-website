@@ -373,7 +373,7 @@ if posts:
 # /post/<slug> when the address is not a baked post. Everything put into it is escaped by the worker.
 pages["/__post"] = ({"title": "__P_TITLE__ | Mitech Electric Gates", "description": "__P_SUMMARY__", "crumbs": [["Blog", "/blog"]], "noindex": True},
     f'''<section class="hero-sub"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/blog">Blog</a></p>
-<h1>__P_TITLE__</h1><p class="post-date"><time datetime="__P_DATEISO__">__P_DATE__</time></p></div></section>
+<h1>__P_TITLE__</h1><p class="post-date">By Robert Barlow, <time datetime="__P_DATEISO__">__P_DATE__</time></p></div></section>
 <section class="sec"><div class="wrap two-col"><article class="prose post">__P_PHOTO____P_BODY__</article>
 <aside class="side-card"><h2>Free quote</h2><p>Tell us about your gate and we will call you back.</p><p><a class="btn btn-teal" href="/contact">Get a free quote</a></p><p>Or call <a href="tel:{S["phone_intl"]}">{S["phone"]}</a></p></aside></div></section>''')
 pages["/blog-admin"] = ({"title": "Write a blog post | Mitech Electric Gates", "description": "Mitech blog editor.", "noindex": True, "body_class": "admin"},
@@ -382,14 +382,21 @@ pages["/blog-admin"] = ({"title": "Write a blog post | Mitech Electric Gates", "
 <form id="ba-login" class="admin-card"><label for="ba-key">Password</label><input id="ba-key" type="password" autocomplete="current-password" required><button class="btn btn-teal" type="submit">Open the editor</button><p class="admin-msg" id="ba-login-msg" role="status"></p></form>
 <div id="ba-editor" hidden>
 <form id="ba-form" class="admin-card">
+<p class="admin-note" id="ba-editing" hidden></p>
+<label for="ba-origin">Where did this post come from?</label><select id="ba-origin" required>
+<option value="" selected>Please choose</option><option value="self">I wrote it myself</option><option value="voice">My voice note</option>
+<option value="answers">My answers to Clive's questions</option><option value="question">A customer's question, and my answer</option></select>
 <label for="ba-title">Title</label><input id="ba-title" maxlength="120" required placeholder="For example: New Iroko gates in Belper">
 <label for="ba-summary">One line about it <small>(shows on the blog list)</small></label><input id="ba-summary" maxlength="200" required>
 <label for="ba-body">The story</label><textarea id="ba-body" rows="14" required placeholder="Leave an empty line between paragraphs. Start a line with ## to make a heading."></textarea>
-<label for="ba-photo">Photo <small>(optional)</small></label><input id="ba-photo" type="file" accept="image/*">
-<button class="btn btn-big" type="submit">Publish post</button>
+<label for="ba-bob">Bob's view <small>(your own words, word for word. Needed unless you wrote the whole post yourself.)</small></label><textarea id="ba-bob" rows="4" maxlength="3000"></textarea>
+<label for="ba-photo">Photo <small>(optional, your own photo only)</small></label><input id="ba-photo" type="file" accept="image/*">
+<button class="btn btn-big" type="submit">Save as draft</button> <button class="btn btn-line" type="button" id="ba-new" hidden>Start a new post</button>
 <p class="admin-msg" id="ba-msg" role="status"></p>
+<div id="ba-check" class="admin-check" hidden></div>
 </form>
-<h2>Your posts</h2><ul id="ba-list" class="admin-list"></ul>
+<h2>Your posts</h2><p class="admin-note">New posts are drafts. Open the preview, check every fact, then press Approve. Only Approve puts a post on the website.</p>
+<ul id="ba-list" class="admin-list"></ul>
 </div>
 </div></section>''')
 
@@ -463,6 +470,11 @@ if (site / "llms.txt").exists():
     lines = "\n".join(f"- [{pages[r][0]['title'].split(' | ')[0]}]({BASE}{r}): {pages[r][0]['description']}" for r in listed)
     add("/llms.txt", (head + "\n\n## Pages\n\n" + lines + "\n").encode(), "text/plain; charset=utf-8")
 
+# ---- fact and safety checker (seo/rules.json): the same rules the blog editor uses before Bob approves ----
+RULES = json.loads((here / "seo" / "rules.json").read_text())
+def check_text(t):
+    return [(lvl, r["why"], m.group(0)) for lvl in ("block", "warn") for r in RULES[lvl] for m in [re.search(r["re"], t, re.I)] if m]
+
 # ---- Content-Security-Policy ----
 ph_on = bool(S.get("posthog_key"))
 csp = ("default-src 'self'; script-src 'self'" + (" https://eu-assets.i.posthog.com" if ph_on else "") +
@@ -473,6 +485,7 @@ csp = ("default-src 'self'; script-src 'self'" + (" https://eu-assets.i.posthog.
 src = ((here / "src" / "worker.js").read_text()
        .replace("__ASSETS__", json.dumps(assets))
        .replace("__CSP__", csp)
+       .replace("__RULES__", json.dumps({k: RULES[k] for k in ("block", "warn")}))
        .replace("__SITEMAP_URLS__", sitemap_urls)
        .replace("__DOMAIN__", S["domain"]))
 (here / "dist").mkdir(exist_ok=True)
@@ -504,5 +517,17 @@ for r, h in built.items():
         if "alt=" not in im.split(">")[0]: problems.append(f"{r}: a photo has no description (alt)")
 for x in problems:
     print("SEO CHECK:", x)
+# Words on every public page, through the fact checker. A "block" stops the build: it must never go live.
+stops = 0
+for r, h in sorted(built.items()):
+    if pages[r][0].get("noindex"):
+        continue
+    main = re.findall(r"<main.*?</main>", h, re.S)
+    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " | ", main[0] if main else h)).replace("&amp;", "&").replace("&#39;", "'")
+    for lvl, why, found in check_text(text):
+        print(f"FACT CHECK {'STOP' if lvl == 'block' else 'look'}: {r}: {why} (found \"{found}\")")
+        stops += lvl == "block"
 if missing:
     print(f"NOT READY TO LAUNCH: {len(missing)} old pages still need their new page: {', '.join(missing)}")
+if stops:
+    raise SystemExit(f"STOPPED: {stops} fact check problem(s) above must be fixed before this can go live.")

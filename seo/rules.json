@@ -1,0 +1,43 @@
+{
+  "_about": "Words the fact checker looks for in every page and blog post. 'block' stops a post being approved and stops the build. 'warn' is shown to Bob to check. Patterns are case-blind.",
+  "block": [
+    {
+      "re": "\\bgate[\\s-]?safe\\b",
+      "why": "Mitech is not a Gate Safe member. Take out Gate Safe."
+    },
+    {
+      "re": "278\\s?782",
+      "why": "That is Yell's tracking number. Use 01773 570577."
+    },
+    {
+      "re": "100\\s?%\\s?safe|guarantee[ds]?\\s+(to\\s+be\\s+)?safe|completely safe|totally safe|fully safe|perfectly safe|fully compliant|always compliant",
+      "why": "A safety promise. Say what we do on site instead."
+    }
+  ],
+  "warn": [
+    {
+      "re": "\\bcommercial gates?\\b|\\bindustrial gates?\\b|\\bcommercial (work|customers|clients|sites|premises)\\b",
+      "why": "Mitech does homes only. Check this isn't offering commercial work."
+    },
+    {
+      "re": "\\b(painted|stained)\\s+(\\w+\\s+)?iroko\\b",
+      "why": "Painted or stained gates are usually Accoya, not Iroko. Is this right?"
+    },
+    {
+      "re": "\\boiled\\s+(\\w+\\s+)?accoya\\b|\\baccoya\\s+oiled\\b",
+      "why": "Oiled gates are usually Iroko, not Accoya. Is this right?"
+    },
+    {
+      "re": "\\b(bft|roger)\\b",
+      "why": "BFT is repairs only, and Roger only when changing motors. Don't call them our standard kit."
+    },
+    {
+      "re": "£\\s?\\d+(,\\d{3})*(\\.\\d\\d)?(?![\\d,s])",
+      "why": "A price. Only keep it if Bob gave this exact price."
+    },
+    {
+      "re": "in today's|fast-paced|\\bdelve|\\bunlock|\\belevate|game[- ]changer|look no further|whether you're|\\bseamless|tapestry|nestled|ever-evolving|in conclusion|rest assured|top-notch|cutting-edge|state-of-the-art|second to none|one-stop shop",
+      "why": "Sounds like AI waffle. Say it the way Bob would."
+    }
+  ]
+}
