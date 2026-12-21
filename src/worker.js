@@ -117,10 +117,20 @@ async function googlePlace(env, ctx) {
 async function facebookRating(env, ctx) {
   if (!env.FB_PAGE_TOKEN || !env.FB_PAGE_ID) return null;
   return cachedJson(ctx, "facebook/" + env.FB_PAGE_ID, 21600, async () => {
-    const api = await fetch(`https://graph.facebook.com/v21.0/${encodeURIComponent(env.FB_PAGE_ID)}?fields=overall_star_rating,rating_count&access_token=${encodeURIComponent(env.FB_PAGE_TOKEN)}`);
-    if (!api.ok) { console.log("facebook failed", api.status); return null; }
-    const j = await api.json();
-    return j.rating_count ? { rating: j.overall_star_rating, count: j.rating_count } : null;
+    // Facebook now shows recommendations, not stars: rating_count stays 0, so count the recommendations themselves.
+    const base = `https://graph.facebook.com/v21.0/${encodeURIComponent(env.FB_PAGE_ID)}`, tok = `access_token=${encodeURIComponent(env.FB_PAGE_TOKEN)}`;
+    const page = await fetch(`${base}?fields=overall_star_rating&${tok}`);
+    if (!page.ok) { console.log("facebook failed", page.status); return null; }
+    const { overall_star_rating } = await page.json();
+    let url = `${base}/ratings?fields=recommendation_type&limit=100&${tok}`, yes = 0, all = 0;
+    for (let i = 0; url && i < 10; i++) {
+      const r = await fetch(url); if (!r.ok) break;
+      const j = await r.json();
+      for (const x of j.data || []) { all++; if (x.recommendation_type !== "negative") yes++; }
+      url = j.paging?.next || null;
+    }
+    if (!all) return null;
+    return { rating: overall_star_rating || 5 * yes / all, count: all };
   });
 }
 // Same sum as build.py review_total_text(): keep the two in step.
