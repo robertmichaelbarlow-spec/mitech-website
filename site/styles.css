@@ -1295,7 +1295,7 @@ a:not(.btn):hover{text-decoration-color:var(--violet)}
   .quiz-draw .qd-L,.quiz-draw .qd-R,.quiz-draw .qd-S{transition:none}.quiz-draw .qd-spark{display:none}}
 /* Plan your gate heading that sells it (Bob 21 Dec) + the pencil */
 .quiz-head h2{font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.05;letter-spacing:-.02em}
-.quiz-head .qh-key{white-space:nowrap;color:var(--teal);background:linear-gradient(90deg,#5fd0d8,#48b8c1 60%,#ffb547);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.quiz-head .qh-key{white-space:nowrap;color:var(--teal)}
 .quiz-sec .quiz-head .quiz-why{color:#fff;font-size:clamp(1.05rem,1.8vw,1.22rem);max-width:40rem;margin-inline:auto}
 .quiz-perks{list-style:none;padding:0;margin:18px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .quiz-perks li{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:rgba(72,184,193,.12);box-shadow:inset 0 0 0 1px rgba(72,184,193,.45);font:700 .95rem/1 var(--body);color:#fff}
@@ -1304,3 +1304,6 @@ a:not(.btn):hover{text-decoration-color:var(--violet)}
 .quiz-draw .qd-pencil{pointer-events:none;transition:opacity .35s ease,transform .35s ease}
 .quiz-draw .qd-pencil.off{opacity:0}
 @media (max-width:700px){.quiz-perks{gap:7px}.quiz-perks li{font-size:.85rem;padding:7px 11px}}
+/* Bob 21 Dec: solid, professional teal, no rainbow */
+.quiz-head .kicker::before{background:var(--teal)}
+.quiz-head h2::after{background:var(--teal)!important}
