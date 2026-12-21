@@ -253,47 +253,96 @@ document.querySelectorAll("[data-tabs]").forEach(function (box) {
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function main() { return Qs.filter(function (q) { return !q.only_after || (answers[q.only_after] && answers[q.only_after].next === q.id); }); }
 
-  // the drawing: each part fades in the first time it appears
+  // the drawing (Bob 21 Dec: "like you're almost drawing it yourself"): each new part is sketched in pen strokes,
+  // then its colour, grain and texture fill in and it settles with a little bounce. At the end the gate opens.
   function part(k, svg) { var cls = seen[k] ? "qp" : "qp qp-new"; seen[k] = 1; return '<g class="' + cls + '">' + svg + "</g>"; }
-  function gate() {
-    var o = "", tilt = [0, -4, -9][st.s] || 0, fill = { accoya: "#e9eef1", iroko: "#b86f32", alu: "#3b4045" }[st.m] || "none";
-    var stroke = st.m === "alu" ? "#9fb0b8" : "#48b8c1";
-    o += part("ground" + st.g + st.s, '<path d="M10 ' + (300) + 'L630 ' + (300 + tilt * 3) + 'L630 360L10 360Z" fill="' + st.g + '" opacity=".85"/>');
-    o += part("posts", '<rect x="96" y="120" width="26" height="182" rx="3" fill="#59646b"/><rect x="518" y="120" width="26" height="' + (182 + tilt * 3) + '" rx="3" fill="#59646b"/>');
-    if (st.type) {
-      var bot = 292, w = 396, x0 = 122;
-      if (st.type === "slide") {
-        o += part("track", '<path d="M40 304H600" stroke="#c9d2d8" stroke-width="4" stroke-dasharray="10 6"/>');
-        o += part("leaf-s" + st.m, '<rect x="' + x0 + '" y="160" width="' + w + '" height="' + (bot - 160) + '" rx="4" fill="' + fill + '" fill-opacity=".9" stroke="' + stroke + '" stroke-width="4"/>' + slats(x0, w, bot));
-        o += part("arrow-s", '<path d="M210 140H430M420 132l12 8-12 8" stroke="#ffb547" stroke-width="3" fill="none"/>');
-      } else {
-        var pair = st.leaves !== "single";
-        if (pair) {
-          o += part("leaf-l" + st.m + st.leaves, leaf(x0, w / 2 - 3, bot, fill, stroke));
-          o += part("leaf-r" + st.m + st.leaves, leaf(x0 + w / 2 + 3, w / 2 - 3, bot, fill, stroke));
-        } else {
-          o += part("leaf-1" + st.m + st.leaves, leaf(x0, w, bot, fill, stroke));
-        }
-        if (st.leaves) o += part("arcs" + st.leaves, pair ? '<path d="M122 300Q150 360 210 372M518 300Q490 360 430 372" stroke="#ffb547" stroke-width="2.5" stroke-dasharray="6 6" fill="none"/>'
-          : '<path d="M122 300Q200 380 330 380" stroke="#ffb547" stroke-width="2.5" stroke-dasharray="6 6" fill="none"/>');
-      }
-    }
-    if (st.w) o += part("w" + st.w, '<path d="M122 96H518M122 88V104M518 88V104" stroke="#c9d2d8" stroke-width="2"/><text x="320" y="82" text-anchor="middle" class="qd-t">' + esc(st.w) + "</text>");
-    if (st.p >= 0) {
-      var len = [0, 120, 260, 420][st.p];
-      o += part("motor" + st.p, '<rect x="126" y="250" width="34" height="18" rx="4" fill="#15838b"/>' + (st.p > 0 ?
-        '<path d="M143 268V318H' + (143 + len) + '" stroke="#ffb547" stroke-width="3" fill="none" stroke-dasharray="5 4"/><text x="' + (150 + len / 2) + '" y="342" text-anchor="middle" class="qd-t qd-s">power cable run</text>' :
-        '<path d="M143 268V318" stroke="#ffb547" stroke-width="3"/><text x="150" y="342" class="qd-t qd-s">power here</text>'));
-    }
-    if (st.i > 0) o += part("intercom" + st.i, '<rect x="574" y="214" width="10" height="88" fill="#59646b"/><rect x="566" y="196" width="26" height="34" rx="4" fill="#2b3033" stroke="#48b8c1" stroke-width="2"/>' +
-      (st.i === 1 ? '<circle cx="579" cy="207" r="4" fill="#48b8c1"/>' : '<path d="M572 206h14M572 213h14M572 220h14" stroke="#48b8c1" stroke-width="2"/>'));
-    draw.innerHTML = '<svg viewBox="0 0 640 400" role="presentation"><g transform="rotate(' + tilt + ' 320 300)">' + o + "</g></svg>";
+  function R(x, y, w, h) { return "M" + x + " " + y + "h" + w + "v" + h + "h" + (-w) + "Z"; }
+  function ink(d, w, c) { return '<path class="k" pathLength="1" d="' + d + '" fill="none" stroke="' + (c || "#eaf6f7") + '" stroke-width="' + (w || 3) + '" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  function fl(d, p, x) { x = x || ""; return "<path" + (/class=/.test(x) ? "" : ' class="f"') + ' d="' + d + '" fill="' + p + '"' + x + "/>"; }
+  var GROUND = { "#3a3f44": "qGt", "#b9ab92": "qGg", "#a88a62": "qGr", "#9a6b55": "qGb", "#a9adb0": "qGc" };
+  var DEFS = '<defs>' +
+    '<linearGradient id="qSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173843"/><stop offset="1" stop-color="#2b3033"/></linearGradient>' +
+    '<pattern id="qIro" width="36" height="140" patternUnits="userSpaceOnUse"><rect width="36" height="140" fill="#b9733a"/><path d="M5 0q5 35 0 70t0 70M17 0q-5 45 1 80t-1 60M29 0q4 28-1 62t1 78" stroke="#7e4519" stroke-width="1.3" fill="none" opacity=".55"/><ellipse cx="22" cy="96" rx="2.2" ry="5" fill="#7e4519" opacity=".5"/></pattern>' +
+    '<pattern id="qAcc" width="36" height="140" patternUnits="userSpaceOnUse"><rect width="36" height="140" fill="#8fa08d"/><path d="M8 0q3 40 0 70t0 70M24 0q-3 35 0 70t0 70" stroke="#fff" stroke-width="1" fill="none" opacity=".12"/></pattern>' +
+    '<linearGradient id="qAlu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#535b62"/><stop offset=".5" stop-color="#363b40"/><stop offset="1" stop-color="#4b5258"/></linearGradient>' +
+    '<pattern id="qBrick" width="24" height="12" patternUnits="userSpaceOnUse"><rect width="24" height="12" fill="#a3563d"/><path d="M0 .5H24M0 6.5H24M12 0V6M0 6V12M24 6V12" stroke="#dccbb4" stroke-width="1"/></pattern>' +
+    '<pattern id="qGt" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#3a3f44"/><circle cx="4" cy="5" r="1" fill="#5d646a"/><circle cx="14" cy="12" r=".9" fill="#2a2e31"/><circle cx="9" cy="17" r=".8" fill="#60676d"/></pattern>' +
+    '<pattern id="qGg" width="18" height="14" patternUnits="userSpaceOnUse"><rect width="18" height="14" fill="#b9ab92"/><circle cx="3" cy="3" r="2" fill="#d9ccb2"/><circle cx="11" cy="6" r="1.8" fill="#8d7f66"/><circle cx="6" cy="11" r="1.6" fill="#a39479"/><circle cx="15" cy="12" r="1.9" fill="#e2d7c0"/></pattern>' +
+    '<pattern id="qGr" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#a88a62"/><circle cx="2" cy="3" r=".9" fill="#d1b283"/><circle cx="8" cy="5" r=".8" fill="#7a5e3e"/><circle cx="5" cy="10" r=".8" fill="#c7a679"/></pattern>' +
+    '<pattern id="qGb" width="40" height="20" patternUnits="userSpaceOnUse"><rect width="40" height="20" fill="#9a6b55"/><path d="M0 .5H40M0 10.5H40M20 0V10M0 10V20M40 10V20M10 10V20M30 10V20" stroke="#6f4a3a" stroke-width="1.2"/></pattern>' +
+    '<pattern id="qGc" width="120" height="100" patternUnits="userSpaceOnUse"><rect width="120" height="100" fill="#a9adb0"/><path d="M0 .5H120M.5 0V100" stroke="#8b9094" stroke-width="1.2"/></pattern>' +
+    "</defs>";
+  function leafShape(kind, x0, x1, alu) {
+    var top = 178, peak = 148;
+    if (alu) return "M" + x0 + " 292V" + (top - 8) + "H" + x1 + "V292Z";
+    if (kind === "L") return "M" + x0 + " 292V" + top + "Q" + (x0 + (x1 - x0) * 0.6) + " " + (top - 4) + " " + x1 + " " + peak + "V292Z";
+    if (kind === "R") return "M" + x1 + " 292V" + top + "Q" + (x1 - (x1 - x0) * 0.6) + " " + (top - 4) + " " + x0 + " " + peak + "V292Z";
+    return "M" + x0 + " 292V" + top + "Q" + ((x0 + x1) / 2) + " " + (peak - 30) + " " + x1 + " " + top + "V292Z";
   }
-  function slats(x, w, bot) { var s = ""; for (var k = 1; k < 6; k++) s += '<path d="M' + (x + 6) + " " + (160 + k * (bot - 160) / 6) + "H" + (x + w - 6) + '" stroke="rgba(0,0,0,.18)" stroke-width="2"/>'; return s; }
-  function leaf(x, w, bot, fill, stroke) {
-    var top = 170, s = '<rect x="' + x + '" y="' + top + '" width="' + w + '" height="' + (bot - top) + '" rx="3" fill="' + fill + '" fill-opacity=".9" stroke="' + stroke + '" stroke-width="4"/>';
-    for (var k = 1; k < 7; k++) s += '<path d="M' + (x + k * w / 7) + " " + (top + 4) + "V" + (bot - 4) + '" stroke="rgba(0,0,0,.16)" stroke-width="2"/>';
+  function leaf(id, kind, x0, x1) {
+    var alu = st.m === "alu", paint = { accoya: "url(#qAcc)", iroko: "url(#qIro)", alu: "url(#qAlu)" }[st.m] || "rgba(255,255,255,.07)";
+    var d = leafShape(kind, x0, x1, alu), s = '<clipPath id="' + id + '"><path d="' + d + '"/></clipPath>' + fl(d, paint), lines = "";
+    if (alu) { for (var y = 182; y < 290; y += 14) lines += "M" + x0 + " " + y + "H" + x1; }
+    else { for (var x = x0 + 18; x < x1 - 4; x += 18) lines += "M" + x + " 120V292"; }
+    s += '<g clip-path="url(#' + id + ')">' + ink(lines, alu ? 2 : 1.4, "rgba(0,0,0,.38)");
+    if (!alu) {
+      var a = kind === "R" ? x1 : x0, b = kind === "R" ? x0 : x1, dir = kind === "R" ? -1 : 1;
+      s += fl(R(Math.min(x0, x1), 200, Math.abs(x1 - x0), 12) + R(Math.min(x0, x1), 262, Math.abs(x1 - x0), 12), "rgba(0,0,0,.16)");
+      s += fl("M" + (a + 6 * dir) + " 262L" + (b - 20 * dir) + " 212L" + (b - 6 * dir) + " 212L" + (a + 22 * dir) + " 262Z", "rgba(0,0,0,.16)");
+      s += ink("M" + x0 + " 200H" + x1 + "M" + x0 + " 212H" + x1 + "M" + x0 + " 262H" + x1 + "M" + x0 + " 274H" + x1 + "M" + (a + 6 * dir) + " 262L" + (b - 20 * dir) + " 212", 1.6, "rgba(0,0,0,.45)");
+    }
+    s += "</g>" + ink(d, 3.2, alu ? "#c9d6dc" : "#eaf6f7");
+    if (st.type === "swing" && kind !== "S") {
+      var h = kind === "R" ? x1 : x0, e = kind === "R" ? -1 : 1;
+      s += fl(R(Math.min(h, h + 64 * e), 203, 64, 6) + R(Math.min(h, h + 64 * e), 265, 64, 6), "#1c1f22") + ink("M" + h + " 206H" + (h + 64 * e) + "M" + h + " 268H" + (h + 64 * e), 2, "#0f1112");
+    }
+    if (kind === "S") s += fl('M140 296a6 6 0 1 0 .1 0ZM496 296a6 6 0 1 0 .1 0Z', "#1c1f22") + ink("M134 296a6 6 0 1 1 12 0a6 6 0 1 1-12 0M490 296a6 6 0 1 1 12 0a6 6 0 1 1-12 0", 2);
     return s;
+  }
+  function gate() {
+    var o = "", tilt = [0, -4, -9][st.s] || 0, pal = GROUND[st.g];
+    o += '<rect width="640" height="400" fill="url(#qSky)"/>';
+    o += part("house", fl("M210 150V92L320 40L430 92V150Z", "rgba(234,246,247,.06)") + ink("M196 98L320 36L444 98M210 92V150M430 92V150M250 108h30v24h-30ZM360 108h30v24h-30ZM304 104h32v46", 2, "rgba(234,246,247,.4)") +
+      ink("M606 44a14 14 0 1 0 1 0", 2, "rgba(255,181,71,.6)"));
+    o += part("ground" + st.g + st.s, fl("M10 300L630 " + (300 + tilt * 3) + "L630 400L10 400Z", pal ? "url(#" + pal + ")" : st.g, ' opacity=".95"') + ink("M10 300L630 " + (300 + tilt * 3), 3));
+    if (st.type) {
+      var mk = st.m + st.leaves + st.type;
+      if (st.type === "slide") {
+        o += part("track", ink("M30 304H610", 4, "#c9d2d8"));
+        o += '<g class="qd-S">' + part("leaf-s" + mk, leaf("qcS", "S", 124, 516)) + "</g>";
+      } else if (st.leaves === "single") {
+        o += '<g class="qd-L">' + part("leaf-1" + mk, leaf("qc1", "single", 124, 516)) + "</g>";
+      } else {
+        o += '<g class="qd-L">' + part("leaf-l" + mk, leaf("qcL", "L", 124, 318)) + "</g>";
+        o += '<g class="qd-R">' + part("leaf-r" + mk, leaf("qcR", "R", 322, 516)) + "</g>";
+      }
+      if (st.type === "swing" && st.leaves) o += part("arcs" + st.leaves, st.leaves !== "single" ? ink("M124 304Q150 350 216 360M516 304Q490 350 424 360", 2.5, "#ffb547") : ink("M124 304Q190 372 330 378", 2.5, "#ffb547"));
+    }
+    // hedges and brick piers sit in front, so a slider tucks away behind them
+    o += part("piers", fl("M0 300V196q10-14 22-6q12-16 26-4q14-14 24 2q12-8 20 6V300Z", "#2f5a3a") + fl("M548 300V196q10-14 22-6q12-16 26-4q14-14 24 2q12-8 20 6V300Z", "#2f5a3a") +
+      fl(R(92, 118, 32, 184) + R(516, 118, 32, 184), "url(#qBrick)") + fl(R(86, 108, 44, 12) + R(510, 108, 44, 12), "#d8d2c6") +
+      ink(R(92, 118, 32, 184) + R(516, 118, 32, 184) + R(86, 108, 44, 12) + R(510, 108, 44, 12), 2.6) + ink("M0 196q10-14 22-6q12-16 26-4q14-14 24 2q12-8 20 6M548 196q10-14 22-6q12-16 26-4q14-14 24 2q12-8 20 6", 2, "#7fb58a"));
+    if (st.w) o += part("w" + st.w, ink("M124 382H516M124 372V392M516 372V392M136 376l-12 6 12 6M504 376l12 6-12 6", 2, "#c9d2d8") + '<text x="320" y="372" text-anchor="middle" class="qd-t f">' + esc(st.w) + "</text>");
+    if (st.p >= 0 && st.type) {
+      var len = [0, 120, 260, 420][st.p], m = "";
+      if (st.type === "slide") m = fl(R(128, 266, 44, 30), "#15838b") + ink(R(128, 266, 44, 30) + "M136 276h28", 2.4);
+      else {
+        // rams fold away with their leaf when the gate opens
+        m = '<g class="qd-L">' + fl("M126 236l70-6v10l-70 6Z", "#15838b") + ink("M126 236l70-6v10l-70 6Z", 2) + "</g>";
+        if (st.leaves !== "single") m += '<g class="qd-R">' + fl("M514 236l-70-6v10l70 6Z", "#15838b") + ink("M514 236l-70-6v10l70 6Z", 2) + "</g>";
+      }
+      m += fl("M532 108a10 10 0 0 1 0-20a10 10 0 0 1 0 20Z", "#ffb547", ' class="f qd-lamp"') + ink("M522 108a10 10 0 0 1 20 0", 2);
+      m += st.p > 0 ? ink("M150 296V322H" + (150 + len) + "M" + (150 + len) + " 316v12", 3, "#ffb547") + '<text x="' + (150 + len / 2) + '" y="344" text-anchor="middle" class="qd-t qd-s f">power cable run</text>'
+        : ink("M150 296V322", 3, "#ffb547") + '<text x="160" y="344" class="qd-t qd-s f">power here</text>';
+      o += part("motor" + st.p + st.type + st.leaves, m);
+    }
+    if (st.i > 0) o += part("intercom" + st.i, fl(R(594, 214, 10, 88), "#59646b") + fl(R(584, 192, 30, 40), "#2b3033") + ink(R(584, 192, 30, 40) + "M599 232V302", 2.2, "#48b8c1") +
+      (st.i === 1 ? fl("M599 206a5 5 0 1 0 .1 0Z", "#48b8c1", ' class="f qd-glow"') + ink("M591 220h16M591 225h16", 1.6, "#48b8c1")
+        : ink("M591 202h.1M599 202h.1M607 202h.1M591 211h.1M599 211h.1M607 211h.1M591 220h.1M599 220h.1M607 220h.1", 4, "#48b8c1")));
+    if (st.done) o += part("spark", '<g class="qd-spark">' + [[70, 60], [600, 150], [320, 22], [160, 120], [480, 60]].map(function (p, n) {
+      return '<path style="animation-delay:' + (1.6 + n * 0.15) + 's" d="M' + p[0] + " " + (p[1] - 12) + "L" + (p[0] + 3) + " " + (p[1] - 3) + "L" + (p[0] + 12) + " " + p[1] + "L" + (p[0] + 3) + " " + (p[1] + 3) + "L" + p[0] + " " + (p[1] + 12) + "L" + (p[0] - 3) + " " + (p[1] + 3) + "L" + (p[0] - 12) + " " + p[1] + "L" + (p[0] - 3) + " " + (p[1] - 3) + 'Z" fill="#ffb547"/>';
+    }).join("") + "</g>");
+    draw.innerHTML = '<svg viewBox="0 0 640 400" role="presentation">' + DEFS + '<g transform="rotate(' + tilt + ' 320 300)">' + o + "</g></svg>";
   }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
@@ -341,6 +390,8 @@ document.querySelectorAll("[data-tabs]").forEach(function (box) {
 
   function finish() {
     bar.style.width = "100%";
+    // the finale: the gate opens, the lamp flashes and a few sparkles pop
+    st.done = 1; gate(); setTimeout(function () { draw.classList.add("is-open"); }, 400);
     var list = main(), card = el("div", "quiz-card quiz-end");
     card.appendChild(el("p", "quiz-count", "Your gate"));
     card.appendChild(el("h3", "", "Here's your gate so far"));
@@ -376,7 +427,7 @@ document.querySelectorAll("[data-tabs]").forEach(function (box) {
     });
     card.appendChild(f);
     var again = el("button", "quiz-back", "Start again"); again.type = "button";
-    again.addEventListener("click", function () { answers = {}; seen = {}; st = { type: "", leaves: "", w: "", g: "#c9d2d8", s: 0, p: -1, m: "", i: -1 }; tipEl.hidden = true; fig.hidden = true; gate(); go(0); });
+    again.addEventListener("click", function () { answers = {}; seen = {}; st = { type: "", leaves: "", w: "", g: "#c9d2d8", s: 0, p: -1, m: "", i: -1 }; draw.classList.remove("is-open"); tipEl.hidden = true; fig.hidden = true; gate(); go(0); });
     card.appendChild(again);
     stage.innerHTML = ""; stage.appendChild(card);
     requestAnimationFrame(function () { card.classList.add("in"); });
