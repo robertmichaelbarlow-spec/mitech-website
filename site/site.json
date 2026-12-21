@@ -247,7 +247,10 @@
       "rating": 4.8,
       "count": 50
     },
-    "facebook": null,
+    "facebook": {
+      "rating": 5.0,
+      "count": 3
+    },
     "yell": {
       "rating": 5.0,
       "count": 43

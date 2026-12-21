@@ -45,5 +45,7 @@ simple = { limit = 5, period = 60 }
 INDEX = "off"
 # Mitech Joinery's Google listing (not secret). The key is the Worker secret GOOGLE_PLACES_KEY.
 GOOGLE_PLACE_ID = "ChIJO4fadabyeUgRs_GmgXhVJEQ"
+# Mitech LTD Facebook page (Woodengatesforsale). Its never-expiring page key is the Worker secret FB_PAGE_TOKEN.
+FB_PAGE_ID = "328548233858317"
 # MAIL_TO = "robert@mitechjoinery.co.uk"
 # MAIL_FROM = "website@mitechelectricgates.co.uk"
