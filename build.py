@@ -133,6 +133,41 @@ def add_kickers(body):
         return f'<p class="kicker">{esc(k)}</p>{m.group(0)}' if k else m.group(0)
     return re.sub(r'<h2(\s[^>]*)?>([^<]+)</h2>', put, body)
 
+def quiz_block():
+    """Gate planner (Bob, 21 Dec 2026): one tap-to-pick question at a time, a gate drawing that builds up,
+    Bob's tip and a job photo per answer, then a quote request to D1. Questions live in site/quiz.json."""
+    Q = json.loads((site / "quiz.json").read_text())
+    data = json.dumps({k: Q[k] for k in ("questions", "tip_placeholder")}, ensure_ascii=False).replace("</", "<\\/")
+    plain = "".join(f"<li>{esc(q['q'])}</li>" for q in Q["questions"] if not q.get("only_after"))
+    return f"""<section class="sec quiz-sec" id="plan-your-gate" aria-labelledby="quiz-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="quiz-h">Plan your gate in a minute</h2>
+      <p>{esc(Q['intro'])}</p>
+    </div>
+    <div class="quiz" data-quiz>
+      <div class="quiz-main">
+        <div class="quiz-bar" aria-hidden="true"><span></span></div>
+        <div class="quiz-stage" aria-live="polite">
+          <noscript><ol class="quiz-plain">{plain}</ol><p>Have those answers handy and ring Robert on <a href="tel:{S['phone_intl']}">{S['phone']}</a>.</p></noscript>
+        </div>
+      </div>
+      <aside class="quiz-side">
+        <div class="quiz-draw" aria-hidden="true"></div>
+        <div class="quiz-tip" hidden></div>
+        <figure class="quiz-photo" hidden><img alt="" width="640" height="400" loading="lazy"></figure>
+      </aside>
+    </div>
+    <div class="quiz-human">
+      <div class="quiz-face" title="Photo of Robert to come"><span>R</span><small>[PHOTO OF ROBERT TO COME]</small></div>
+      <div><p class="quiz-human-t">Rather just talk it through? There's a real person on the end of the phone.</p>
+      <a class="btn btn-big quiz-call" href="tel:{S['phone_intl']}">{icon("phone", 22)}<span>Call Robert on {S['phone']}</span></a></div>
+    </div>
+  </div>
+  <script type="application/json" id="quiz-data">{data}</script>
+</section>"""
+
+
 def before_after():
     def head(x):  # optional punchy heading above a pair (intro_html is our own trusted text)
         return f'''<div class="ba-head"><h3>{esc(x["title"])}</h3><p>{x.get("intro_html", "")}</p></div>''' if x.get("title") else ""
@@ -223,7 +258,7 @@ def layout(meta, body, route):
     if m:
         body = body.replace(m.group(0), "")
     body = body.replace("{{BRANDS}}", brands_block(short))
-    body = body.replace("{{GATE_TYPES}}", gate_types()).replace("{{BEFORE_AFTER}}", before_after()).replace("{{BRANDS}}", brands_block()).replace("{{REVIEWS_SIDE}}", reviews_side()).replace("{{REVIEWS}}", reviews_block()).replace("{{VIDEOS}}", videos_block())
+    body = body.replace("{{GATE_TYPES}}", gate_types()).replace("{{BEFORE_AFTER}}", before_after()).replace("{{BRANDS}}", brands_block()).replace("{{REVIEWS_SIDE}}", reviews_side()).replace("{{REVIEWS}}", reviews_block()).replace("{{VIDEOS}}", videos_block()).replace("{{QUIZ}}", quiz_block() if "{{QUIZ}}" in body else "")
     body = add_kickers(body)
     schema = [BUSINESS] + meta.get("schema", [])
     faqs = re.findall(r"<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>", body, re.S)
