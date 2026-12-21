@@ -1251,3 +1251,8 @@ a:not(.btn):hover{text-decoration-color:var(--violet)}
   .home .hero .hero-grid{order:1;padding-top:18px;padding-bottom:22px}
   .home .hero-copy{text-shadow:none}
 }
+/* Phones: the stacked 3D edge looks blurry at small sizes (Bob 21 Dec). Crisp white with one clean teal drop. */
+@media (max-width:700px){
+  .home .hero h1 .h1-place{text-shadow:0 2px 0 #15838b,0 4px 10px rgba(0,0,0,.45)}
+  .home .hero h1 .h1-key,.home .hero h1{text-shadow:0 2px 8px rgba(0,0,0,.4)}
+}
