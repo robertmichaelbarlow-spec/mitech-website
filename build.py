@@ -11,6 +11,7 @@ TODAY = datetime.date.today().isoformat()
 esc = html.escape
 
 ICONS = {  # simple 24px icons, drawn with currentColor
+    "check": '<path d="M4.5 12.5l4.8 4.8L19.5 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
     "phone": '<path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/>',
     "whatsapp": '<path fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8ZM9.2 7.4c.2 0 .4 0 .6.4l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.1.3 0 .5.6 1.1 1.5 2 2.6 2.6.2.1.3.1.5 0l.6-.7c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.3.4.5 0 .9-.6 1.8-1.5 2-1 .2-2.6-.1-4.4-1.6-1.6-1.4-2.6-3-2.9-4.2-.2-1 .3-2 1.1-2.4.1-.1.2-.1.3-.1Z"/>',
     "youtube": '<path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8ZM10 15.1V8.9l5.2 3.1Z"/>',
@@ -157,9 +158,16 @@ def quiz_block():
     plain = "".join(f"<li>{esc(q['q'])}</li>" for q in Q["questions"] if not q.get("only_after"))
     return f"""<section class="sec quiz-sec" id="plan-your-gate" aria-labelledby="quiz-h">
   <div class="wrap">
-    <div class="sec-head">
-      <h2 id="quiz-h">Plan your gate in a minute</h2>
-      <p>{esc(Q['intro'])}</p>
+    <div class="sec-head quiz-head">
+      <p class="kicker">Plan your gate</p>
+      <h2 id="quiz-h">Design your gate in <span class="qh-key">60 seconds</span></h2>
+      <p class="quiz-why">Tap a few answers and watch your gate draw itself. Robert sees exactly what you're after, so your first call is quick and your quote is right first time.</p>
+      <ul class="quiz-perks">
+        <li>{icon("check", 18)}Free, no obligation</li>
+        <li>{icon("check", 18)}About a minute</li>
+        <li>{icon("check", 18)}See your gate as you go</li>
+        <li>{icon("check", 18)}Robert rings you back</li>
+      </ul>
     </div>
     <div class="quiz" data-quiz>
       <div class="quiz-main">

@@ -343,6 +343,30 @@ document.querySelectorAll("[data-tabs]").forEach(function (box) {
       return '<path style="animation-delay:' + (1.6 + n * 0.15) + 's" d="M' + p[0] + " " + (p[1] - 12) + "L" + (p[0] + 3) + " " + (p[1] - 3) + "L" + (p[0] + 12) + " " + p[1] + "L" + (p[0] + 3) + " " + (p[1] + 3) + "L" + p[0] + " " + (p[1] + 12) + "L" + (p[0] - 3) + " " + (p[1] + 3) + "L" + (p[0] - 12) + " " + p[1] + "L" + (p[0] - 3) + " " + (p[1] - 3) + 'Z" fill="#ffb547"/>';
     }).join("") + "</g>");
     draw.innerHTML = '<svg viewBox="0 0 640 400" role="presentation">' + DEFS + '<g transform="rotate(' + tilt + ' 320 300)">' + o + "</g></svg>";
+    pencil();
+  }
+  // a little pencil (Bob's idea) rides along the main stroke of whatever is being drawn, then lifts away
+  var penRaf = 0, calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var PENCIL = '<g transform="scale(1.35)"><ellipse cx="8" cy="3" rx="10" ry="3" fill="rgba(0,0,0,.25)"/>' +
+    '<path d="M4 -12L36 -44L44 -36L12 -4Z" fill="#ffb547" stroke="#a86a00" stroke-width="1"/><path d="M8 -8L40 -40" stroke="#ffd48a" stroke-width="2"/>' +
+    '<path d="M36 -44L40 -48L48 -40L44 -36Z" fill="#c9d2d8" stroke="#7d878d" stroke-width="1"/><path d="M40 -48l3-3a4.5 4.5 0 0 1 8 8l-3 3Z" fill="#ec8f8f"/>' +
+    '<path d="M0 0L4 -12L12 -4Z" fill="#ecd2a6"/><path d="M0 0L1.7 -5L5 -1.7Z" fill="#2b3033"/></g>';
+  function pencil() {
+    if (calm) return;
+    cancelAnimationFrame(penRaf);
+    var svg = draw.querySelector("svg"), g = svg && svg.querySelector("svg > g"), best = null, bl = 0;
+    Array.prototype.forEach.call(draw.querySelectorAll(".qp-new .k"), function (p) { var l = p.getTotalLength(); if (l > bl) { bl = l; best = p; } });
+    if (!best || !g) return;
+    var pen = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    pen.setAttribute("class", "qd-pencil"); pen.innerHTML = PENCIL; g.appendChild(pen);
+    var t0 = 0, dur = 900;
+    function step(t) {
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, pt = best.getPointAtLength(e * bl);
+      pen.setAttribute("transform", "translate(" + pt.x.toFixed(1) + " " + pt.y.toFixed(1) + ") rotate(" + (Math.sin(t / 60) * 4).toFixed(1) + ")");
+      if (k < 1) penRaf = requestAnimationFrame(step); else pen.classList.add("off");
+    }
+    penRaf = requestAnimationFrame(step);
   }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
