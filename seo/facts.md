@@ -48,3 +48,11 @@ Bob checks and changes this file. Lines marked [CONFIRM] still need his yes.
 - No customer house numbers or full addresses. Town or village only. No customer address on drawings.
 - No AI-made photos. Only Bob's own photos and videos.
 - No made-up reviews, jobs, numbers or quotes.
+
+## Bob's rules from 21 Dec 2026
+- Services: never show price bands. Say only "a fixed price set by how far we travel from our workshop, confirmed when you book". The call-out breakdown may show: £195 + VAT for the first hour, then £65 an hour.
+- No discount language. Hold list prices. Pitch quality and lead time.
+- Lead time starts the day the 50% deposit arrives. Say so wherever a lead time is given.
+- Aluminium gates: fitted and automated only. Never manual, never supply only. Trade supply is timber gates only, delivered (no fitting).
+- Wooden gates are made in our own workshop in Denby: say it, it's a selling point.
+- Every enquiry form records its page, landing page, referrer and source, to compare the site with Yell over 2 to 3 months.

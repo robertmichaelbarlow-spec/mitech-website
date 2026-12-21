@@ -31,7 +31,7 @@ function sourceOf(landing, ref) {
   for (const [re, name] of map) if (re.test(from)) return name;
   return from ? "Link from " + from : "Typed the address, or a bookmark";
 }
-const WANTS = ["New electric gates", "Automate my existing gate", "Gates only, no motors", "Service or repair of a gate we fitted", "Not sure yet"];
+const WANTS = ["New electric gates", "Automate my existing gate", "Timber gates only, no motors", "Service or repair of a gate we fitted", "Not sure yet"];
 
 // Optional: email each new quote request to Mitech (needs the MAIL binding in wrangler.toml).
 async function alertInbox(env, r, id, photos) {

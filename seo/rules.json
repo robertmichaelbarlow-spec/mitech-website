@@ -38,6 +38,22 @@
     {
       "re": "in today's|fast-paced|\\bdelve|\\bunlock|\\belevate|game[- ]changer|look no further|whether you're|\\bseamless|tapestry|nestled|ever-evolving|in conclusion|rest assured|top-notch|cutting-edge|state-of-the-art|second to none|one-stop shop",
       "why": "Sounds like AI waffle. Say it the way Bob would."
+    },
+    {
+      "re": "\\b(manual|supply[- ]only)\\s+(\\w+\\s+)?alumin(i)?um\\b|\\balumin(i)?um\\s+(\\w+\\s+)?(manual|supply[- ]only)\\b",
+      "why": "Aluminium gates are fitted and automated only: never manual, never supply only."
+    },
+    {
+      "re": "\\bdiscount|\\b\\d+\\s?% off\\b|\\bsale\\b|\\bspecial offer|\\bcheap|\\bbargain|\\bdeal\\b",
+      "why": "No discount talk. Hold the price; pitch quality and lead time."
+    },
+    {
+      "re": "\\blead[- ]time|\\bweeks? (from|after) order",
+      "why": "Lead time starts the day the 50% deposit arrives. Say so."
+    },
+    {
+      "re": "\\bservic\\w*\\b[^.]{0,60}£\\s?\\d|£\\s?\\d[^.]{0,60}\\bservic",
+      "why": "No service price bands. Say a fixed price set by how far we travel, confirmed when you book. Only the call-out (£195 + VAT first hour, then £65 an hour) may show."
     }
   ]
 }
