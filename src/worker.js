@@ -101,9 +101,11 @@ async function googleReviews(env, ctx) {
   if (!reviews.length) return null;
   const cards = reviews.map(r => `<figure class="rev-card">${starsH(r.rating || 5)}<blockquote>${escH(r.text.text)}</blockquote><figcaption><b>${escH(r.authorAttribution?.displayName || "Google user")}</b> on Google, ${escH(r.relativePublishTimeDescription || "")}</figcaption></figure>`).join("");
   const score = p.rating ? `${starsH(p.rating)} <span>${p.rating.toFixed(1)} from ${p.userRatingCount} Google reviews</span>` : "";
-  const html = `<section class="reviews" aria-labelledby="rev-h"><div class="wrap"><div class="rev-head"><h2 id="rev-h">What our customers say</h2><p class="rev-score">${score}</p><p class="rev-links"><a href="${escH(p.googleMapsUri)}" rel="noopener">See all our Google reviews</a>, or read them on <a href="https://www.facebook.com/Woodengatesforsale/reviews" rel="noopener">Facebook</a> and <a href="https://www.yell.com/biz/mitech-joinery-ripley-9816347/" rel="noopener">Yell</a></p></div><div class="rev-row">${cards}</div><p class="rev-src">Reviews from Google</p></div></section>`;
-  memo = { at: Date.now(), html };
-  return html;
+  const links = `<a href="${escH(p.googleMapsUri)}" rel="noopener">See all our Google reviews</a>, or read them on <a href="https://www.facebook.com/Woodengatesforsale/reviews" rel="noopener">Facebook</a> and <a href="https://www.yell.com/biz/mitech-joinery-ripley-9816347/" rel="noopener">Yell</a>`;
+  const band = `<section class="reviews" aria-labelledby="rev-h"><div class="wrap"><div class="rev-head"><h2 id="rev-h">What our customers say</h2><p class="rev-score">${score}</p><p class="rev-links">${links}</p></div><div class="rev-row">${cards}</div><p class="rev-src">Reviews from Google</p></div></section>`;
+  const side = `<div class="rev-side" aria-labelledby="rev-h"><div class="rev-head"><h2 id="rev-h">What our customers say</h2><p class="rev-score">${score}</p></div><div class="rev-row">${cards}</div><p class="rev-links">${links}</p></div>`;
+  memo = { at: Date.now(), html: { band, side } };
+  return memo.html;
 }
 
 
@@ -280,9 +282,10 @@ export default {
     bin[path] ??= body(a);
     if (a.ct.startsWith("text/html") && env.GOOGLE_PLACES_KEY && env.GOOGLE_PLACE_ID) {
       const page = new TextDecoder().decode(bin[path]);
-      if (page.includes("<!--REVIEWS-->")) {
+      if (page.includes("<!--REVIEWS-->") || page.includes("<!--REVIEWS_SIDE-->")) {
         const live = await googleReviews(env, ctx).catch(e => (console.log("reviews", e.message), null));
-        if (live) return new Response(page.replace(/<!--REVIEWS-->[\s\S]*?<!--\/REVIEWS-->/, live),
+        if (live) return new Response(page.replace(/<!--REVIEWS-->[\s\S]*?<!--\/REVIEWS-->/, () => live.band)
+            .replace(/<!--REVIEWS_SIDE-->[\s\S]*?<!--\/REVIEWS_SIDE-->/, () => live.side),
           { headers: { "content-type": a.ct, "cache-control": "public, max-age=300", ...sec } });
       }
     }

@@ -43,5 +43,7 @@ simple = { limit = 5, period = 60 }
 # address (Bob's plan: live for adverts first). "on": Google may list it, and the old mitechjoinery.co.uk
 # pages are sent on to their new pages. Only turn on with Bob's OK.
 INDEX = "off"
+# Mitech Joinery's Google listing (not secret). The key is the Worker secret GOOGLE_PLACES_KEY.
+GOOGLE_PLACE_ID = "ChIJO4fadabyeUgRs_GmgXhVJEQ"
 # MAIL_TO = "robert@mitechjoinery.co.uk"
 # MAIL_FROM = "website@mitechelectricgates.co.uk"

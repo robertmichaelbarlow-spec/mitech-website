@@ -37,8 +37,8 @@ def reviews_side():
     items = [f'<a href="{u}" rel="noopener">{n}</a>' for n, u in (("Google", L.get("google")), ("Facebook", L.get("facebook")), ("Yell", L.get("yell"))) if u]
     links = ", ".join(items[:-1]) + " and " + items[-1] if len(items) > 1 else "".join(items)
     cards = "".join(f'''<figure class="rev-card">{stars()}<blockquote>{esc(r["text"])}</blockquote><figcaption><b>{esc(r["name"])}</b> on {esc(r["source"])}</figcaption></figure>''' for r in S["reviews_fallback"])
-    return f'''<div class="rev-side" aria-labelledby="rev-h"><div class="rev-head"><h2 id="rev-h">What our customers say</h2><p class="rev-score">{stars()} <span>Rated 5 stars on Yell</span></p></div>
-<div class="rev-row">{cards}</div><p class="rev-links">Read more reviews on {links}</p></div>'''
+    return f'''<!--REVIEWS_SIDE--><div class="rev-side" aria-labelledby="rev-h"><div class="rev-head"><h2 id="rev-h">What our customers say</h2><p class="rev-score">{stars()} <span>Rated 5 stars on Yell</span></p></div>
+<div class="rev-row">{cards}</div><p class="rev-links">Read more reviews on {links}</p></div><!--/REVIEWS_SIDE-->'''
 
 def reviews_block():
     L = S["review_links"]
