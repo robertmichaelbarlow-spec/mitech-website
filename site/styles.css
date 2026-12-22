@@ -1612,3 +1612,6 @@ main:has(> .sec > .two-col) > .sec:has(> .two-col){background:transparent}
 .lp .lp-revs .rev-card{background:#fff;box-shadow:0 8px 22px rgba(25,43,59,.08);padding:18px 20px}
 .lp .lp-revs .rev-card blockquote{-webkit-line-clamp:unset;display:block;overflow:visible}
 @media (max-width:820px){.lp .lp-revs .rev-row{grid-template-columns:1fr}.lp-short{max-width:240px}}
+.story-by{font-weight:700;color:var(--teal-ink,#15838b);margin:0 0 6px}
+.story{margin:0 0 22px;padding:4px 0 4px 18px;border-left:3px solid #48b8c1;font-size:1.06rem}
+.story p{margin:0 0 12px}
