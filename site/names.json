@@ -557,9 +557,9 @@
    "Oiled"
   ],
   "/img/types/entry-gates.webp": [
-   "Leicestershire Spindle Top",
+   "Nether Heage Pedestrian gate, arched top",
    "Accoya",
-   "Stained"
+   "Painted light grey"
   ],
   "/img/gallery/garage-iroko-1.webp": [
    "Garage Doors",
@@ -610,6 +610,81 @@
    "Arts and Crafts",
    "Accoya",
    "Painted white"
+  ],
+  "/img/gallery/fb-hardwood-pair.webp": [
+   "Holymoorside Five Bar",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/tiles/five-bar-pair.webp": [
+   "Holymoorside Five Bar",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/types/five-bar-pair.webp": [
+   "Holymoorside Five Bar",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/gallery/barred-light-grey.webp": [
+   "Nether Heage Manual Barred Gates",
+   "Accoya",
+   "Painted light grey"
+  ],
+  "/img/gallery/sbs-light-grey.webp": [
+   "Nether Heage Solid Boarded Serpentine",
+   "Accoya",
+   "Painted light grey"
+  ],
+  "/img/gallery/ped-side.webp": [
+   "Nether Heage Pedestrian gate, arched top",
+   "Accoya",
+   "Painted light grey"
+  ],
+  "/img/gallery/ped-front.webp": [
+   "Nether Heage Pedestrian gate, arched top",
+   "Accoya",
+   "Painted light grey"
+  ],
+  "/img/sliding/sheffield-front.webp": [
+   "Sheffield Solid Boarded Slider",
+   "Aluminium",
+   "Warm grey"
+  ],
+  "/img/sliding/sheffield-back.webp": [
+   "Sheffield Solid Boarded Slider",
+   "Aluminium",
+   "Warm grey"
+  ],
+  "/img/gallery/al-sheffield-front.webp": [
+   "Sheffield Solid Boarded Slider",
+   "Aluminium",
+   "Warm grey"
+  ],
+  "/img/gallery/al-sheffield-back.webp": [
+   "Sheffield Solid Boarded Slider",
+   "Aluminium",
+   "Warm grey"
+  ],
+  "/img/gallery/al-sheffield-open.webp": [
+   "Sheffield Solid Boarded Slider",
+   "Aluminium",
+   "Warm grey"
+  ],
+  "/img/hero/lo.webp": [
+   "Staffordshire Solid Boarded Serpentine Gates",
+   "Accoya",
+   "Light oak"
+  ],
+  "/img/gallery/sbs-light-oak.webp": [
+   "Staffordshire Solid Boarded Serpentine Gates",
+   "Accoya",
+   "Light oak"
+  ],
+  "/img/gallery/sbs-light-oak-intercom.webp": [
+   "Staffordshire Solid Boarded Serpentine Gates",
+   "Accoya",
+   "Light oak"
   ]
  }
 }

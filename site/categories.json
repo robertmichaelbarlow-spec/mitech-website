@@ -138,6 +138,13 @@
   "pairs_intro": "Every sliding gate has two faces: the side your visitors see, and the side you see from the house, with the frame, braces and motor. Press a photo to turn it round.",
   "pairs": [
    {
+    "front": "/img/sliding/sheffield-front.webp",
+    "back": "/img/sliding/sheffield-back.webp",
+    "alt": "Warm grey aluminium solid boarded sliding gate between brick pillars in Sheffield",
+    "finish": "Aluminium, Sheffield",
+    "other": "back"
+   },
+   {
     "front": "/img/sliding/cream-front.webp",
     "back": "/img/sliding/cream-back.webp",
     "alt": "Cream painted sliding gate with a curved spindle top",
@@ -203,6 +210,11 @@
   ],
   "gallery_title": "More sliding gates we have made",
   "gallery": [
+   {
+    "src": "/img/gallery/al-sheffield-open.webp",
+    "alt": "Aluminium sliding gate part open along the wall, showing the toothed rack and black safety edges",
+    "finish": "Aluminium, how it works"
+   },
    {
     "src": "/img/gallery/al-matlock.webp",
     "alt": "Sage green aluminium sliding gate in Matlock",
@@ -297,6 +309,16 @@
   "group": "Timber gates made in our workshop",
   "gallery_title": "Three finishes",
   "gallery": [
+   {
+    "src": "/img/gallery/sbs-light-oak.webp",
+    "alt": "Light oak Accoya solid boarded serpentine gates with a matching pedestrian gate in Staffordshire",
+    "finish": "Accoya, light oak"
+   },
+   {
+    "src": "/img/gallery/sbs-light-grey.webp",
+    "alt": "Light grey painted Accoya solid boarded serpentine gates at Nether Heage, near Belper",
+    "finish": "Accoya, painted light grey"
+   },
    {
     "src": "/img/gallery/sbs-painted-grey.webp",
     "alt": "Grey painted Accoya solid boarded serpentine gates with braces",
@@ -587,9 +609,14 @@
   "gallery_title": "Our five bar gates",
   "gallery": [
    {
-    "src": "/img/gallery/fb-lead.webp",
-    "alt": "Iroko five bar electric gates at a stone cottage in the Derbyshire Peak District",
-    "finish": "Iroko, Peak District"
+    "src": "/img/gallery/fb-hardwood-pair.webp",
+    "alt": "Oiled Iroko five bar electric gates with aperture regulation hinges and underground motors at Holymoorside, Derbyshire",
+    "finish": "Iroko, oiled, Holymoorside"
+   },
+   {
+    "src": "/img/gallery/barred-light-grey.webp",
+    "alt": "Manual light grey painted Accoya barred gates standing open between brick pillars with lanterns at Nether Heage, near Belper",
+    "finish": "Accoya, painted light grey, manual"
    },
    {
     "src": "/img/gallery/fb-back.webp",
@@ -787,7 +814,19 @@
    "purpose-made-wooden-gates",
    "straight-top-gates"
   ],
-  "group": "Timber gates made in our workshop"
+  "group": "Timber gates made in our workshop",
+  "gallery": [
+   {
+    "src": "/img/gallery/ped-side.webp",
+    "alt": "Light grey painted Accoya pedestrian side gate with an arched top and ring latch at Nether Heage, near Belper",
+    "finish": "Accoya, painted light grey"
+   },
+   {
+    "src": "/img/gallery/sbs-light-oak-intercom.webp",
+    "alt": "Light oak Accoya pedestrian gate matching a pair of serpentine gates, with an AES keypad intercom on the brick pier",
+    "finish": "Accoya, light oak"
+   }
+  ]
  },
  {
   "slug": "accoya-gates",
@@ -1037,6 +1076,16 @@
     "finish": "Aluminium, sliding, Matlock"
    },
    {
+    "src": "/img/gallery/al-sheffield-front.webp",
+    "alt": "Warm grey aluminium solid boarded sliding gate between brick pillars in Sheffield",
+    "finish": "Aluminium, sliding, Sheffield"
+   },
+   {
+    "src": "/img/gallery/al-sheffield-back.webp",
+    "alt": "Inside of the Sheffield aluminium sliding gate with the toothed rack along the bottom",
+    "finish": "Aluminium, inside view, Sheffield"
+   },
+   {
     "src": "/img/gallery/al-wbridgford.webp",
     "alt": "Anthracite grey aluminium contemporary slatted sliding gate in West Bridgford, Nottingham",
     "finish": "Aluminium, West Bridgford"
@@ -1050,16 +1099,6 @@
     "src": "/img/gallery/al-slider-bars.webp",
     "alt": "Black aluminium sliding gate with open vertical bars across a tarmac drive",
     "finish": "Aluminium, sliding"
-   },
-   {
-    "src": "/img/gallery/al-matlock-2.webp",
-    "alt": "Sage green aluminium sliding gate from the road, Matlock",
-    "finish": "Aluminium, sliding, Matlock"
-   },
-   {
-    "src": "/img/gallery/al-pair-2.webp",
-    "alt": "Blue-grey aluminium gates next to a slatted timber screen",
-    "finish": "Aluminium, swing, Matlock"
    },
    {
     "src": "/img/gallery/al-matlock-inside.webp",

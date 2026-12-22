@@ -1415,3 +1415,46 @@ html{background:var(--slate)}
 /* constant-height header space (Bob 22 Dec 13:28): the header is pinned over a dark spacer that never changes size */
 .masthead.is-pinned,.masthead.is-pinned.is-small{position:fixed!important;left:0;right:0;top:0;z-index:30}
 .mast-spacer,.mast-spacer.on{display:block!important;background-color:var(--slate);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.022) 0 2px,transparent 2px 5px)}
+
+/* photo rows (Electric gates, Gate safety): show each photo whole at its own shape, never cropped (Bob 22 Dec 13:30) */
+.ph-row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.ph-row figure{display:inline-grid;grid-template-columns:min-content;flex:0 0 auto;max-width:100%}
+.ph-row img{height:380px;width:auto;max-width:100%;object-fit:contain;background:#111}
+@media (max-width:600px){.ph-row img{height:auto;width:100%}.ph-row figure{grid-template-columns:1fr;flex:1 1 100%}}
+
+/* Inner pages: richer backing, not plain white (Bob 22 Dec 13:30). Weave + faint teal circuit lines
+   behind the page; the reading column sits on a white card; Bob's tips in dark carbon boxes. */
+main:has(> .sec > .two-col){background-color:#e9eff2;background-image:url(/img/neural-light.svg),url(/img/weave-light.svg)}
+main:has(> .sec > .two-col) > .sec:has(> .two-col){background:transparent}
+.two-col > .prose{background:#fff;border-radius:18px;padding:clamp(22px,4vw,52px);box-shadow:0 18px 44px rgba(20,40,50,.12);border-top:4px solid var(--teal)}
+.prose h2{padding-top:.2em}
+.prose > h2:not(:first-child){border-top:1px solid #e3eaee;padding-top:1.1em}
+.tip-box{position:relative;margin:18px 0 24px;padding:18px 22px 18px 24px;border-radius:14px;color:#e9f3f4;
+  background-color:var(--slate);background-image:url(/img/neural-dark.svg),repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 2px,transparent 2px 5px);
+  border-left:4px solid var(--teal);box-shadow:0 12px 28px rgba(20,40,50,.18)}
+.tip-box b{display:block;font:800 .76rem/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.tip-box p{margin:0;font-size:1.06rem;line-height:1.5}
+.aside{border-radius:16px;box-shadow:0 18px 44px rgba(20,40,50,.14)}
+.aside-facts{margin:22px -26px -26px;padding:22px 26px;border-radius:0 0 16px 16px;color:#e9f3f4;
+  background-color:var(--slate);background-image:url(/img/neural-dark.svg),repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 2px,transparent 2px 5px)}
+.aside-facts .kicker{color:var(--teal)}
+.aside-facts ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.aside-facts li{display:grid;gap:2px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.1)}
+.aside-facts li:last-child{border-bottom:0;padding-bottom:0}
+.aside-facts b{font:900 1.3rem/1.1 var(--display);color:#fff}
+.aside-facts span{font-size:.92rem;color:#b9cfd2}
+.ph-row figure.ph-small img{height:260px}
+.ph-row figure{border-radius:12px;overflow:hidden}
+.ph-row figcaption{max-width:100%}
+/* whole photos in rows: each photo keeps its own shape, captions never widen or squash it */
+.ph-row figure{display:flex;flex-direction:column;flex:0 1 auto;max-width:100%;grid-template-columns:none}
+.ph-row img{width:auto;height:auto;max-width:100%;max-height:380px;object-fit:contain;background:none}
+.ph-row figure.ph-small img{max-height:260px;height:auto}
+.ph-row figcaption{width:0;min-width:100%;box-sizing:border-box}
+@media (max-width:600px){.ph-row figure{flex:1 1 100%}.ph-row img{width:100%;max-height:none}}
+@media (max-width:600px){.kit{grid-template-columns:1fr!important}.kit>div{border-left:0!important;padding-left:0!important}}
+/* galleries show every photo whole, in its own shape (Bob 22 Dec: no gates cropped out of view) */
+.gal,.gal:has(> :nth-child(2):last-child){display:block;columns:3 300px;column-gap:14px}
+.gal:has(> :nth-child(2):last-child){columns:2 300px}
+.gal-item{break-inside:avoid;margin:0 0 14px;display:block}
+.gal-item img{aspect-ratio:auto;object-fit:contain;height:auto}
