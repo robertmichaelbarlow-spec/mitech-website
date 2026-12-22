@@ -272,42 +272,42 @@
     {
       "name": "Electric gates",
       "href": "/electric-gates",
-      "img": "/img/types/electric-gates.webp"
+      "img": "/img/tiles/electric.webp"
     },
     {
       "name": "Wooden electric gates",
       "href": "/wooden-electric-gates",
-      "img": "/img/types/wooden-electric-gates.webp"
+      "img": "/img/tiles/wooden-electric.webp"
     },
     {
       "name": "Hardwood electric gates",
       "href": "/hardwood-automatic-gates",
-      "img": "/img/types/hardwood-automatic-gates.webp"
+      "img": "/img/tiles/hardwood-electric.webp"
     },
     {
       "name": "Electric sliding gates",
       "href": "/electric-sliding-gates",
-      "img": "/img/types/electric-sliding-gates.webp"
+      "img": "/img/tiles/sliding.webp"
     },
     {
       "name": "Five bar electric gates",
       "href": "/wooden-five-bar-gates",
-      "img": "/img/types/wooden-five-bar-gates.webp"
+      "img": "/img/tiles/five-bar.webp"
     },
     {
       "name": "Arts and crafts electric gates",
       "href": "/arts-craft-gates",
-      "img": "/img/types/arts-craft-gates.webp"
+      "img": "/img/tiles/arts-crafts.webp"
     },
     {
       "name": "Aluminium electric gates",
       "href": "/aluminium-gates",
-      "img": "/img/types/aluminium-gates.webp"
+      "img": "/img/tiles/aluminium.webp"
     },
     {
       "name": "Bespoke electric gates",
       "href": "/purpose-made-wooden-gates",
-      "img": "/img/types/bespoke.webp"
+      "img": "/img/tiles/bespoke.webp"
     }
   ],
   "style_tiles": [

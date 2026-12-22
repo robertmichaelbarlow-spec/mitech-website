@@ -104,14 +104,17 @@ def gt_tile(c, name=None, href=None, img=None):
     img = img or c.get("tile", "/img/types/" + c["slug"] + ".webp")
     return f'''<a class="gt" href="{href}"><img src="{img}" alt="{esc(name)}" width="384" height="288" loading="lazy"><span>{esc(name)}</span></a>'''
 
-def gate_types(exclude=None):
-    """Bob, 22 Dec 2026: eight electric tiles first, then "Find your style" with every named style underneath.
-    No group buttons any more. Each tile links to an existing page, so no two pages chase the same search."""
+def electric_tiles():
+    """Home page (Bob, 22 Dec 2026 13:06): only the eight electric tiles, two across, big and bold, then one button to the styles."""
     ele = "".join(gt_tile({"name": e["name"]}, e["name"], e["href"], e["img"]) for e in S["electric_tiles"])
+    return f'''<div class="gt-groups gt-big"><div class="gt-grid">{ele}</div>
+<a class="gt gt-find" href="/gate-styles"><img src="/img/tiles/find-your-style.webp" alt="Classic Pathway gates in oiled Iroko by Mitech" width="1400" height="788" loading="lazy"><span>Find your style<small>See all our gate designs</small></span></a></div>'''
+
+def gate_types(exclude=None):
+    """Every named style (the "Find your style" tiles), for /gate-styles and the hardwood gates page."""
     styles = [s for s in S["style_tiles"] if s["href"].split("#")[0] != "/" + str(exclude)]
     sty = "".join(f'''<a class="gt gt-style" href="{s["href"]}"><img src="{s["img"]}" alt="{esc(s["name"])}" width="384" height="288" loading="lazy"><span>{esc(s["name"])}<small>{esc(s["note"])}</small></span></a>''' for s in styles)
-    return f'''<div class="gt-groups"><h3 class="gt-h">Electric gates</h3><div class="gt-grid">{ele}</div>
-<h3 class="gt-h gt-h2" id="find-your-style">Find your style</h3><p class="gt-sub">Our named designs. Every one can be manual or electric.</p><div class="gt-grid">{sty}</div></div>'''
+    return f'''<div class="gt-groups gt-styles"><div class="gt-grid">{sty}</div></div>'''
 
 LOGOS = {  # from Bob's supplier sheet (Dec 2026); name, file, size in px
     "dea": ("DEA", 123, 78), "nice": ("Nice", 89, 89), "aes": ("AES Global", 166, 85), "accoya": ("Accoya", 230, 134),
@@ -201,7 +204,7 @@ def before_after():
     items = [x for x in S.get("before_after", []) if not x.get("placeholder")]
     n = len(items)
     def slide(i, x):
-        return f'''<figure class="ba-item ba-slide" role="group" aria-roledescription="slide" aria-label="{i + 1} of {n}">{head(x)}<div class="ba" data-ba><img class="ba-before" src="{x["before"]}" alt="{esc(x.get("title", ""))}: {esc(x.get("before_label", "Before"))}" width="1024" height="576" loading="lazy"><img class="ba-after" src="{x["after"]}" alt="{esc(x.get("title", ""))}: {esc(x.get("after_label", "After"))}" width="1024" height="576" loading="lazy"><span class="ba-tag ba-tag-b">{esc(x.get("before_label", "Before"))}</span><span class="ba-tag ba-tag-a">{esc(x.get("after_label", "After"))}</span>{f'<span class="job-tag">{esc(x["tag"])}</span>' if x.get("tag") else ""}<span class="ba-line" aria-hidden="true"><span class="ba-knob"></span></span><input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Slide between before and after"></div>{f'<figcaption>{esc(x["caption"])}</figcaption>' if x.get("caption") else ""}</figure>'''
+        return f'''<figure class="ba-item ba-slide" role="group" aria-roledescription="slide" aria-label="{i + 1} of {n}">{head(x)}<div class="ba" data-ba><img class="ba-before" src="{x["before"]}" alt="{esc(x.get("title", ""))}: {esc(x.get("before_label", "Before"))}" width="1024" height="576" loading="lazy"><img class="ba-after" src="{x["after"]}" alt="{esc(x.get("title", ""))}: {esc(x.get("after_label", "After"))}" width="1024" height="576" loading="lazy"><span class="ba-tag ba-tag-b">{esc(x.get("before_label", "Before"))}</span><span class="ba-tag ba-tag-a">{esc(x.get("after_label", "After"))}</span><span class="ba-line" aria-hidden="true"><span class="ba-knob"></span></span><input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Slide between before and after"></div>{f'<p class="ba-under">{esc(x["tag"])}</p>' if x.get("tag") else ""}{f'<figcaption>{esc(x["caption"])}</figcaption>' if x.get("caption") else ""}</figure>'''
     slides = "".join(slide(i, x) for i, x in enumerate(items))
     nav = ""
     if n > 1:
@@ -305,7 +308,7 @@ def layout(meta, body, route):
     if m:
         body = body.replace(m.group(0), "")
     body = body.replace("{{BRANDS}}", brands_block(short))
-    body = body.replace("{{GATE_TYPES}}", gate_types()).replace("{{BEFORE_AFTER}}", before_after()).replace("{{BRANDS}}", brands_block()).replace("{{TOWNS}}", towns_text()).replace("{{REVIEWS_SIDE}}", reviews_side()).replace("{{REVIEWS}}", reviews_block()).replace("{{VIDEOS}}", videos_block()).replace("{{QUIZ}}", quiz_block() if "{{QUIZ}}" in body else "")
+    body = body.replace("{{GATE_TYPES}}", electric_tiles()).replace("{{BEFORE_AFTER}}", before_after()).replace("{{BRANDS}}", brands_block()).replace("{{TOWNS}}", towns_text()).replace("{{REVIEWS_SIDE}}", reviews_side()).replace("{{REVIEWS}}", reviews_block()).replace("{{VIDEOS}}", videos_block()).replace("{{QUIZ}}", quiz_block() if "{{QUIZ}}" in body else "")
     body = re.sub(r'(<div class="hp-slot" data-slides="([^"]+)"[^>]*>)(<img[^>]*>)', hero_caps, body)
     body = add_kickers(body)
     schema = [BUSINESS] + meta.get("schema", [])
@@ -505,6 +508,13 @@ def our_work():
     return ({"title": "Our Work: Gates We Have Made and Fitted | Mitech", "crumb": "Our work",
              "description": "Photos of timber and electric gates made in our Denby workshop and fitted at homes across Derbyshire and Nottinghamshire, with before and after photos.",
              "schema": [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Our work", "url": BASE + "/our-work", "inLanguage": "en-GB", "about": {"@id": ORG_ID}}]}, body)
+pages["/gate-styles"] = ({"title": "Gate Styles: Find Your Style | Mitech Electric Gates", "crumb": "Gate styles",
+    "description": "Our named gate designs: Solid Boarded Serpentine, Classic Pathway, Estate Classic Pathway, straight top, five bar, arts and crafts and more. Manual or electric."},
+    f'''<section class="hero-sub"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Gate styles</p>
+<h1>Find your style</h1><p class="lead">Our named designs. Every wooden gate is made to measure in our Denby workshop, and every one can be manual or electric.</p>
+<p class="hero-call">Call <a href="tel:{S["phone_intl"]}">{S["phone"]}</a> for a free quote.</p></div></section>
+<section class="sec sec-dark gt-sec"><div class="wrap">{gate_types()}</div></section>
+{{{{REVIEWS}}}}''')
 if "/our-work" not in pages:
     pages["/our-work"] = our_work()
 
