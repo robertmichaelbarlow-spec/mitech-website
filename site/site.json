@@ -285,6 +285,16 @@
       "img": "/img/tiles/hardwood-electric.webp"
     },
     {
+      "name": "Solid boarded serpentine gates",
+      "href": "/solid-boarded-serpentine-gates",
+      "img": "/img/tiles/serpentine.webp"
+    },
+    {
+      "name": "Painted Accoya electric gates",
+      "href": "/accoya-gates",
+      "img": "/img/tiles/painted.webp"
+    },
+    {
       "name": "Electric sliding gates",
       "href": "/electric-sliding-gates",
       "img": "/img/tiles/sliding.webp"
