@@ -136,28 +136,33 @@ document.querySelectorAll("[data-ba-show]").forEach(function (show) {
   go(0);
 });
 
-// slim header once the page is scrolled. The slim bar is fixed and a spacer keeps the full header's
-// height in the page, so nothing below moves (moving it made the header jump up and down).
+// Header (Bob, 22 Dec 2026): the header's space in the page never changes height. A dark spacer of the
+// full header's height always sits under the top bar; the header itself is fixed over it, rides up with
+// the page until it reaches the top, then slims down. Nothing opens or closes, so no light gap can show.
 (function () {
   var head = document.querySelector(".masthead");
   if (!head) return;
   var spacer = document.createElement("div");
-  spacer.className = "mast-spacer";
+  spacer.className = "mast-spacer on";
   head.parentNode.insertBefore(spacer, head);
-  var small = false, ticking = false;
-  function check() {
-    ticking = false;
-    var y = window.scrollY;
-    if (!small && y > spacer.offsetTop + head.offsetHeight + 40) {
-      spacer.style.height = head.offsetHeight + "px";
-      spacer.classList.add("on"); head.classList.add("is-small"); small = true;
-    } else if (small && y < spacer.offsetTop + spacer.offsetHeight) {
-      // back to the full header as soon as its place comes into view, so no empty gap shows (Bob, 22 Dec)
-      head.classList.remove("is-small"); spacer.classList.remove("on"); spacer.style.height = "0px"; small = false;
-    }
+  var small = false, ticking = false, full = 0;
+  function measure() {
+    head.classList.remove("is-small"); head.classList.add("is-pinned");
+    full = head.offsetHeight; spacer.style.height = full + "px";
+    small = false; place();
   }
-  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(check); } }, { passive: true });
-  check();
+  function place() {
+    ticking = false;
+    var y = window.scrollY, top = spacer.offsetTop;
+    head.style.top = Math.max(0, top - y) + "px";
+    var want = y > top + full * 0.6;
+    if (want !== small) { small = want; head.classList.toggle("is-small", small); }
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(place); } }, { passive: true });
+  window.addEventListener("resize", function () { requestAnimationFrame(measure); });
+  measure();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  window.addEventListener("load", measure);
 })();
 
 // Option B photo label (Bob, 22 Dec 2026): name, then wood and finish as pills

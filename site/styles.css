@@ -1412,3 +1412,6 @@ html{background:var(--slate)}
 .gt-still{cursor:default}
 .gt-still:hover,.gt-still:focus-visible{transform:perspective(800px) translateY(-5px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))!important;transition-duration:.12s,.12s}
 @media (prefers-reduced-motion:reduce){.gt-still:hover{transform:none!important}}
+/* constant-height header space (Bob 22 Dec 13:28): the header is pinned over a dark spacer that never changes size */
+.masthead.is-pinned,.masthead.is-pinned.is-small{position:fixed!important;left:0;right:0;top:0;z-index:30}
+.mast-spacer,.mast-spacer.on{display:block!important;background-color:var(--slate);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.022) 0 2px,transparent 2px 5px)}
