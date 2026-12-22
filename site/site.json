@@ -290,7 +290,7 @@
       "img": "/img/tiles/serpentine.webp"
     },
     {
-      "name": "Painted Accoya electric gates",
+      "name": "Accoya gates, posts and panels",
       "href": "/accoya-gates",
       "img": "/img/tiles/painted.webp"
     },
@@ -386,12 +386,6 @@
       "note": "Oiled, natural hardwood",
       "href": "/iroko-gates",
       "img": "/img/types/iroko-gates.webp"
-    },
-    {
-      "name": "Fitting and delivery",
-      "note": "Our own team, start to finish",
-      "href": "/fitting-and-delivery",
-      "img": "/img/types/fitting-and-delivery.webp"
     }
   ]
 }

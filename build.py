@@ -110,10 +110,19 @@ def electric_tiles():
     return f'''<div class="gt-groups gt-big"><div class="gt-grid">{ele}</div>
 <a class="gt gt-find" href="/gate-styles"><img src="/img/tiles/find-your-style.webp" alt="Classic Pathway gates in oiled Iroko by Mitech" width="1400" height="788" loading="lazy"><span>Find your style<small>See all our gate designs</small></span></a></div>'''
 
+STYLE_LINKS = False
+
 def gate_types(exclude=None):
     """Every named style (the "Find your style" tiles), for /gate-styles and the hardwood gates page."""
     styles = [s for s in S["style_tiles"] if s["href"].split("#")[0] != "/" + str(exclude)]
-    sty = "".join(f'''<a class="gt gt-style" href="{s["href"]}"><img src="{s["img"]}" alt="{esc(s["name"])}" width="384" height="288" loading="lazy"><span>{esc(s["name"])}<small>{esc(s["note"])}</small></span></a>''' for s in styles)
+    # Bob (22 Dec 13:27): for launch these are pictures only, nothing to press. To make them links again,
+    # set STYLE_LINKS = True: each tile becomes <a href> to its page (data-href keeps the address).
+    def wf(s):
+        n = NAMES.get(s["img"])
+        return " · ".join(n[1:]) if n and len(n) > 1 else s["note"]
+    tag = (lambda s: f'a class="gt gt-style" href="{s["href"]}"') if STYLE_LINKS else (lambda s: f'div class="gt gt-style gt-still" data-href="{s["href"]}"')
+    end = "a" if STYLE_LINKS else "div"
+    sty = "".join(f'''<{tag(s)}><img src="{s["img"]}" alt="{esc(s["name"])}" width="384" height="288" loading="lazy"><span>{esc(s["name"])}<small>{esc(wf(s))}</small></span></{end}>''' for s in styles)
     return f'''<div class="gt-groups gt-styles"><div class="gt-grid">{sty}</div></div>'''
 
 LOGOS = {  # from Bob's supplier sheet (Dec 2026); name, file, size in px

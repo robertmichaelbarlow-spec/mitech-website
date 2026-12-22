@@ -514,3 +514,16 @@ document.querySelectorAll("[data-tabs]").forEach(function (box) {
     });
   });
 })();
+
+// Find your style pictures tilt towards the mouse (desktop, motion allowed). Bob, 22 Dec 2026.
+(function () {
+  if (!window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll(".gt-still").forEach(function (t) {
+    t.addEventListener("pointermove", function (e) {
+      var r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      t.style.setProperty("--ry", (x * 10).toFixed(2) + "deg"); t.style.setProperty("--rx", (-y * 8).toFixed(2) + "deg");
+    });
+    t.addEventListener("pointerleave", function () { t.style.setProperty("--ry", "0deg"); t.style.setProperty("--rx", "0deg"); });
+  });
+})();

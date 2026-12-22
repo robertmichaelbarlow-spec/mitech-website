@@ -1408,3 +1408,7 @@ html{background:var(--slate)}
   .hero-photos .hp-slot img{bottom:62px!important;height:calc(100% - 62px)!important}
   .hero-photos .hp-slot .hp-cap{height:62px;box-sizing:border-box;background:#1d2227!important}}
 .mast-spacer{display:block!important;height:0}
+/* Find your style (Bob 22 Dec 13:27): pictures only for launch, nothing to press; they tilt towards the mouse */
+.gt-still{cursor:default}
+.gt-still:hover,.gt-still:focus-visible{transform:perspective(800px) translateY(-5px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))!important;transition-duration:.12s,.12s}
+@media (prefers-reduced-motion:reduce){.gt-still:hover{transform:none!important}}

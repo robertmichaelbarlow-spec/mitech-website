@@ -406,9 +406,9 @@
    "Oiled"
   ],
   "/img/quiz/tarmac.webp": [
-   "Solid Boarded Serpentine",
+   "Accoya gates, posts and panels",
    "Accoya",
-   "Painted anthracite"
+   "Anthracite grey"
   ],
   "/img/quiz/gravel.webp": [
    "Dipped Top Solid Boarded",
@@ -592,9 +592,24 @@
    "Oiled"
   ],
   "/img/types/fitting-and-delivery.webp": [
-   "Solid Boarded Serpentine",
+   "Accoya gates, posts and panels",
    "Accoya",
-   "Painted anthracite"
+   "Anthracite grey"
+  ],
+  "/img/tiles/painted.webp": [
+   "Accoya gates, posts and panels",
+   "Accoya",
+   "Anthracite grey"
+  ],
+  "/img/types/five-bar-style.webp": [
+   "Five Bar",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/types/arts-craft-style.webp": [
+   "Arts and Crafts",
+   "Accoya",
+   "Painted white"
   ]
  }
 }
