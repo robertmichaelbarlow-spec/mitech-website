@@ -209,6 +209,11 @@
     "finish": "Aluminium, Matlock"
    },
    {
+    "src": "/img/gallery/al-wbridgford.webp",
+    "alt": "Anthracite grey aluminium contemporary slatted sliding gate in West Bridgford, Nottingham",
+    "finish": "Aluminium, West Bridgford"
+   },
+   {
     "src": "/img/gallery/al-slider-bars.webp",
     "alt": "Black aluminium sliding gate with open vertical bars",
     "finish": "Aluminium, open bars"
@@ -364,6 +369,10 @@
    [
     "Manual or electric",
     "We can fit a motor or a simple latch, whichever suits."
+   ],
+   [
+    "Estate Classic Pathway",
+    "Our Estate Classic Pathway is the Classic Pathway with heavy mullions: a heavy internal frame that divides each gate into panels, with spindles above and boards below in every panel. It gives the gate more presence and makes it more stately. Our Repton gates below are made this way, in oiled Iroko."
    ]
   ],
   "faqs": [
@@ -393,8 +402,28 @@
   "gallery_title": "Three finishes",
   "gallery": [
    {
+    "src": "/img/gallery/cp-iroko-3.webp",
+    "alt": "Iroko Classic Pathways electric gates between stone pillars near Morley, Derbyshire",
+    "finish": "Iroko, near Morley"
+   },
+   {
+    "src": "/img/gallery/cp-repton.webp",
+    "alt": "Iroko Estate Classic Pathway electric gates with heavy mullions in Repton, Derbyshire",
+    "finish": "Iroko, oiled, Repton"
+   },
+   {
+    "src": "/img/gallery/cp-staffs.webp",
+    "alt": "Light oak stained Accoya Classic Pathway electric gates in Staffordshire",
+    "finish": "Accoya, light oak stain, Staffordshire"
+   },
+   {
+    "src": "/img/gallery/cp-london-2.webp",
+    "alt": "Sage grey-green painted Accoya Classic Pathway gate with a brass lamp and keypad intercom in London",
+    "finish": "Accoya, painted, London"
+   },
+   {
     "src": "/img/gallery/cp-painted-1.webp",
-    "alt": "Sage green painted Accoya Classic Pathways gates",
+    "alt": "Sage grey-green painted Accoya Classic Pathway gates in London",
     "finish": "Accoya, painted"
    },
    {
@@ -431,11 +460,6 @@
     "src": "/img/gallery/cp-iroko-2.webp",
     "alt": "Oiled Iroko Classic Pathways gates with braces",
     "finish": "Iroko, oiled"
-   },
-   {
-    "src": "/img/gallery/cp-iroko-3.webp",
-    "alt": "Iroko Classic Pathways electric gates between stone pillars near Morley, Derbyshire",
-    "finish": "Iroko, near Morley"
    },
    {
     "src": "/img/gallery/cp-stained-3.webp",
@@ -1013,6 +1037,11 @@
     "finish": "Aluminium, sliding, Matlock"
    },
    {
+    "src": "/img/gallery/al-wbridgford.webp",
+    "alt": "Anthracite grey aluminium contemporary slatted sliding gate in West Bridgford, Nottingham",
+    "finish": "Aluminium, West Bridgford"
+   },
+   {
     "src": "/img/gallery/al-pair.webp",
     "alt": "Blue-grey aluminium swan neck gates with underground motors and a video intercom in Matlock",
     "finish": "Aluminium, swing, Matlock"
@@ -1089,7 +1118,15 @@
    "contemporary-gates",
    "electric-sliding-gates"
   ],
-  "group": "Aluminium gates, modern gates and fitting"
+  "group": "Aluminium gates, modern gates and fitting",
+  "gallery": [
+   {
+    "src": "/img/gallery/al-wbridgford.webp",
+    "alt": "Anthracite grey aluminium contemporary slatted sliding gate in West Bridgford, Nottingham",
+    "finish": "Aluminium, West Bridgford"
+   }
+  ],
+  "gallery_title": "Near Nottingham"
  },
  {
   "slug": "contemporary-gates",
@@ -1132,7 +1169,15 @@
    "electric-sliding-gates",
    "straight-top-gates"
   ],
-  "group": "Aluminium gates, modern gates and fitting"
+  "group": "Aluminium gates, modern gates and fitting",
+  "gallery": [
+   {
+    "src": "/img/gallery/al-wbridgford.webp",
+    "alt": "Anthracite grey aluminium contemporary slatted sliding gate in West Bridgford, Nottingham",
+    "finish": "Aluminium, West Bridgford"
+   }
+  ],
+  "gallery_title": "Our contemporary gates"
  },
  {
   "slug": "fitting-and-delivery",

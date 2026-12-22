@@ -1,0 +1,595 @@
+{
+ "_about": "Name shown under each photo (Bob, 22 Dec 2026): area + style, then wood, then finish. Area only where Bob gave the real place; never use one area twice for the same style.",
+ "names": {
+  "/img/hero/a1.webp": [
+   "Spindle Top",
+   "Accoya",
+   "Painted green"
+  ],
+  "/img/hero/a2.webp": [
+   "Spindle Top",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/hero/a3.webp": [
+   "Open Spindle Swan Neck",
+   "Accoya",
+   "Painted white"
+  ],
+  "/img/hero/a4.webp": [
+   "Derbyshire Solid Boarded Serpentine",
+   "Accoya",
+   "Stained"
+  ],
+  "/img/hero/a5.webp": [
+   "Solid Boarded Serpentine",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/hero/a6.webp": [
+   "Lattice Top",
+   "Accoya",
+   "Stained"
+  ],
+  "/img/hero/a7.webp": [
+   "Solid Boarded Serpentine",
+   "Accoya",
+   "Painted grey"
+  ],
+  "/img/hero/a8.webp": [
+   "Classic Pathway",
+   "Accoya",
+   "Painted sage"
+  ],
+  "/img/hero/b1.webp": [
+   "Raised Panel",
+   "Accoya",
+   "Painted black"
+  ],
+  "/img/hero/b2.webp": [
+   "Solid Boarded Serpentine Slider",
+   "Accoya",
+   "Painted black"
+  ],
+  "/img/hero/b3.webp": [
+   "Raised Panel",
+   "Accoya",
+   "Painted"
+  ],
+  "/img/hero/b4.webp": [
+   "Arts and Crafts",
+   "Accoya",
+   "Painted white"
+  ],
+  "/img/hero/b5.webp": [
+   "Solid Boarded Serpentine",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/hero/b6.webp": [
+   "Derbyshire Solid Boarded Serpentine",
+   "Accoya",
+   "Stained"
+  ],
+  "/img/hero/b7.webp": [
+   "Classic Pathway",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/hero/m1.webp": [
+   "Morley Classic Pathway",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/hero/m2.webp": [
+   "Morley Classic Pathway",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/hero/st.webp": [
+   "Staffordshire Classic Pathway",
+   "Accoya",
+   "Light oak stain"
+  ],
+  "/img/hero/wb.webp": [
+   "West Bridgford Contemporary Slatted Slider",
+   "Aluminium",
+   "Anthracite grey"
+  ],
+  "/img/gallery/al-matlock.webp": [
+   "Matlock Solid Boarded Slider",
+   "Aluminium",
+   "Sage green"
+  ],
+  "/img/gallery/al-matlock-2.webp": [
+   "Matlock Solid Boarded Slider",
+   "Aluminium",
+   "Sage green"
+  ],
+  "/img/gallery/al-matlock-inside.webp": [
+   "Matlock Solid Boarded Slider",
+   "Aluminium",
+   "Sage green"
+  ],
+  "/img/gallery/al-slider-bars.webp": [
+   "Open Bar Slider",
+   "Aluminium",
+   "Black"
+  ],
+  "/img/gallery/al-pair.webp": [
+   "Matlock Solid Boarded Serpentine",
+   "Aluminium",
+   "Blue-grey"
+  ],
+  "/img/gallery/al-pair-2.webp": [
+   "Matlock Solid Boarded Serpentine",
+   "Aluminium",
+   "Blue-grey"
+  ],
+  "/img/gallery/al-wbridgford.webp": [
+   "West Bridgford Contemporary Slatted Slider",
+   "Aluminium",
+   "Anthracite grey"
+  ],
+  "/img/gallery/sliding-timber-wide.webp": [
+   "Solid Boarded Slider",
+   "Hardwood",
+   "Oiled"
+  ],
+  "/img/sliding/grey-rail.webp": [
+   "Railed Top Slider",
+   "Accoya",
+   "Painted grey"
+  ],
+  "/img/sliding/black-curve.webp": [
+   "Solid Boarded Serpentine Slider",
+   "Accoya",
+   "Painted black"
+  ],
+  "/img/sliding/black-slat.webp": [
+   "Slatted Slider",
+   "Aluminium",
+   "Black"
+  ],
+  "/img/sliding/cream-front.webp": [
+   "Classic Pathway Slider",
+   "Accoya",
+   "Painted cream"
+  ],
+  "/img/sliding/sage-front.webp": [
+   "Solid Boarded Serpentine Slider",
+   "Accoya",
+   "Painted sage"
+  ],
+  "/img/sliding/peak-iroko-front.webp": [
+   "Peak District Spindle Slider",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/sliding/stone-black-front.webp": [
+   "Solid Boarded Serpentine Slider",
+   "Accoya",
+   "Painted black"
+  ],
+  "/img/sliding/black-flat-front.webp": [
+   "Straight Top Slider",
+   "Accoya",
+   "Painted black"
+  ],
+  "/img/sliding/grey-flat-front.webp": [
+   "Straight Top Slider",
+   "Accoya",
+   "Painted grey"
+  ],
+  "/img/sliding/cedar-front.webp": [
+   "Straight Top Slider",
+   "Timber",
+   "Oiled"
+  ],
+  "/img/sliding/black-single-front.webp": [
+   "Nottingham Straight Top Slider",
+   "Black"
+  ],
+  "/img/sliding/alu-slat-front.webp": [
+   "Slatted Top Slider",
+   "Aluminium",
+   "Grey"
+  ],
+  "/img/sliding/iroko-swan.webp": [
+   "Solid Boarded Serpentine",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/gallery/sbs-painted-grey.webp": [
+   "Solid Boarded Serpentine",
+   "Accoya",
+   "Painted grey"
+  ],
+  "/img/gallery/sbs-painted-black.webp": [
+   "Solid Boarded Serpentine Slider",
+   "Accoya",
+   "Painted black"
+  ],
+  "/img/gallery/sbs-stained-1.webp": [
+   "Derbyshire Solid Boarded Serpentine",
+   "Accoya",
+   "Stained"
+  ],
+  "/img/gallery/sbs-stained-2.webp": [
+   "Derbyshire Solid Boarded Serpentine",
+   "Accoya",
+   "Stained"
+  ],
+  "/img/gallery/sbs-stained-3.webp": [
+   "Derbyshire Solid Boarded Serpentine",
+   "Accoya",
+   "Stained"
+  ],
+  "/img/gallery/sbs-iroko-1.webp": [
+   "Solid Boarded Serpentine",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/gallery/sbs-iroko-2.webp": [
+   "Solid Boarded Serpentine",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/gallery/sbs-painted-black-2.webp": [
+   "Solid Boarded Serpentine",
+   "Accoya",
+   "Painted black"
+  ],
+  "/img/gallery/sbs-painted-grey-2.webp": [
+   "Solid Boarded Serpentine",
+   "Accoya",
+   "Painted dark grey"
+  ],
+  "/img/gallery/cp-painted-1.webp": [
+   "London Classic Pathway",
+   "Accoya",
+   "Painted sage grey-green"
+  ],
+  "/img/gallery/cp-london-2.webp": [
+   "London Classic Pathway",
+   "Accoya",
+   "Painted sage grey-green"
+  ],
+  "/img/gallery/cp-painted-2.webp": [
+   "Classic Pathway",
+   "Accoya",
+   "Painted sage"
+  ],
+  "/img/gallery/cp-painted-3.webp": [
+   "Classic Pathway",
+   "Accoya",
+   "Painted sage"
+  ],
+  "/img/gallery/cp-painted-4.webp": [
+   "Classic Pathway",
+   "Accoya",
+   "Painted sage"
+  ],
+  "/img/gallery/cp-stained-1.webp": [
+   "Classic Pathway",
+   "Accoya",
+   "Stained"
+  ],
+  "/img/gallery/cp-stained-2.webp": [
+   "Classic Pathway",
+   "Accoya",
+   "Stained"
+  ],
+  "/img/gallery/cp-stained-3.webp": [
+   "Sheffield Classic Pathway",
+   "Accoya",
+   "Stained"
+  ],
+  "/img/gallery/cp-iroko-1.webp": [
+   "Classic Pathway",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/gallery/cp-iroko-2.webp": [
+   "Classic Pathway",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/gallery/cp-iroko-3.webp": [
+   "Morley Classic Pathway",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/gallery/cp-staffs.webp": [
+   "Staffordshire Classic Pathway",
+   "Accoya",
+   "Light oak stain"
+  ],
+  "/img/gallery/cp-repton.webp": [
+   "Repton Estate Classic Pathway",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/gallery/stb-stained-1.webp": [
+   "Straight Top Solid Boarded",
+   "Accoya",
+   "Stained"
+  ],
+  "/img/gallery/stb-stained-2.webp": [
+   "Straight Top Solid Boarded",
+   "Accoya",
+   "Stained"
+  ],
+  "/img/gallery/stb-manual-1.webp": [
+   "Straight Top Solid Boarded",
+   "Accoya",
+   "Stained"
+  ],
+  "/img/gallery/stb-manual-2.webp": [
+   "Straight Top Solid Boarded",
+   "Accoya",
+   "Stained"
+  ],
+  "/img/gallery/stb-manual-3.webp": [
+   "Straight Top Solid Boarded",
+   "Accoya",
+   "Stained"
+  ],
+  "/img/gallery/fb-lead.webp": [
+   "Peak District Five Bar",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/gallery/fb-back.webp": [
+   "Five Bar",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/gallery/fb-aes.webp": [
+   "Five Bar",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/gallery/ac-leics.webp": [
+   "Leicestershire Arts and Crafts",
+   "Accoya",
+   "Stained"
+  ],
+  "/img/gallery/ac-white.webp": [
+   "Arts and Crafts",
+   "Accoya",
+   "Painted white"
+  ],
+  "/img/quiz/derby.webp": [
+   "Solid Boarded Serpentine",
+   "Accoya",
+   "Painted dark grey"
+  ],
+  "/img/quiz/nottingham.webp": [
+   "West Bridgford Contemporary Slatted Slider",
+   "Aluminium",
+   "Anthracite grey"
+  ],
+  "/img/quiz/sheffield.webp": [
+   "Sheffield Classic Pathway",
+   "Accoya",
+   "Stained"
+  ],
+  "/img/quiz/leicester.webp": [
+   "Leicestershire Spindle Top",
+   "Accoya",
+   "Stained"
+  ],
+  "/img/quiz/ashbourne.webp": [
+   "Derbyshire Solid Boarded Serpentine",
+   "Accoya",
+   "Stained"
+  ],
+  "/img/quiz/w3.webp": [
+   "Spindle Top",
+   "Accoya",
+   "Stained red-brown"
+  ],
+  "/img/quiz/w35.webp": [
+   "Classic Pathway",
+   "Accoya",
+   "Painted cream"
+  ],
+  "/img/quiz/w4.webp": [
+   "Classic Pathway",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/quiz/wide-slider.webp": [
+   "Solid Boarded Slider",
+   "Hardwood",
+   "Oiled"
+  ],
+  "/img/quiz/tarmac.webp": [
+   "Solid Boarded Serpentine",
+   "Accoya",
+   "Painted anthracite"
+  ],
+  "/img/quiz/gravel.webp": [
+   "Dipped Top Solid Boarded",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/quiz/resin.webp": [
+   "Solid Boarded Serpentine",
+   "Accoya",
+   "Painted black"
+  ],
+  "/img/quiz/block.webp": [
+   "Solid Boarded Serpentine",
+   "Accoya",
+   "Painted stone"
+  ],
+  "/img/quiz/slope-gentle.webp": [
+   "Solid Boarded Serpentine",
+   "Accoya",
+   "Painted sage"
+  ],
+  "/img/quiz/slope-steep.webp": [
+   "Solid Boarded Serpentine",
+   "Accoya",
+   "Painted anthracite"
+  ],
+  "/img/quiz/security.webp": [
+   "Solid Boarded Serpentine"
+  ],
+  "/img/quiz/alu.webp": [
+   "Matlock Solid Boarded Slider",
+   "Aluminium",
+   "Sage green"
+  ],
+  "/img/quiz/automate.webp": [
+   "Straight Top Solid Boarded",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/quiz/motor.webp": [
+   "Nice underground motor"
+  ],
+  "/img/quiz/aes.webp": [
+   "AES intercom with keypad"
+  ],
+  "/img/quiz/keypad.webp": [
+   "Intercom with keypad"
+  ],
+  "/img/quiz/video.webp": [
+   "Matlock video intercom",
+   "Hardwired"
+  ],
+  "/img/ba/alu-slider-after.webp": [
+   "Straight Top Slider",
+   "Aluminium",
+   "Anthracite"
+  ],
+  "/img/types/electric-gates.webp": [
+   "Spindle Top",
+   "Accoya",
+   "Painted green"
+  ],
+  "/img/types/wooden-electric-gates.webp": [
+   "Open Spindle Swan Neck",
+   "Accoya",
+   "Painted white"
+  ],
+  "/img/types/hardwood-automatic-gates.webp": [
+   "Classic Pathway",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/types/electric-sliding-gates.webp": [
+   "Classic Pathway Slider",
+   "Accoya",
+   "Painted cream"
+  ],
+  "/img/types/solid-boarded-serpentine-gates.webp": [
+   "Derbyshire Solid Boarded Serpentine",
+   "Accoya",
+   "Stained"
+  ],
+  "/img/types/pathway-style-gates.webp": [
+   "Morley Classic Pathway",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/types/estate-classic-pathway.webp": [
+   "Repton Estate Classic Pathway",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/types/straight-top-gates.webp": [
+   "Straight Top Solid Boarded",
+   "Accoya",
+   "Stained"
+  ],
+  "/img/types/wooden-five-bar-gates.webp": [
+   "Peak District Five Bar",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/types/arts-craft-gates.webp": [
+   "Leicestershire Arts and Crafts",
+   "Accoya",
+   "Stained"
+  ],
+  "/img/types/aluminium-gates.webp": [
+   "Matlock Solid Boarded Slider",
+   "Aluminium",
+   "Sage green"
+  ],
+  "/img/types/aluminium-gates-nottingham.webp": [
+   "West Bridgford Contemporary Slatted Slider",
+   "Aluminium",
+   "Anthracite grey"
+  ],
+  "/img/types/contemporary-gates.webp": [
+   "Arts and Crafts",
+   "Accoya",
+   "Painted white"
+  ],
+  "/img/types/hardwood-gates.webp": [
+   "Spindle Top",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/types/iroko-gates.webp": [
+   "Solid Boarded Serpentine",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/types/purpose-made-wooden-gates.webp": [
+   "Raised Panel",
+   "Accoya",
+   "Painted"
+  ],
+  "/img/types/accoya-gates.webp": [
+   "Raised Panel",
+   "Accoya",
+   "Painted black"
+  ],
+  "/img/types/wooden-garage-doors.webp": [
+   "Garage Doors",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/types/entry-gates.webp": [
+   "Spindle Entry Gate",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/gallery/garage-iroko-1.webp": [
+   "Garage Doors",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/gallery/garage-iroko-2.webp": [
+   "Garage Doors",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/gallery/garage-iroko-3.webp": [
+   "Garage Doors",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/gallery/garage-iroko-4.webp": [
+   "Garage Doors",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/gallery/garage-iroko-5.webp": [
+   "Garage Doors",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/gallery/garage-iroko-6.webp": [
+   "Garage Doors",
+   "Iroko",
+   "Oiled"
+  ]
+ }
+}

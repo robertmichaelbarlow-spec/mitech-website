@@ -40,7 +40,7 @@
     ],
     [
       "/hardwood-gates",
-      "Gates we make"
+      "Our gates"
     ],
     [
       "/gate-safety",
@@ -267,5 +267,121 @@
     "Uttoxeter",
     "Burton",
     "Stoke"
+  ],
+  "electric_tiles": [
+    {
+      "name": "Electric gates",
+      "href": "/electric-gates",
+      "img": "/img/types/electric-gates.webp"
+    },
+    {
+      "name": "Wooden electric gates",
+      "href": "/wooden-electric-gates",
+      "img": "/img/types/wooden-electric-gates.webp"
+    },
+    {
+      "name": "Hardwood electric gates",
+      "href": "/hardwood-automatic-gates",
+      "img": "/img/types/hardwood-automatic-gates.webp"
+    },
+    {
+      "name": "Electric sliding gates",
+      "href": "/electric-sliding-gates",
+      "img": "/img/types/electric-sliding-gates.webp"
+    },
+    {
+      "name": "Five bar electric gates",
+      "href": "/wooden-five-bar-gates",
+      "img": "/img/types/wooden-five-bar-gates.webp"
+    },
+    {
+      "name": "Arts and crafts electric gates",
+      "href": "/arts-craft-gates",
+      "img": "/img/types/arts-craft-gates.webp"
+    },
+    {
+      "name": "Aluminium electric gates",
+      "href": "/aluminium-gates",
+      "img": "/img/types/aluminium-gates.webp"
+    },
+    {
+      "name": "Bespoke electric gates",
+      "href": "/purpose-made-wooden-gates",
+      "img": "/img/types/bespoke.webp"
+    }
+  ],
+  "style_tiles": [
+    {
+      "name": "Solid Boarded Serpentine",
+      "note": "Fully private, with the curved swan neck top",
+      "href": "/solid-boarded-serpentine-gates",
+      "img": "/img/types/solid-boarded-serpentine-gates.webp"
+    },
+    {
+      "name": "Classic Pathway",
+      "note": "Spindles across the top, boards across the bottom",
+      "href": "/pathway-style-gates",
+      "img": "/img/types/pathway-style-gates.webp"
+    },
+    {
+      "name": "Estate Classic Pathway",
+      "note": "Heavy mullions for more presence",
+      "href": "/pathway-style-gates#estate-classic-pathway",
+      "img": "/img/types/estate-classic-pathway.webp"
+    },
+    {
+      "name": "Straight Top Solid Boarded",
+      "note": "Private, with a level top",
+      "href": "/straight-top-gates",
+      "img": "/img/types/straight-top-gates.webp"
+    },
+    {
+      "name": "Barred and Five Bar",
+      "note": "The classic country gate",
+      "href": "/wooden-five-bar-gates",
+      "img": "/img/types/five-bar-style.webp"
+    },
+    {
+      "name": "Arts and Crafts",
+      "note": "Pointed arches, braces and detail",
+      "href": "/arts-craft-gates",
+      "img": "/img/types/arts-craft-style.webp"
+    },
+    {
+      "name": "Contemporary",
+      "note": "Clean lines and slats, timber or aluminium",
+      "href": "/contemporary-gates",
+      "img": "/img/gallery/al-wbridgford.webp"
+    },
+    {
+      "name": "Entry and side gates",
+      "note": "Made to match your driveway gates",
+      "href": "/entry-gates",
+      "img": "/img/types/entry-gates.webp"
+    },
+    {
+      "name": "Wooden garage doors",
+      "note": "Oiled Iroko, to match your gates",
+      "href": "/wooden-garage-doors",
+      "img": "/img/types/wooden-garage-doors.webp"
+    },
+    {
+      "name": "Accoya gates",
+      "note": "Painted or stained, very stable",
+      "href": "/accoya-gates",
+      "img": "/img/types/accoya-gates.webp"
+    },
+    {
+      "name": "Iroko gates",
+      "note": "Oiled, natural hardwood",
+      "href": "/iroko-gates",
+      "img": "/img/types/iroko-gates.webp"
+    },
+    {
+      "name": "Fitting and delivery",
+      "note": "Our own team, start to finish",
+      "href": "/fitting-and-delivery",
+      "img": "/img/types/fitting-and-delivery.webp"
+    }
   ]
 }

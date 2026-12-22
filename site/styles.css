@@ -1317,3 +1317,35 @@ a:not(.btn):hover{text-decoration-color:var(--violet)}
 .quiz-photo{background:#15191c;box-shadow:0 0 0 1px rgba(72,184,193,.3),0 18px 40px rgba(0,0,0,.45)}
 .quiz-photo img{height:440px;object-fit:contain;background:#15191c}
 @media (max-width:900px){.quiz-left{display:contents}.quiz-photo{order:1}.quiz-photo img{height:320px}}
+
+/* ---- Bob 22 Dec 2026: Option B photo label (caption under the photo: name, then wood and finish as pills) ---- */
+.capb{display:block;margin:0;background:#2b3033;border-radius:0 0 10px 10px;padding:10px 13px 12px;box-shadow:inset 0 3px 0 #48b8c1;text-align:left}
+.capb .n{display:block;font:700 1.02rem/1.25 var(--body);color:#fff;letter-spacing:0;text-transform:none}
+.capb .chips{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.capb .chips span{font:700 .8rem/1 var(--body);color:#fff;border:1.5px solid #48b8c1;border-radius:99px;padding:5px 10px;letter-spacing:0;text-transform:none}
+.capb[hidden]{display:none}
+.gal-item{border-radius:10px;background:#2b3033}
+.gal-item img{display:block}
+.fb-card .capb{margin-top:0;position:relative;z-index:2}
+.fb-card .fb-flip{border-radius:10px 10px 0 0}
+.cat-photo .capb{border-radius:0}
+.quiz-photo .capb{border-radius:0 0 10px 10px}
+@media (max-width:600px){.capb{padding:8px 11px 10px}.capb .n{font-size:.95rem}.capb .chips span{font-size:.74rem;padding:4px 9px}}
+/* hero: the label sits along the bottom of each photo, above the shading */
+.hero-photos .hp-slot .hp-cap{position:absolute;left:0;right:0;bottom:0;z-index:3;border-radius:0;background:rgba(43,48,51,.9);padding:8px 13px 10px;pointer-events:none}
+.hero-photos .hp-slot .hp-cap .n{font-size:.95rem}
+.hero-photos .hp-slot .hp-cap .chips{margin-top:5px}
+.hero-photos .hp-slot .hp-cap .chips span{font-size:.72rem;padding:4px 9px}
+.hero-photos::after{z-index:1}
+/* desktop: the left photo sits behind the headline, so its label stays small and to the right */
+@media (min-width:981px){.hero-photos .hp-slot:first-child .hp-cap{left:auto;max-width:60%;border-radius:10px 0 0 0}}
+/* Gates we make and fit (Bob 22 Dec): eight electric tiles, then Find your style; no group buttons */
+.gt-sec .gt-groups .gt-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gt-sec .gt-groups .gt{aspect-ratio:4/3}
+.gt-sec .gt-groups .gt span{font-size:1rem;padding:34px 14px 12px}
+.gt-h2{margin-top:34px !important}
+.gt-groups .gt-sub{color:#9fdde2;text-transform:none;letter-spacing:0;font-size:.95rem;font-weight:600}
+.gt-groups .gt-sub::after{display:none}
+.gt-style span small{display:block;font:500 .82rem/1.3 var(--body);color:#d9e3e7;margin-top:4px;letter-spacing:0}
+@media (max-width:900px){.gt-sec .gt-groups .gt-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media (max-width:420px){.gt-sec .gt-groups .gt span{font-size:.92rem;padding:26px 10px 9px}.gt-style span small{font-size:.74rem}}

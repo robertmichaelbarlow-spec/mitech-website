@@ -89,30 +89,29 @@ def video_schema():
 CATS = json.loads((site / "categories.json").read_text())
 CAT_BY = {c["slug"]: c for c in CATS}
 
-def gt_tile(c):
-    return f'''<a class="gt{" gt-hub" if c.get("hub") else ""}" href="/{c["slug"]}"><img src="{c.get("tile", "/img/types/" + c["slug"] + ".webp")}" alt="{esc(c["name"])}" width="384" height="288" loading="lazy"><span>{esc(c["name"])}</span></a>'''
+NAMES = json.loads((site / "names.json").read_text())["names"]
 
-SHORT = {"Electric gates": "Electric gates", "Timber gates made in our workshop": "Timber gates",
-         "Aluminium gates, modern gates and fitting": "Aluminium and modern"}
+def cap(src, cls="capb"):
+    """Option B label (Bob, 22 Dec 2026): a dark strip under the photo with the gate's name, then wood and finish as pills."""
+    n = NAMES.get(src)
+    if not n:
+        return ""
+    chips = "".join(f"<span>{esc(x)}</span>" for x in n[1:])
+    return f'<figcaption class="{cls}"><span class="n">{esc(n[0])}</span>{f"<span class=chips>{chips}</span>" if chips else ""}</figcaption>'
+
+def gt_tile(c, name=None, href=None, img=None):
+    name, href = name or c["name"], href or "/" + c["slug"]
+    img = img or c.get("tile", "/img/types/" + c["slug"] + ".webp")
+    return f'''<a class="gt" href="{href}"><img src="{img}" alt="{esc(name)}" width="384" height="288" loading="lazy"><span>{esc(name)}</span></a>'''
 
 def gate_types(exclude=None):
-    """Gate types as pressable group buttons (tabs). Without JavaScript every group simply shows."""
-    groups = {}
-    for c in CATS:
-        if c["slug"] != exclude and not c.get("no_tile"):
-            groups.setdefault(c["group"], []).append(c)
-    tabs, panels = [], []
-    for n, (g, cs) in enumerate(groups.items()):
-        gid = "gt-" + re.sub(r"[^a-z]+", "-", g.lower()).strip("-")
-        sel = "true" if n == 0 else "false"
-        tabs.append(f'''<button class="gt-tab" type="button" role="tab" id="{gid}-tab" aria-controls="{gid}" aria-selected="{sel}"><span>{esc(SHORT.get(g, g))}</span><small>{len(cs)} styles</small></button>''')
-        des, more = [c for c in cs if c.get("design")], [c for c in cs if not c.get("design")]
-        def grid(xs):
-            return f'''<div class="gt-grid{" gt-3" if len(xs) % 3 == 0 and len(xs) % 4 else ""}">{"".join(gt_tile(c) for c in xs)}</div>'''
-        body = (f'''<p class="gt-sub">Our designs</p>{grid(des)}<p class="gt-sub">More in timber</p>{grid(more)}'''
-                if des and more else grid(cs))
-        panels.append(f'''<div class="gt-panel" role="tabpanel" id="{gid}" aria-labelledby="{gid}-tab"><h3 class="gt-h">{esc(g)}</h3>{body}</div>''')
-    return f'''<div class="gt-tabs" data-tabs><div class="gt-tablist" role="tablist" aria-label="Gate types">{"".join(tabs)}</div>{"".join(panels)}</div>'''
+    """Bob, 22 Dec 2026: eight electric tiles first, then "Find your style" with every named style underneath.
+    No group buttons any more. Each tile links to an existing page, so no two pages chase the same search."""
+    ele = "".join(gt_tile({"name": e["name"]}, e["name"], e["href"], e["img"]) for e in S["electric_tiles"])
+    styles = [s for s in S["style_tiles"] if s["href"].split("#")[0] != "/" + str(exclude)]
+    sty = "".join(f'''<a class="gt gt-style" href="{s["href"]}"><img src="{s["img"]}" alt="{esc(s["name"])}" width="384" height="288" loading="lazy"><span>{esc(s["name"])}<small>{esc(s["note"])}</small></span></a>''' for s in styles)
+    return f'''<div class="gt-groups"><h3 class="gt-h">Electric gates</h3><div class="gt-grid">{ele}</div>
+<h3 class="gt-h gt-h2" id="find-your-style">Find your style</h3><p class="gt-sub">Our named designs. Every one can be manual or electric.</p><div class="gt-grid">{sty}</div></div>'''
 
 LOGOS = {  # from Bob's supplier sheet (Dec 2026); name, file, size in px
     "dea": ("DEA", 123, 78), "nice": ("Nice", 89, 89), "aes": ("AES Global", 166, 85), "accoya": ("Accoya", 230, 134),
@@ -138,7 +137,7 @@ def brands_block(extra=""):
 </div></section>'''
 
 # Small spaced capital label above section headings (Bob, after Innov8): "— REAL JOBS" over "Before and after"
-KICKERS = {"Gates we make and fit": "Our gates", "What our customers say": "Reviews", "Before and after": "Real jobs",
+KICKERS = {"Our electric gates": "Our gates", "Find your style": "Our designs", "What our customers say": "Reviews", "Before and after": "Real jobs",
            "Watch our jobs": "On film", "Brands we stand behind": "Kit we trust", "What we do": "Our services",
            "How a job runs": "Start to finish", "Gate safety: the rules we work to": "Safety first",
            "A family firm since 1989": "About us", "Where we work": "Local to you", "Thinking about electric gates?": "Free quote",
@@ -154,7 +153,7 @@ def quiz_block():
     """Gate planner (Bob, 21 Dec 2026): one tap-to-pick question at a time, a gate drawing that builds up,
     Bob's tip and a job photo per answer, then a quote request to D1. Questions live in site/quiz.json."""
     Q = json.loads((site / "quiz.json").read_text())
-    data = json.dumps({k: Q[k] for k in ("questions", "tip_placeholder")}, ensure_ascii=False).replace("</", "<\\/")
+    data = json.dumps(dict({k: Q[k] for k in ("questions", "tip_placeholder")}, names={o["img"]: NAMES[o["img"]] for q in Q["questions"] for o in q["options"] if o.get("img") in NAMES}), ensure_ascii=False).replace("</", "<\\/")
     plain = "".join(f"<li>{esc(q['q'])}</li>" for q in Q["questions"] if not q.get("only_after"))
     return f"""<section class="sec quiz-sec" id="plan-your-gate" aria-labelledby="quiz-h">
   <div class="wrap">
@@ -177,7 +176,7 @@ def quiz_block():
           <noscript><ol class="quiz-plain">{plain}</ol><p>Have those answers handy and ring Robert on <a href="tel:{S['phone_intl']}">{S['phone']}</a>.</p></noscript>
         </div>
       </div>
-      <figure class="quiz-photo" hidden><img alt="A real Mitech job that matches your answer" width="640" height="480" decoding="async"></figure>
+      <figure class="quiz-photo" hidden><img alt="A real Mitech job that matches your answer" width="640" height="480" decoding="async"><figcaption class="capb" hidden></figcaption></figure>
       </div>
       <aside class="quiz-side">
         <div class="quiz-draw" aria-hidden="true"></div>
@@ -211,22 +210,22 @@ def before_after():
     return f'''<section class="sec sec-dark ba-sec" aria-labelledby="ba-h"><div class="wrap-wide"><div class="sec-head"><h2 id="ba-h">Before and after</h2><p>Move across the picture to see the change. Use the arrows for more jobs.</p></div><div class="ba-show" data-ba-show aria-roledescription="carousel" aria-label="Before and after photos"><div class="ba-view"><div class="ba-track">{slides}</div></div>{nav}</div></div></section>'''
 
 def category_page(c):
-    secs = "".join(f"<h2>{esc(h)}</h2><p>{esc(t)}</p>" for h, t in c["sections"])
+    secs = "".join(f'<h2 id="{re.sub(r"[^a-z]+", "-", h.lower()).strip("-")}">{esc(h)}</h2><p>{esc(t)}</p>' for h, t in c["sections"])
     faqs = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in c["faqs"])
-    rel = "".join(f'''<a class="gt" href="/{r}"><img src="/img/types/{r}.webp" alt="{esc(CAT_BY[r]["name"])}" width="384" height="288" loading="lazy"><span>{esc(CAT_BY[r]["name"])}</span></a>''' for r in c["related"])
+    rel = "".join(f'''<a class="gt" href="/{r}"><img src="{CAT_BY[r].get("tile", "/img/types/" + r + ".webp")}" alt="{esc(CAT_BY[r]["name"])}" width="384" height="288" loading="lazy"><span>{esc(CAT_BY[r]["name"])}</span></a>''' for r in c["related"])
     gallery = ""
     if c.get("gallery"):
-        figs = "".join(f'''<figure class="gal-item"><img src="{g["src"]}" alt="{esc(g["alt"])}" width="800" height="600" loading="lazy"><figcaption class="job-tag">{esc(" · ".join(w.strip() for w in g["finish"].split(",")))}</figcaption></figure>''' for g in c["gallery"])
+        figs = "".join(f'''<figure class="gal-item">{f'<img src="{g["src"]}" alt="{esc(g["alt"])}" width="800" height="600" loading="lazy">'}{cap(g["src"]) or f'<figcaption class="job-tag">{esc(" · ".join(w.strip() for w in g["finish"].split(",")))}</figcaption>'}</figure>''' for g in c["gallery"])
         gallery = f'''<section class="sec sec-white"><div class="wrap"><div class="sec-head"><h2>{esc(c.get("gallery_title", "Our work"))}</h2></div><div class="gal">{figs}</div></div></section>'''
     if c.get("pairs"):
-        cards = "".join(f'''<figure class="fb-card"><button class="fb-flip" type="button" aria-pressed="false" aria-label="Turn round: {esc(p["alt"])}"><span class="fb-face fb-front"><img src="{p["front"]}" alt="{esc(p["alt"])}, front" width="1024" height="768" loading="lazy"><span class="fb-hint">Front</span></span><span class="fb-face fb-back"><img src="{p["back"]}" alt="{esc(p["alt"])}, {esc(p.get("other", "back"))}" width="1024" height="768" loading="lazy"><span class="fb-hint">{esc(p.get("other", "back").capitalize())}</span></span></button><figcaption class="job-tag">{esc(" · ".join(w.strip() for w in p["finish"].split(",")))}</figcaption></figure>''' for p in c["pairs"])
+        cards = "".join(f'''<figure class="fb-card"><button class="fb-flip" type="button" aria-pressed="false" aria-label="Turn round: {esc(p["alt"])}"><span class="fb-face fb-front"><img src="{p["front"]}" alt="{esc(p["alt"])}, front" width="1024" height="768" loading="lazy"><span class="fb-hint">Front</span></span><span class="fb-face fb-back"><img src="{p["back"]}" alt="{esc(p["alt"])}, {esc(p.get("other", "back"))}" width="1024" height="768" loading="lazy"><span class="fb-hint">{esc(p.get("other", "back").capitalize())}</span></span></button>{cap(p["front"]) or f'<figcaption class="job-tag">{esc(" · ".join(w.strip() for w in p["finish"].split(",")))}</figcaption>'}</figure>''' for p in c["pairs"])
         gallery = f'''<section class="sec sec-white fb-sec"><div class="wrap"><div class="sec-head"><h2>{esc(c.get("pairs_title", "Front and back"))}</h2><p>{esc(c.get("pairs_intro", ""))}</p></div><div class="fb-grid">{cards}</div></div></section>''' + gallery
     grid = f'''<section class="sec sec-white"><div class="wrap"><div class="sec-head"><h2>All our gate styles</h2></div>{gate_types(c["slug"])}</div></section>''' if c.get("show_grid") else ""
     body = f'''<section class="hero-sub cat-hero"><div class="wrap cat-hero-grid"><div>
 <p class="crumbs"><a href="/">Home</a> / {esc(c["name"])}</p>
 <h1>{esc(c["h1"])}</h1><p class="lead">{esc(c["lead"])}</p>
 <p class="hero-call">Call <a href="tel:{S["phone_intl"]}">{S["phone"]}</a> for a free quote.</p></div>
-<figure class="cat-photo"><img src="/img/types/{c["slug"]}.webp" alt="{esc(c["name"])} by Mitech" width="384" height="288"></figure></div></section>
+<figure class="cat-photo"><img src="/img/types/{c["slug"]}.webp" alt="{esc(c["name"])} by Mitech" width="384" height="288">{cap("/img/types/" + c["slug"] + ".webp")}</figure></div></section>
 <div class="wrap short-band"><aside class="in-short" aria-labelledby="short-h"><h2 id="short-h">In short</h2><p>{esc(c["short"])}</p></aside></div>
 <section class="sec"><div class="wrap two-col"><article class="prose">{secs}
 <p>Want it electric? Read our guide to <a href="/electric-gates">electric gates</a>.</p>
@@ -260,6 +259,12 @@ BUSINESS = {
 }
 
 
+def hero_caps(m):
+    srcs = m.group(2).split(",")
+    caps = ";".join("|".join(NAMES.get(s, [""])) for s in srcs)
+    return m.group(1).replace("data-slides=", f'data-caps="{esc(caps)}" data-slides=') + m.group(3) + cap(srcs[0], "capb hp-cap")
+
+
 def page_meta(path):
     raw = path.read_text()
     m = re.match(r"\s*<!--meta\s*(\{.*?\})\s*-->\s*", raw, re.S)
@@ -288,6 +293,7 @@ def layout(meta, body, route):
         body = body.replace(m.group(0), "")
     body = body.replace("{{BRANDS}}", brands_block(short))
     body = body.replace("{{GATE_TYPES}}", gate_types()).replace("{{BEFORE_AFTER}}", before_after()).replace("{{BRANDS}}", brands_block()).replace("{{TOWNS}}", towns_text()).replace("{{REVIEWS_SIDE}}", reviews_side()).replace("{{REVIEWS}}", reviews_block()).replace("{{VIDEOS}}", videos_block()).replace("{{QUIZ}}", quiz_block() if "{{QUIZ}}" in body else "")
+    body = re.sub(r'(<div class="hp-slot" data-slides="([^"]+)"[^>]*>)(<img[^>]*>)', hero_caps, body)
     body = add_kickers(body)
     schema = [BUSINESS] + meta.get("schema", [])
     faqs = re.findall(r"<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>", body, re.S)
@@ -473,7 +479,7 @@ for c in CATS:  # one page per gate type, unless a hand-written page exists
 # ---- /our-work: every job photo we have, by gate style (the old site's "Our work" page keeps its own page) ----
 def our_work():
     groups = "".join(
-        f'''<h2 class="ow-h"><a href="/{c["slug"]}">{esc(c["name"])}</a></h2><div class="gal">{"".join(f'<figure class="gal-item"><img src="{g["src"]}" alt="{esc(g["alt"])}" width="800" height="600" loading="lazy"><figcaption class="job-tag">{esc(" · ".join(w.strip() for w in g["finish"].split(",")))}</figcaption></figure>' for g in c["gallery"])}</div>'''
+        f'''<h2 class="ow-h"><a href="/{c["slug"]}">{esc(c["name"])}</a></h2><div class="gal">{"".join(f'<figure class="gal-item"><img src="{g["src"]}" alt="{esc(g["alt"])}" width="800" height="600" loading="lazy">{cap(g["src"])}</figure>' for g in c["gallery"])}</div>'''
         for c in CATS if c.get("gallery") and not c.get("no_tile"))
     body = f'''<section class="hero-sub"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Our work</p>
 <h1>Our work</h1><p class="lead">Gates we have made in our Denby workshop and fitted at homes around Derbyshire and Nottinghamshire. Every one was made to measure.</p>

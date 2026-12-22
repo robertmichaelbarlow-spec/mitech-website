@@ -159,6 +159,16 @@ document.querySelectorAll("[data-ba-show]").forEach(function (show) {
   check();
 })();
 
+// Option B photo label (Bob, 22 Dec 2026): name, then wood and finish as pills
+function fillCap(capEl, n) {
+  if (!capEl) return;
+  capEl.innerHTML = ""; capEl.hidden = !n || !n[0];
+  if (!n || !n[0]) return;
+  var s = document.createElement("span"); s.className = "n"; s.textContent = n[0]; capEl.appendChild(s);
+  if (n.length > 1) { var c = document.createElement("span"); c.className = "chips";
+    n.slice(1).forEach(function (x) { var p = document.createElement("span"); p.textContent = x; c.appendChild(p); }); capEl.appendChild(c); }
+}
+
 // hero slideshow: each half of the hero fades through its own list of gate photos
 (function () {
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -169,12 +179,17 @@ document.querySelectorAll("[data-ba-show]").forEach(function (show) {
     // the two Morley Iroko photos (Bob, 22 Dec) lead, then the two lists take turns
     mix = b.slice(0, 2); b = b.slice(2);
     for (var k = 0; k < Math.max(a.length, b.length); k++) { if (a[k]) mix.push(a[k]); if (b[k]) mix.push(b[k]); }
+    var capsOf = function (s) { var l = s.getAttribute("data-slides").split(","), c = (s.getAttribute("data-caps") || "").split(";"), m = {}; l.forEach(function (u, j) { m[u] = c[j] || ""; }); return m; };
+    var cm = capsOf(slots[0]), cb = capsOf(slots[1]); for (var u in cb) cm[u] = cb[u];
     slots[0].setAttribute("data-slides", mix.join(","));
+    slots[0].setAttribute("data-caps", mix.map(function (u) { return cm[u] || ""; }).join(";"));
     var first = slots[0].querySelector("img"); first.src = mix[0]; first.alt = slots[1].querySelector("img").alt;
+    fillCap(slots[0].querySelector(".hp-cap"), (cm[mix[0]] || "").split("|"));
     slots = [slots[0]];
   }
   Array.prototype.forEach.call(slots, function (slot) {
     var list = slot.getAttribute("data-slides").split(","), i = 0;
+    var caps = (slot.getAttribute("data-caps") || "").split(";"), capEl = slot.querySelector(".hp-cap");
     var cur = slot.querySelector("img");
     function next() {
       if (document.hidden) return;
@@ -184,7 +199,7 @@ document.querySelectorAll("[data-ba-show]").forEach(function (show) {
       img.onload = function () {
         slot.appendChild(img);
         requestAnimationFrame(function () { requestAnimationFrame(function () {
-          img.classList.add("on");
+          img.classList.add("on"); fillCap(capEl, (caps[i] || "").split("|"));
           var old = cur; cur = img;
           setTimeout(function () { old.remove(); }, 1500);
         }); });
@@ -250,6 +265,7 @@ document.querySelectorAll("[data-tabs]").forEach(function (box) {
   var stage = box.querySelector(".quiz-stage"), bar = box.querySelector(".quiz-bar span");
   var draw = box.querySelector(".quiz-draw"), tipEl = box.querySelector(".quiz-tip");
   var fig = box.querySelector(".quiz-photo"), photo = fig.querySelector("img");
+  var qcap = fig.querySelector(".capb"), NAMES = D.names || {};
   var answers = {}, order = [], started = Date.now(), seen = {};
   var st = { type: "", leaves: "", w: "", g: "#c9d2d8", s: 0, p: -1, m: "", i: -1 };
 
@@ -384,7 +400,7 @@ document.querySelectorAll("[data-tabs]").forEach(function (box) {
     tipEl.hidden = !tip; tipEl.className = "quiz-tip" + (/^\[TIP TO COME\]/.test(tip) ? " is-placeholder" : "");
     tipEl.innerHTML = ""; if (tip) { tipEl.appendChild(el("b", "", "Bob's tip")); tipEl.appendChild(el("p", "", tip)); }
     if (opt.note && tip) tipEl.appendChild(el("p", "quiz-note", opt.note));
-    if (opt.img) { fig.hidden = false; fig.classList.remove("in"); photo.onload = function () { fig.classList.add("in"); }; photo.src = opt.img; }
+    if (opt.img) { fig.hidden = false; fig.classList.remove("in"); photo.onload = function () { fig.classList.add("in"); }; photo.src = opt.img; fillCap(qcap, NAMES[opt.img]); }
   }
 
   function ask(n) {
