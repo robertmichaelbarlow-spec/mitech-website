@@ -422,6 +422,9 @@ def layout(meta, body, route):
             {"@type": "ListItem", "position": n + 2, "name": name, "item": BASE + r} for n, (name, r) in enumerate(trail)]})
     ph = S.get("posthog_key", "")
     analytics_meta = f'<meta name="ph-key" content="{esc(ph)}">' if ph else ""
+    px = S.get("meta_pixel", "")  # Meta pixel (Bob, 22 Dec 2026): loads only after the visitor accepts cookies
+    if px:
+        analytics_meta += f'<meta name="fb-pixel" content="{esc(px)}">'
     year = datetime.date.today().year
     areas = ", ".join(S["areas"][:-1]) + " and " + S["areas"][-1]
     return f"""<!DOCTYPE html>
@@ -451,6 +454,7 @@ def layout(meta, body, route):
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
 <body class="{meta.get('body_class', '')}">
+{'<div class="consent" id="consent" role="region" aria-label="Cookies" hidden><p>Can we use cookies to see which of our adverts work? <a href="/privacy#cookies">More</a></p><div class="consent-btns"><button type="button" class="btn btn-line" data-consent="no">No thanks</button><button type="button" class="btn btn-teal" data-consent="yes">Accept</button></div></div>' if S.get("meta_pixel") else ""}
 <a class="skip" href="#main">Skip to the page</a>
 <div class="topbar"><div class="wrap topbar-in"><span class="topbar-note"><span class="tb-areas">Fitting across {", ".join(S["counties"][:-1])} and {S["counties"][-1]}</span></span><span class="topbar-social">{social_links("top-soc")}</span></div></div>
 <header class="masthead">
@@ -494,7 +498,7 @@ def layout(meta, body, route):
   </div>
   <div class="wrap foot-legal">
     <p>{esc(S['name'])} is a trading name of {S['company']}, registered in England and Wales, company number {S['company_no']}. Registered office: {esc(S['registered_office'])}.</p>
-    <p><a href="/faq">FAQs</a> <span aria-hidden="true">/</span> <a href="/privacy">Privacy</a> <span aria-hidden="true">/</span> <a href="/sitemap.xml">Sitemap</a> <span aria-hidden="true">/</span> &copy; {year} {S['company']}</p>
+    <p><a href="/faq">FAQs</a> <span aria-hidden="true">/</span> <a href="/privacy">Privacy</a> <span aria-hidden="true">/</span> <a href="/sitemap.xml">Sitemap</a> <span aria-hidden="true">/</span> {'<button type="button" class="link-btn foot-cookies" data-consent-open>Cookie settings</button> <span aria-hidden="true">/</span> ' if S.get("meta_pixel") else ""}&copy; {year} {S['company']}</p>
   </div>
 </footer>
 <div class="count-note" id="count-note" hidden>
@@ -677,9 +681,11 @@ def check_text(t):
 
 # ---- Content-Security-Policy ----
 ph_on = bool(S.get("posthog_key"))
-csp = ("default-src 'self'; script-src 'self'" + (" https://eu-assets.i.posthog.com" if ph_on else "") +
-       "; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; connect-src 'self'" +
-       (" https://eu.i.posthog.com https://eu-assets.i.posthog.com" if ph_on else "") +
+px_on = bool(S.get("meta_pixel"))
+csp = ("default-src 'self'; script-src 'self'" + (" https://eu-assets.i.posthog.com" if ph_on else "") + (" https://connect.facebook.net" if px_on else "") +
+       "; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://i.ytimg.com" + (" https://www.facebook.com" if px_on else "") +
+       "; frame-src https://www.youtube-nocookie.com; connect-src 'self'" +
+       (" https://eu.i.posthog.com https://eu-assets.i.posthog.com" if ph_on else "") + (" https://www.facebook.com https://connect.facebook.net" if px_on else "") +
        "; frame-ancestors 'none'; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests")
 
 src = ((here / "src" / "worker.js").read_text()

@@ -1539,3 +1539,15 @@ main:has(> .sec > .two-col) > .sec:has(> .two-col){background:transparent}
 .story-gap b{color:#15838b}
 .story-gap p{margin:4px 0 0;color:#556}
 @media (max-width:640px){.about-hero-in{grid-template-columns:1fr}.about-face{order:-1;text-align:left}.about-face img{width:120px;height:120px}}
+
+/* Cookie choice for the Meta pixel (22 Dec 2026): a slim strip at the very top of the page, in the page flow,
+   so it never covers the quote or call buttons. Accept and No thanks are the same size. */
+.consent{background:#1d2225;color:#fff;font-size:.88rem;border-bottom:2px solid #48b8c1}
+.consent[hidden]{display:none}
+.consent{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;padding:8px 14px}
+.consent p{margin:0}
+.consent a{color:#7fd9df}
+.consent-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.consent-btns .btn{padding:6px 14px;font-size:.88rem;min-width:110px;text-align:center;justify-content:center}
+.consent .btn-line{color:#fff;border-color:rgba(255,255,255,.6)}
+.foot-cookies{font:inherit;color:inherit;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer}

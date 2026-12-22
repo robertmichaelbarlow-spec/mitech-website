@@ -43,6 +43,39 @@
     if (kept) first = kept; else sessionStorage.setItem("mt-first", JSON.stringify(first));
   } catch (e) {}
 
+
+  // Meta pixel (Bob, 22 Dec 2026). Nothing loads and nothing goes to Meta until the visitor presses Accept.
+  // The choice is kept in this browser; "Cookie settings" in the footer reopens it.
+  var pxMeta = document.querySelector('meta[name="fb-pixel"]'), CONSENT = "mitech-cookies";
+  function pixelOn() {
+    if (window.fbq || !pxMeta) return;
+    var q = window.fbq = function () { q.callMethod ? q.callMethod.apply(q, arguments) : q.queue.push(arguments); };
+    if (!window._fbq) window._fbq = q;
+    q.push = q; q.loaded = true; q.version = "2.0"; q.queue = [];
+    var t = document.createElement("script"); t.async = true; t.src = "https://connect.facebook.net/en_US/fbevents.js";
+    document.head.appendChild(t);
+    window.fbq("init", pxMeta.content);
+    window.fbq("track", "PageView");
+  }
+  if (pxMeta) {
+    var box = document.getElementById("consent"), choice = null;
+    try { choice = localStorage.getItem(CONSENT); } catch (e) {}
+    if (choice === "yes") pixelOn(); else if (choice !== "no" && box) box.hidden = false;
+    document.addEventListener("click", function (ev) {
+      var t = ev.target.closest ? ev.target.closest("[data-consent],[data-consent-open]") : null;
+      if (!t) return;
+      if (t.hasAttribute("data-consent-open")) { if (box) { box.hidden = false; window.scrollTo(0, 0); } return; }
+      var yes = t.getAttribute("data-consent") === "yes", was = null;
+      try { was = localStorage.getItem(CONSENT); localStorage.setItem(CONSENT, yes ? "yes" : "no"); } catch (e) {}
+      if (box) box.hidden = true;
+      if (yes) pixelOn();
+      else if (was === "yes") { // changed their mind: clear Meta's cookies and reload without the pixel
+        ["_fbp", "_fbc"].forEach(function (c) { document.cookie = c + "=; Max-Age=0; path=/; domain=" + location.hostname.replace(/^www\./, "."); document.cookie = c + "=; Max-Age=0; path=/"; });
+        location.reload();
+      }
+    });
+  }
+
   // Quote forms (the full one on /contact, and the short one at the top of the home page)
   Array.prototype.forEach.call(document.querySelectorAll("form.quote-form"), setup);
 
@@ -95,6 +128,7 @@
         form.reset(); photos = []; if (thumbs) thumbs.innerHTML = "";
         say("Thanks, your request is sent. We will be in touch soon.", true);
         if (window.posthog) window.posthog.capture("quote_sent");
+        if (window.fbq) window.fbq("track", "Lead"); // only when the visitor accepted cookies
       })
       .catch(function () { say("That didn't send. Please try again, or call us on 01773 570577."); })
       .then(function () { send.disabled = false; send.textContent = label; });
