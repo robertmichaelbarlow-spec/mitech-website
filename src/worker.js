@@ -42,7 +42,8 @@ async function alertInbox(env, r, id, photos) {
     `Name:      ${r.name}`, `Phone:     ${r.phone || "-"}`, `Email:     ${r.email || "-"}`,
     `Postcode:  ${r.postcode || "-"}`, `Wants:     ${r.want}`, `Photos:    ${photos}`,
     `Found us:  ${r.heard || "-"} (they said)`, `Came from: ${r.source}, first page ${r.landing || "-"}`, `Ref:       ${id}`, "",
-    "Message:", r.msg || "-", "", r.email ? "Press Reply to answer them directly." : "No email given: please phone them."].join("\r\n");
+    "Message:", r.msg || "-", "", r.email ? "Press Reply to answer them directly." : "No email given: please phone them.",
+    "", "All quote requests, with photos: https://" + DOMAIN + "/quotes-admin"].join("\r\n");
   const from = env.MAIL_FROM, to = env.MAIL_TO;
   const raw = [
     `From: Mitech website <${from}>`, `To: ${to}`, ...(r.email ? [`Reply-To: ${oneLine(r.email)}`] : []),
