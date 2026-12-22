@@ -1458,3 +1458,18 @@ main:has(> .sec > .two-col) > .sec:has(> .two-col){background:transparent}
 .gal:has(> :nth-child(2):last-child){columns:2 300px}
 .gal-item{break-inside:avoid;margin:0 0 14px;display:block}
 .gal-item img{aspect-ratio:auto;object-fit:contain;height:auto}
+
+/* Photo rows inside text and job galleries (Bob, 22 Dec 2026): sized from each photo's own shape (--ar = width/height,
+   set by build.py), so every photo in a row has the same height, the whole gate shows, and nothing collapses in Safari. */
+.ph-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:flex-start;align-items:stretch}
+.ph-row figure{flex:var(--ar,1.33) 1 calc(var(--ar,1.33) * 170px);max-width:calc(var(--ar,1.33) * 300px);min-width:0;width:auto;display:flex;flex-direction:column}
+.ph-row figure.ph-small{flex-basis:calc(var(--ar,1) * 140px);max-width:calc(var(--ar,1) * 240px)}
+.ph-row img,.ph-row figure.ph-small img{width:100%;height:auto;max-width:none;max-height:none;aspect-ratio:var(--ar,1.33);object-fit:cover}
+.ph-row figcaption{width:auto;min-width:0;flex:1}
+.gal,.gal:has(> :nth-child(2):last-child){display:flex;flex-wrap:wrap;gap:14px;columns:auto;justify-content:center;align-items:stretch}
+.gal-item{flex:var(--ar,1.33) 1 calc(var(--ar,1.33) * 240px);max-width:calc(var(--ar,1.33) * 270px);min-width:0;margin:0;display:flex;flex-direction:column}
+.gal-item img{width:100%;height:auto;aspect-ratio:var(--ar,1.33);object-fit:cover}
+.gal-item figcaption{flex:1}
+@media (max-width:600px){
+  .ph-row figure,.ph-row figure.ph-small,.gal-item{flex:1 1 100%;max-width:100%}
+}

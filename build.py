@@ -91,6 +91,45 @@ CAT_BY = {c["slug"]: c for c in CATS}
 
 NAMES = json.loads((site / "names.json").read_text())["names"]
 
+from PIL import Image as _PIL
+_DIM = {}
+def dims(src):
+    """Real pixel size of a photo under site/ (cached)."""
+    if src not in _DIM:
+        try:
+            _DIM[src] = _PIL.open(site / src.lstrip("/")).size
+        except Exception:
+            _DIM[src] = (800, 600)
+    return _DIM[src]
+
+
+def arcls(src):
+    """Class carrying a photo's shape (width/height). The site's CSP blocks inline styles, so build.py writes
+    one tiny rule per shape into styles.css (see AR_CSS)."""
+    w, h = dims(src)
+    return f"ar-{round(100 * w / h)}"
+
+
+def gal_items(gallery):
+    """Gallery in neat rows (Bob, 22 Dec 2026 "organise better"): photos of the same job sit side by side,
+    every photo in a row has the same height, widths follow each photo's own shape so the whole gate shows."""
+    order, seen = [], {}
+    for g in gallery:
+        key = (NAMES.get(g["src"]) or [g["src"]])[0]
+        if key not in seen:
+            seen[key] = []
+            order.append(key)
+        seen[key].append(g)
+    out = []
+    for key in order:
+        for g in seen[key]:
+            w, h = dims(g["src"])
+            ar = round(w / h, 3)
+            tag = cap(g["src"]) or (f'<figcaption class="job-tag">{esc(" · ".join(x.strip() for x in g["finish"].split(",")))}</figcaption>' if g.get("finish") else "")
+            out.append(f'<figure class="gal-item {arcls(g["src"])}"><img src="{g["src"]}" alt="{esc(g["alt"])}" width="{w}" height="{h}" loading="lazy" sizes="(max-width: 600px) 100vw, {round(ar * 280)}px">{tag}</figure>')
+    return "".join(out)
+
+
 def cap(src, cls="capb"):
     """Option B label (Bob, 22 Dec 2026): a dark strip under the photo with the gate's name, then wood and finish as pills."""
     n = NAMES.get(src)
@@ -227,7 +266,7 @@ def category_page(c):
     rel = "".join(f'''<a class="gt" href="/{r}"><img src="{CAT_BY[r].get("tile", "/img/types/" + r + ".webp")}" alt="{esc(CAT_BY[r]["name"])}" width="384" height="288" loading="lazy"><span>{esc(CAT_BY[r]["name"])}</span></a>''' for r in c["related"])
     gallery = ""
     if c.get("gallery"):
-        figs = "".join(f'''<figure class="gal-item">{f'<img src="{g["src"]}" alt="{esc(g["alt"])}" width="800" height="600" loading="lazy">'}{cap(g["src"]) or f'<figcaption class="job-tag">{esc(" · ".join(w.strip() for w in g["finish"].split(",")))}</figcaption>'}</figure>''' for g in c["gallery"])
+        figs = gal_items(c["gallery"])
         gallery = f'''<section class="sec sec-white"><div class="wrap"><div class="sec-head"><h2>{esc(c.get("gallery_title", "Our work"))}</h2></div><div class="gal">{figs}</div></div></section>'''
     if c.get("pairs"):
         cards = "".join(f'''<figure class="fb-card"><button class="fb-flip" type="button" aria-pressed="false" aria-label="Turn round: {esc(p["alt"])}"><span class="fb-face fb-front"><img src="{p["front"]}" alt="{esc(p["alt"])}, front" width="1024" height="768" loading="lazy"><span class="fb-hint">Front</span></span><span class="fb-face fb-back"><img src="{p["back"]}" alt="{esc(p["alt"])}, {esc(p.get("other", "back"))}" width="1024" height="768" loading="lazy"><span class="fb-hint">{esc(p.get("other", "back").capitalize())}</span></span></button>{cap(p["front"]) or f'<figcaption class="job-tag">{esc(" · ".join(w.strip() for w in p["finish"].split(",")))}</figcaption>'}</figure>''' for p in c["pairs"])
@@ -275,6 +314,53 @@ def hero_caps(m):
     srcs = m.group(2).split(",")
     caps = ";".join("|".join(NAMES.get(s, [""])) for s in srcs)
     return m.group(1).replace("data-slides=", f'data-caps="{esc(caps)}" data-slides=') + m.group(3) + cap(srcs[0], "capb hp-cap")
+
+
+# ---- smaller copies of each photo for smaller screens (Bob, 22 Dec 2026: "taking a bit of time to load up") ----
+# Every <img> of a photo wider than 600 px gets a srcset of 480/800/1200 px copies, so a phone or a normal
+# laptop downloads only what it shows. Copies are named by the photo's hash, so a changed photo gets new names,
+# and are kept in .cache/w between builds. The hero slideshow (class "on") swaps src itself, so it is left alone.
+_WCACHE = here / ".cache" / "w"
+VARIANTS = {}
+def _variant(src, w):
+    f = site / src.lstrip("/")
+    h = hashlib.md5(f.read_bytes()).hexdigest()[:8]
+    key = f"/img/_w/{src[5:].rsplit('.', 1)[0]}-{h}-{w}.webp"
+    cached = _WCACHE / key.lstrip("/")
+    if not cached.is_file():
+        cached.parent.mkdir(parents=True, exist_ok=True)
+        im = _PIL.open(f)
+        im = im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB")
+        im.resize((w, round(im.height * w / im.width)), _PIL.LANCZOS).save(cached, "WEBP", quality=78, method=6)
+    VARIANTS[key] = cached
+    return key
+
+def responsive(page):
+    def fix(m):
+        tag, src = m.group(0), m.group(1)
+        if "srcset=" in tag or 'class="on"' in tag or not (site / src.lstrip("/")).is_file():
+            return tag
+        W = dims(src)[0]
+        steps = [w for w in (480, 800, 1200) if w < W * 0.9]
+        if W <= 600 or not steps:
+            return tag
+        # the full-width copy is re-saved lighter when the original file is heavy (Bob's sharp exports run 250 KB+)
+        top = _variant(src, W) if (site / src.lstrip("/")).stat().st_size > 150_000 else src
+        srcset = ", ".join(f"{_variant(src, w)} {w}w" for w in steps) + f", {top} {W}w"
+        small_card = 'width="384"' in tag  # gate tiles and related-style cards: two to a row on phones
+        sizes = "(max-width: 600px) 46vw, (max-width: 1300px) 46vw, 600px" if small_card else "(max-width: 600px) 100vw, 50vw"
+        extra = f' srcset="{srcset}"' + ("" if "sizes=" in tag else f' sizes="{sizes}"')
+        return tag.replace(f'src="{src}"', f'src="{src}"{extra}', 1)
+    def shape(m):
+        fig, src = m.group(1), m.group(2)
+        if " ar-" in fig or not (site / src.lstrip("/")).is_file():
+            return m.group(0)
+        c = arcls(src)
+        new = fig.replace('class="', f'class="{c} ', 1) if 'class="' in fig else fig[:-1] + f' class="{c}">'
+        return m.group(0).replace(fig, new, 1)
+    # every photo figure knows its own shape, so photo rows size from it (Safari squeezed them to slivers)
+    page = re.sub(r'(<figure\b[^>]*>)\s*<img\b[^>]*?\bsrc="(/img/[^"?]+)"', shape, page)
+    return re.sub(r'<img\b[^>]*?\bsrc="(/img/[^"?]+\.(?:webp|jpg|jpeg|png))"[^>]*>', fix, page)
 
 
 _VER = {}
@@ -363,7 +449,7 @@ def layout(meta, body, route):
 </head>
 <body class="{meta.get('body_class', '')}">
 <a class="skip" href="#main">Skip to the page</a>
-<div class="topbar"><div class="wrap topbar-in"><span class="topbar-note"><span class="tb-areas">Fitting across {", ".join(S["counties"][:-1])} and {S["counties"][-1]}</span><span class="tb-trade">{S["trade"]}</span></span><span class="topbar-social">{social_links("top-soc")}</span></div></div>
+<div class="topbar"><div class="wrap topbar-in"><span class="topbar-note"><span class="tb-areas">Fitting across {", ".join(S["counties"][:-1])} and {S["counties"][-1]}</span></span><span class="topbar-social">{social_links("top-soc")}</span></div></div>
 <header class="masthead">
   <div class="wrap bar">
     <a class="phone phone-btn" href="tel:{S['phone_intl']}" aria-label="Call us on {S['phone']}">{icon("phone", 18)}<span class="phone-label">Call</span> {S['phone']}</a>
@@ -440,6 +526,8 @@ for p in sorted((site / "pages").glob("*.html")):
 posts = []
 for p in sorted((site / "posts").glob("*.html")):
     meta, body = page_meta(p)
+    if meta.get("draft"):  # kept as text, not published (Bob, 22 Dec 2026: no job story he hasn't given us)
+        continue
     posts.append((meta, body, p.stem))
 posts.sort(key=lambda x: x[0]["date"], reverse=True)
 def nice_date(d):
@@ -457,13 +545,13 @@ for meta, body, slug in posts:
                          "dateModified": meta.get("updated", meta["date"]), "description": meta["description"], "url": url, "mainEntityOfPage": url,
                          "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID}, "inLanguage": "en-GB"}]}
     pages["/post/" + slug] = (pmeta, page)
-if posts:
+if True:
     cards = "".join(f'''<article class="post-card"><p class="post-date"><time datetime="{m["date"]}">{nice_date(m["date"])}</time></p><h2><a href="/post/{s}">{esc(m["h1"])}</a></h2><p>{esc(m["summary"])}</p><a class="more" href="/post/{s}">Read the story</a></article>''' for m, _, s in posts)
     pages["/blog"] = ({"title": "Blog: Gate Jobs, Tips and News | Mitech Electric Gates",
                        "description": "Stories from our gate jobs around Derbyshire, Nottinghamshire and South Yorkshire, plus tips on electric gates, timber and safety.",
                        "crumb": "Blog"},
                       f'''<section class="hero-sub"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Blog</p><h1>Blog</h1><p class="lead">Stories from our gate jobs, and tips on electric gates, timber and safety.</p></div></section>
-<section class="sec"><div class="wrap"><div class="post-list"><!--DBPOSTS-->{cards}</div></div></section>''')
+<section class="sec"><div class="wrap"><div class="post-list"><!--DBPOSTS-->{cards or '<p class="post-empty">New stories from our jobs are coming soon.</p>'}</div></div></section>''')
 
 # ---- posts Bob writes himself at /blog-admin live in D1 (table posts). The worker fills this template for
 # /post/<slug> when the address is not a baked post. Everything put into it is escaped by the worker.
@@ -504,7 +592,7 @@ for c in CATS:  # one page per gate type, unless a hand-written page exists
 # ---- /our-work: every job photo we have, by gate style (the old site's "Our work" page keeps its own page) ----
 def our_work():
     groups = "".join(
-        f'''<h2 class="ow-h"><a href="/{c["slug"]}">{esc(c["name"])}</a></h2><div class="gal">{"".join(f'<figure class="gal-item"><img src="{g["src"]}" alt="{esc(g["alt"])}" width="800" height="600" loading="lazy">{cap(g["src"])}</figure>' for g in c["gallery"])}</div>'''
+        f'''<h2 class="ow-h"><a href="/{c["slug"]}">{esc(c["name"])}</a></h2><div class="gal">{gal_items(c["gallery"])}</div>'''
         for c in CATS if c.get("gallery") and not c.get("no_tile"))
     body = f'''<section class="hero-sub"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Our work</p>
 <h1>Our work</h1><p class="lead">Gates we have made in our Denby workshop and fitted at homes around Derbyshire and Nottinghamshire. Every one was made to measure.</p>
@@ -527,7 +615,9 @@ pages["/gate-styles"] = ({"title": "Gate Styles: Find Your Style | Mitech Electr
 if "/our-work" not in pages:
     pages["/our-work"] = our_work()
 
-css = (site / "styles.css").read_bytes()
+_ars = sorted({int(a[3:]) for a in (arcls("/" + f.relative_to(site).as_posix()) for f in (site / "img").rglob("*") if f.suffix in (".webp", ".jpg", ".jpeg", ".png"))})
+AR_CSS = "\n/* photo shapes, written by build.py */\n" + "".join(f".ar-{a}{{--ar:{a / 100}}}" for a in _ars) + "\n"
+css = (site / "styles.css").read_bytes() + AR_CSS.encode()
 js = (site / "site.js").read_bytes()
 admin_js = (site / "blog-admin.js").read_bytes()
 STYLE_V = hashlib.sha256(css).hexdigest()[:8]
@@ -538,7 +628,7 @@ def add(route, data, ct):
     assets[route] = {"ct": ct, "b64": base64.b64encode(data).decode()}
 
 for route, (meta, body) in pages.items():
-    add(route, img_versions(layout(meta, body, route)).encode(), "text/html; charset=utf-8")
+    add(route, img_versions(responsive(layout(meta, body, route))).encode(), "text/html; charset=utf-8")
 add("/styles.css", css, "text/css; charset=utf-8")
 add("/site.js", js, "text/javascript; charset=utf-8")
 add("/blog-admin.js", admin_js, "text/javascript; charset=utf-8")
@@ -561,6 +651,10 @@ for folder in ("fonts", "img"):
             dest = media / rel.lstrip("/")
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(f, dest)
+for key, cached in VARIANTS.items():
+    dest = media / key.lstrip("/")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(cached, dest)
 
 # ---- sitemap: every real page, the home page first ----
 listed = [r for r in sorted(pages, key=lambda r: (r != "/", r)) if not pages[r][0].get("noindex")]
