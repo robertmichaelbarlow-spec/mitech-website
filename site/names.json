@@ -557,9 +557,9 @@
    "Oiled"
   ],
   "/img/types/entry-gates.webp": [
-   "Spindle Entry Gate",
-   "Iroko",
-   "Oiled"
+   "Leicestershire Spindle Top",
+   "Accoya",
+   "Stained"
   ],
   "/img/gallery/garage-iroko-1.webp": [
    "Garage Doors",
@@ -590,6 +590,11 @@
    "Garage Doors",
    "Iroko",
    "Oiled"
+  ],
+  "/img/types/fitting-and-delivery.webp": [
+   "Solid Boarded Serpentine",
+   "Accoya",
+   "Painted anthracite"
   ]
  }
 }

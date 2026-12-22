@@ -265,6 +265,19 @@ def hero_caps(m):
     return m.group(1).replace("data-slides=", f'data-caps="{esc(caps)}" data-slides=') + m.group(3) + cap(srcs[0], "capb hp-cap")
 
 
+_VER = {}
+def img_versions(page):
+    """Photos come from R2 and browsers keep them for a day, so a photo swapped under the same name stayed old
+    for Bob (22 Dec 2026). Every /img/ link gets ?v=<file hash>: a changed photo is a new address."""
+    def v(m):
+        p = m.group(0)
+        if p not in _VER:
+            f = site / p.lstrip("/")
+            _VER[p] = hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.is_file() else ""
+        return p + ("?v=" + _VER[p] if _VER[p] else "")
+    return re.sub(r'/img/[A-Za-z0-9_\-/]+\.(?:webp|jpg|jpeg|png)(?![?\w])', v, page)
+
+
 def page_meta(path):
     raw = path.read_text()
     m = re.match(r"\s*<!--meta\s*(\{.*?\})\s*-->\s*", raw, re.S)
@@ -506,7 +519,7 @@ def add(route, data, ct):
     assets[route] = {"ct": ct, "b64": base64.b64encode(data).decode()}
 
 for route, (meta, body) in pages.items():
-    add(route, layout(meta, body, route).encode(), "text/html; charset=utf-8")
+    add(route, img_versions(layout(meta, body, route)).encode(), "text/html; charset=utf-8")
 add("/styles.css", css, "text/css; charset=utf-8")
 add("/site.js", js, "text/javascript; charset=utf-8")
 add("/blog-admin.js", admin_js, "text/javascript; charset=utf-8")
