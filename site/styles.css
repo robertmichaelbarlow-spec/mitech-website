@@ -1619,3 +1619,11 @@ main:has(> .sec > .two-col) > .sec:has(> .two-col){background:transparent}
 .kelham .story{margin:0}
 @media (max-width:640px){.kelham{grid-template-columns:1fr}.kelham .lp-short{max-width:220px}}
 @media (max-width:640px){.kelham .lp-short{order:2}}
+
+/* Quiz speed-up (Bob 22 Dec, item 84): next question in about a quarter of a second, pencil drawing quicker. */
+.quiz-card{transition:opacity .18s ease,transform .22s cubic-bezier(.3,1.3,.5,1)}
+.quiz-draw .qp-new{animation:qdPop .35s cubic-bezier(.3,1.6,.5,1) .5s both}
+.quiz-draw .qp-new .k{animation:qdInk .55s cubic-bezier(.45,.05,.35,1) forwards}
+.quiz-draw .qp-new .f{animation:qdFill .35s ease .45s forwards}
+.quiz-tip{animation-duration:.3s}
+@media (prefers-reduced-motion:reduce){.quiz-card{transition:none}.quiz-draw .qp-new,.quiz-draw .qp-new .k,.quiz-draw .qp-new .f,.quiz-tip{animation:none}.quiz-draw .qp-new .f{opacity:1}.quiz-draw .qp-new .k{stroke-dashoffset:0}}

@@ -419,7 +419,7 @@ document.querySelectorAll("[data-tabs]").forEach(function (box) {
     if (!best || !g) return;
     var pen = document.createElementNS("http://www.w3.org/2000/svg", "g");
     pen.setAttribute("class", "qd-pencil"); pen.innerHTML = PENCIL; g.appendChild(pen);
-    var t0 = 0, dur = 900;
+    var t0 = 0, dur = 550;
     function step(t) {
       if (!t0) t0 = t;
       var k = Math.min(1, (t - t0) / dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, pt = best.getPointAtLength(e * bl);
@@ -449,6 +449,7 @@ document.querySelectorAll("[data-tabs]").forEach(function (box) {
     var list = main(), q = list[n];
     bar.style.width = Math.round(n / (list.length + 1) * 100) + "%";
     if (!q) return finish();
+    q.options.forEach(function (o) { if (o.img) (new Image()).src = o.img; }); // photos load before the tap
     var card = el("div", "quiz-card");
     card.appendChild(el("p", "quiz-count", "Question " + (n + 1) + " of " + list.length));
     card.appendChild(el("h3", "", q.q));
@@ -460,7 +461,7 @@ document.querySelectorAll("[data-tabs]").forEach(function (box) {
         answers[q.id] = opt; apply(opt); gate(); showTip(opt);
         Array.prototype.forEach.call(opts.children, function (c) { c.classList.toggle("is-on", c === b); });
         card.classList.add("is-done");
-        setTimeout(function () { go(n + 1); }, 650);
+        setTimeout(function () { go(n + 1); }, 150);
       });
       opts.appendChild(b);
     });
@@ -471,7 +472,7 @@ document.querySelectorAll("[data-tabs]").forEach(function (box) {
   }
   function go(n) {
     if (window.matchMedia && window.matchMedia("(max-width: 900px)").matches) { var r = box.getBoundingClientRect(); if (r.top < 0) box.scrollIntoView({ behavior: "smooth", block: "start" }); }
-    var c = stage.firstChild; if (c && c.classList) { c.classList.add("out"); setTimeout(function () { ask(n); }, 220); } else ask(n); }
+    var c = stage.firstChild; if (c && c.classList) { c.classList.add("out"); setTimeout(function () { ask(n); }, 120); } else ask(n); }
 
   function finish() {
     bar.style.width = "100%";
