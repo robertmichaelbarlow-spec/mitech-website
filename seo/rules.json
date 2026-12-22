@@ -58,6 +58,10 @@
     {
       "re": "\\bservic\\w*\\b[^.]{0,60}£\\s?\\d|£\\s?\\d[^.]{0,60}\\bservic",
       "why": "No service price bands. Say a fixed price set by how far we travel, confirmed when you book. Only the call-out (£195 + VAT first hour, then £65 an hour) may show."
+    },
+    {
+      "re": "\\b(we|mitech)\\s+(make|build|manufacture)s?\\b(?![^.]{0,70}\\bsuppl)[^.]{0,60}\\balumin|\\balumin\\w*[^.]{0,40}\\b(made|built)\\s+(by hand\\s+)?(in our|by us|ourselves)|\\bmake every gate\\b",
+      "why": "Mitech makes wooden gates only. Aluminium gates are supplied and fitted, not made by us (Bob, 22 Dec 2026)."
     }
   ]
 }

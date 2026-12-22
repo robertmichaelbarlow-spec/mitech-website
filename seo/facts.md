@@ -24,7 +24,7 @@ Bob checks and changes this file. Lines marked [CONFIRM] still need his yes.
 - Timber designs: Solid Boarded Serpentine Gates, Classic Pathways, Straight top solid boarded gates, barred and five bar gates.
 - Painted or stained timber gates are Accoya (about 99%). Oiled or natural gates are Iroko.
 - Never write "painted Iroko" or "oiled Accoya" unless Bob says that job really was.
-- Aluminium gates too. [CONFIRM who makes the aluminium and what to say about it]
+- Aluminium gates too, supplied and fitted. Mitech does NOT make them (Bob 22 Dec 2026: "we make every wooden gate here at Mitech. We actually source our electric aluminium gates from elsewhere"). Say "we supply and fit aluminium gates". "Fully welded" is fine.
 
 ## Kit
 - Motors we fit every day: DEA, Nice, AES. Intercoms: AES, Akuvox.

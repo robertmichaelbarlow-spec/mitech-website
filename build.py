@@ -226,7 +226,7 @@ def category_page(c):
 <p class="crumbs"><a href="/">Home</a> / {esc(c["name"])}</p>
 <h1>{esc(c["h1"])}</h1><p class="lead">{esc(c["lead"])}</p>
 <p class="hero-call">Call <a href="tel:{S["phone_intl"]}">{S["phone"]}</a> for a free quote.</p></div>
-<figure class="cat-photo"><img src="/img/types/{c["slug"]}.webp" alt="{esc(c["name"])} made by Mitech" width="384" height="288"></figure></div></section>
+<figure class="cat-photo"><img src="/img/types/{c["slug"]}.webp" alt="{esc(c["name"])} by Mitech" width="384" height="288"></figure></div></section>
 <div class="wrap short-band"><aside class="in-short" aria-labelledby="short-h"><h2 id="short-h">In short</h2><p>{esc(c["short"])}</p></aside></div>
 <section class="sec"><div class="wrap two-col"><article class="prose">{secs}
 <p>Want it electric? Read our guide to <a href="/electric-gates">electric gates</a>.</p>
@@ -250,7 +250,7 @@ BUSINESS = {
     "name": S["name"], "alternateName": ["Mitech Joinery", "Mitech"], "legalName": S["company"], "url": BASE + "/", "telephone": S["phone_intl"], "email": S["email"],
     "foundingDate": S["founded"], "logo": BASE + "/img/logo.png", "image": BASE + "/img/og.jpg",
     "founder": {"@type": "Person", "name": "Robert Barlow"},
-    "description": "Electric gates and gate automation for homes in Derbyshire, Nottinghamshire and South Yorkshire. Gates designed, made, fitted and automated by one team since 1989.",
+    "description": "Electric gates and gate automation for homes in Derbyshire, Nottinghamshire and South Yorkshire. Wooden gates made in our own workshop; every gate fitted and automated by one team since 1989.",
     "address": {"@type": "PostalAddress", "streetAddress": S["street"], "addressLocality": S["town"],
                 "addressRegion": S["county"], "postalCode": S["postcode"], "addressCountry": "GB"},
     "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
