@@ -405,6 +405,9 @@ def layout(meta, body, route):
     body = body.replace("{{BRANDS}}", brands_block(short))
     body = body.replace("{{GATE_TYPES}}", electric_tiles()).replace("{{BEFORE_AFTER}}", before_after()).replace("{{BRANDS}}", brands_block()).replace("{{TOWNS}}", towns_text()).replace("{{REVIEWS_SIDE}}", reviews_side()).replace("{{REVIEWS}}", reviews_block()).replace("{{VIDEOS}}", videos_block()).replace("{{QUIZ}}", quiz_block() if "{{QUIZ}}" in body else "")
     body = re.sub(r'(<div class="hp-slot" data-slides="([^"]+)"[^>]*>)(<img[^>]*>)', hero_caps, body)
+    # {{GAL:/img/a.webp,/img/b.webp}} = a job gallery of those photos, labelled from names.json (landing pages)
+    body = re.sub(r"\{\{GAL:([^}]+)\}\}", lambda m: '<div class="gal">' + gal_items(
+        [{"src": x.strip(), "alt": " · ".join(NAMES.get(x.strip(), ["Mitech gate"]))} for x in m.group(1).split(",")]) + "</div>", body)
     body = add_kickers(body)
     schema = [BUSINESS] + meta.get("schema", [])
     faqs = re.findall(r"<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>", body, re.S)

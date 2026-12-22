@@ -23,7 +23,8 @@ function checkText(t) {
 // Where an enquiry came from, from the first page the visitor landed on and the site that sent them.
 function sourceOf(landing, ref) {
   const q = new URLSearchParams(landing.split("?")[1] || "");
-  if (q.has("gclid") || q.has("gbraid") || q.has("wbraid") || /^(cpc|ppc|paid)/i.test(q.get("utm_medium") || "")) return "Google Ads";
+  if (q.has("gclid") || q.has("gbraid") || q.has("wbraid") || /^(cpc|ppc|paid)/i.test(q.get("utm_medium") || "")) return /facebook|instagram|meta/i.test(q.get("utm_source") || "") ? "Meta ads" : "Google Ads";
+  if (q.has("fbclid")) return "Facebook or Instagram";
   const from = (q.get("utm_source") || ref || "").toLowerCase();
   const map = [[/chatgpt|openai/, "ChatGPT"], [/perplexity/, "Perplexity"], [/gemini\./, "Gemini"], [/copilot|bing\.com\/chat/, "Copilot"],
     [/claude\.ai/, "Claude"], [/google/, "Google"], [/bing\./, "Bing"], [/facebook|fb\.|instagram/, "Facebook or Instagram"],
