@@ -506,7 +506,7 @@ def layout(meta, body, route):
   <button type="button" class="link-btn" data-optout>Don't count me</button>
   <button type="button" class="link-btn" data-close>OK</button>
 </div>
-<script src="/site.js?v={SCRIPT_V}" defer></script>{'<script src="/blog-admin.js?v=' + SCRIPT_V + '" defer></script>' if route == "/blog-admin" else ""}
+<script src="/site.js?v={SCRIPT_V}" defer></script>{'<script src="/blog-admin.js?v=' + SCRIPT_V + '" defer></script>' if route == "/blog-admin" else ""}{'<script src="/quotes-admin.js?v=' + SCRIPT_V + '" defer></script>' if route == "/quotes-admin" else ""}
 </body>
 </html>
 """
@@ -567,6 +567,12 @@ pages["/__post"] = ({"title": "__P_TITLE__ | Mitech Electric Gates", "descriptio
 <h1>__P_TITLE__</h1><p class="post-date">By Robert Barlow, <time datetime="__P_DATEISO__">__P_DATE__</time></p></div></section>
 <section class="sec"><div class="wrap two-col"><article class="prose post">__P_PHOTO____P_BODY__</article>
 <aside class="side-card"><h2>Free quote</h2><p>Tell us about your gate and we will call you back.</p><p><a class="btn btn-teal" href="/contact">Get a free quote</a></p><p>Or call <a href="tel:{S["phone_intl"]}">{S["phone"]}</a></p></aside></div></section>''')
+pages["/quotes-admin"] = ({"title": "Quote requests | Mitech Electric Gates", "description": "Mitech quote requests.", "noindex": True, "body_class": "admin"},
+    '''<section class="sec"><div class="wrap admin-wrap">
+<h1>Quote requests</h1>
+<form id="qa-login" class="admin-card"><label for="qa-key">Password</label><input id="qa-key" type="password" autocomplete="current-password" required><button class="btn btn-teal" type="submit">Open</button><p class="admin-msg" id="qa-login-msg" role="status"></p></form>
+<div id="qa-list" hidden><p class="qa-bar"><span id="qa-count"></span> <label><input type="checkbox" id="qa-hide"> Hide the ones dealt with</label> <button type="button" class="btn btn-line" id="qa-refresh">Refresh</button></p><div id="qa-items"></div></div>
+</div></section>''')
 pages["/blog-admin"] = ({"title": "Write a blog post | Mitech Electric Gates", "description": "Mitech blog editor.", "noindex": True, "body_class": "admin"},
     '''<section class="sec"><div class="wrap admin-wrap">
 <h1>Write a blog post</h1>
@@ -627,8 +633,9 @@ AR_CSS = "\n/* photo shapes, written by build.py */\n" + "".join(f".ar-{a}{{--ar
 css = (site / "styles.css").read_bytes() + AR_CSS.encode()
 js = (site / "site.js").read_bytes()
 admin_js = (site / "blog-admin.js").read_bytes()
+quotes_js = (site / "quotes-admin.js").read_bytes()
 STYLE_V = hashlib.sha256(css).hexdigest()[:8]
-SCRIPT_V = hashlib.sha256(js + admin_js).hexdigest()[:8]
+SCRIPT_V = hashlib.sha256(js + admin_js + quotes_js).hexdigest()[:8]
 
 assets = {}
 def add(route, data, ct):
@@ -639,6 +646,7 @@ for route, (meta, body) in pages.items():
 add("/styles.css", css, "text/css; charset=utf-8")
 add("/site.js", js, "text/javascript; charset=utf-8")
 add("/blog-admin.js", admin_js, "text/javascript; charset=utf-8")
+add("/quotes-admin.js", quotes_js, "text/javascript; charset=utf-8")
 types = {".jpg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".txt": "text/plain; charset=utf-8"}
 # Fonts and drawn logos (small) are baked into the worker. Photos live in the Cloudflare R2 bucket
 # "mitech-gates-media" (binding MEDIA), so the worker stays small however many photos we add.

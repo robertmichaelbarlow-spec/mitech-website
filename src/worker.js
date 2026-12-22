@@ -229,6 +229,31 @@ function storyHtml(text) {
   return String(text).replace(/\r/g, "").split(/\n\s*\n/).map(b => b.trim()).filter(Boolean)
     .map(b => b.startsWith("## ") ? `<h2>${escH(b.slice(3))}</h2>` : `<p>${escH(b).replace(/\n/g, "<br>")}</p>`).join("\n");
 }
+// Quotes page (/quotes-admin, Bob 22 Dec 2026): every quote request, newest first, behind the blog password.
+async function quotesApi(req, env, url, what) {
+  if (!env.DB) return new Response("no database", { status: 500 });
+  const origin = req.headers.get("origin"); if (origin && new URL(origin).host !== url.host) return new Response("bad origin", { status: 403 });
+  let d; try { d = await req.json(); } catch { return new Response("bad", { status: 400 }); }
+  if (!(await sameKey(String(d.key || ""), env.BLOG_KEY || ""))) {
+    if (env.LIMIT) { const { success } = await env.LIMIT.limit({ key: "quotes:" + (req.headers.get("cf-connecting-ip") || "x") }); if (!success) return new Response("Too many tries. Wait a minute.", { status: 429 }); }
+    return new Response("no", { status: 401 });
+  }
+  if (what === "list") {
+    const { results } = await env.DB.prepare("SELECT id, at, name, phone, email, postcode, want, msg, page, photos, status, landing, source, heard FROM quotes ORDER BY at DESC LIMIT 300").all();
+    return Response.json({ quotes: results });
+  }
+  if (what === "photos") {
+    const { results } = await env.DB.prepare("SELECT n, jpeg FROM quote_photos WHERE quote_id = ? ORDER BY n").bind(clean(d.id, 40)).all();
+    const b64 = (buf) => { const a = new Uint8Array(buf); let s = ""; for (let i = 0; i < a.length; i += 0x8000) s += String.fromCharCode.apply(null, a.subarray(i, i + 0x8000)); return btoa(s); };
+    return Response.json({ photos: results.map(r => "data:image/jpeg;base64," + b64(r.jpeg)) });
+  }
+  if (what === "status") {
+    const st = d.status === "done" ? "done" : "new";
+    await env.DB.prepare("UPDATE quotes SET status = ? WHERE id = ?").bind(st, clean(d.id, 40)).run();
+    return Response.json({ ok: true, status: st });
+  }
+  return new Response("bad", { status: 400 });
+}
 async function blogApi(req, env, url, what) {
   if (!env.DB) return new Response("no database", { status: 500 });
   if (Number(req.headers.get("content-length") || 0) > BLOG_LIMIT) return new Response("That photo is too big.", { status: 413 });
@@ -347,6 +372,8 @@ export default {
     if (url.pathname === "/api/quote" && req.method === "POST") return saveQuote(req, env, ctx, url);
     const bm = url.pathname.match(/^\/api\/blog\/(list|get|save|approve|unpublish|delete)$/);
     if (bm && req.method === "POST") return blogApi(req, env, url, bm[1]);
+    const qm = url.pathname.match(/^\/api\/quotes\/(list|photos|status)$/);
+    if (qm && req.method === "POST") return quotesApi(req, env, url, qm[1]);
 
     // Open to Google only on the real address AND when INDEX = "on" in wrangler.toml. Until Bob says go, every
     // page is sent with "noindex", so the site can be live for adverts without showing in Google.
@@ -354,10 +381,10 @@ export default {
     const sec = { "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin", "x-frame-options": "DENY",
       "strict-transport-security": "max-age=31536000", "permissions-policy": "camera=(), microphone=(), geolocation=()",
       "content-security-policy": "__CSP__", "cross-origin-opener-policy": "same-origin" };
-    if (!live || url.pathname === "/blog-admin") sec["x-robots-tag"] = "noindex"; // preview addresses and the editor stay out of Google
+    if (!live || url.pathname === "/blog-admin" || url.pathname === "/quotes-admin") sec["x-robots-tag"] = "noindex"; // preview addresses and the editor stay out of Google
     // While hidden, robots.txt does NOT block crawling: Google has to be able to fetch a page to see its
     // "noindex". Blocking instead can leave a bare address showing in the results.
-    if (url.pathname === "/robots.txt") return new Response(live ? `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /blog-admin\n\nSitemap: https://${DOMAIN}/sitemap.xml\n` : "# Not open to search engines yet: every page is sent with noindex.\nUser-agent: *\nDisallow: /api/\n", { headers: { "content-type": "text/plain; charset=utf-8", ...sec } });
+    if (url.pathname === "/robots.txt") return new Response(live ? `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /blog-admin\nDisallow: /quotes-admin\n\nSitemap: https://${DOMAIN}/sitemap.xml\n` : "# Not open to search engines yet: every page is sent with noindex.\nUser-agent: *\nDisallow: /api/\n", { headers: { "content-type": "text/plain; charset=utf-8", ...sec } });
     if (url.pathname === "/sitemap.xml") return new Response('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">__SITEMAP_URLS__' + await blogSitemap(env) + '</urlset>', { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600", ...sec } });
 
     const path = url.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";

@@ -1556,3 +1556,21 @@ main:has(> .sec > .two-col) > .sec:has(> .two-col){background:transparent}
 .lp-flags{margin:14px 0 0;padding-left:1.3em}
 .lp-flags li{margin:0 0 12px;padding-left:4px}
 .lp-flags li::marker{font-weight:800;color:#15838b}
+
+/* Quote requests page (/quotes-admin) */
+.qa-bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.qa-card{background:#fff;border-radius:12px;padding:16px 18px;margin:0 0 14px;box-shadow:0 8px 22px rgba(20,40,50,.10);border-left:5px solid #48b8c1}
+.qa-card.qa-done{border-left-color:#bbb;opacity:.7}
+.qa-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;align-items:baseline}
+.qa-head h2{margin:0;font-size:1.25rem}
+.qa-when{margin:0;color:#666;font-size:.9rem}
+.qa-links{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.qa-facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 10px;font-size:.95rem}
+.qa-facts dt{font-weight:700;color:#15838b}
+.qa-facts dd{margin:0;word-break:break-word}
+.qa-msg{white-space:pre-wrap;background:#f4f7f9;border-radius:8px;padding:10px 12px}
+.qa-photos{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.qa-photos img{max-width:min(100%,320px);height:auto;border-radius:8px}
+.qa-tick{display:inline-flex;gap:6px;align-items:center;font-weight:700;margin-top:6px}
+.qa-tick input{width:20px;height:20px}
+.qa-bar .btn-line{color:#2b3033;border-color:#2b3033}
