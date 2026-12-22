@@ -391,6 +391,23 @@ def nav_html(current):
         for href, label in S["nav"])
 
 
+def no_exits(meta, html):
+    """Ads landing pages (meta "no_exits"): a visitor we paid for is never sent off the site. Social icons go;
+    any other outside link becomes plain text. WhatsApp, phone, email and the on-page video player stay."""
+    if not meta.get("no_exits"):
+        return html
+    def fix(m):
+        tag, inner = m.group(1), m.group(2)
+        if "data-yt=" in tag or "wa.me/" in tag:
+            return m.group(0)
+        return "" if "<svg" in inner else "<span>" + inner + "</span>"
+    return re.sub(r'(<a\b[^>]*\bhref="https?://[^"]*"[^>]*>)(.*?)</a>', fix, html, flags=re.S)
+
+def lp_reviews(n=3):
+    """A few real reviews, word for word, with the live score and no links away (for ads pages)."""
+    cards = "".join(f'''<figure class="rev-card">{stars()}<blockquote>{esc(r["text"])}</blockquote><figcaption><b>{esc(r["name"])}</b> on {esc(r["source"])}</figcaption></figure>''' for r in S["reviews_fallback"][:n])
+    return f'''<div class="lp-revs"><p class="rev-score">{stars()} <span>{review_total_text(S["review_totals"])}</span></p><div class="rev-row">{cards}</div></div>'''
+
 def layout(meta, body, route):
     title, desc = meta["title"], meta["description"]
     canonical = BASE + (route if route != "/" else "/")
@@ -403,7 +420,7 @@ def layout(meta, body, route):
     if m:
         body = body.replace(m.group(0), "")
     body = body.replace("{{BRANDS}}", brands_block(short))
-    body = body.replace("{{GATE_TYPES}}", electric_tiles()).replace("{{BEFORE_AFTER}}", before_after()).replace("{{BRANDS}}", brands_block()).replace("{{TOWNS}}", towns_text()).replace("{{REVIEWS_SIDE}}", reviews_side()).replace("{{REVIEWS}}", reviews_block()).replace("{{VIDEOS}}", videos_block()).replace("{{QUIZ}}", quiz_block() if "{{QUIZ}}" in body else "")
+    body = body.replace("{{GATE_TYPES}}", electric_tiles()).replace("{{BEFORE_AFTER}}", before_after()).replace("{{BRANDS}}", brands_block()).replace("{{TOWNS}}", towns_text()).replace("{{REVIEWS_SIDE}}", reviews_side()).replace("{{REVIEWS}}", reviews_block()).replace("{{LP_REVIEWS}}", lp_reviews()).replace("{{SCORE}}", stars() + " <b>" + re.sub(r" average from (\d+) reviews.*", r"</b> from \1 reviews", review_total_text(S["review_totals"]))).replace("{{VIDEOS}}", videos_block()).replace("{{QUIZ}}", quiz_block() if "{{QUIZ}}" in body else "").replace("{{VS_BOX}}", '<dialog class="vs-box" aria-label="Video"><button class="vs-close" type="button" aria-label="Close video">&times;</button><div class="vs-frame"></div></dialog>')
     body = re.sub(r'(<div class="hp-slot" data-slides="([^"]+)"[^>]*>)(<img[^>]*>)', hero_caps, body)
     # {{GAL:/img/a.webp,/img/b.webp}} = a job gallery of those photos, labelled from names.json (landing pages)
     body = re.sub(r"\{\{GAL:([^}]+)\}\}", lambda m: '<div class="gal">' + gal_items(
@@ -427,7 +444,7 @@ def layout(meta, body, route):
         analytics_meta += f'<meta name="fb-pixel" content="{esc(px)}">'
     year = datetime.date.today().year
     areas = ", ".join(S["areas"][:-1]) + " and " + S["areas"][-1]
-    return f"""<!DOCTYPE html>
+    return no_exits(meta, f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
@@ -509,7 +526,7 @@ def layout(meta, body, route):
 <script src="/site.js?v={SCRIPT_V}" defer></script>{'<script src="/blog-admin.js?v=' + SCRIPT_V + '" defer></script>' if route == "/blog-admin" else ""}{'<script src="/quotes-admin.js?v=' + SCRIPT_V + '" defer></script>' if route == "/quotes-admin" else ""}
 </body>
 </html>
-"""
+""")
 
 
 # The day a page's own file last changed (from git), for the sitemap. Google only trusts "lastmod" when it is true.
