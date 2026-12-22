@@ -1307,3 +1307,13 @@ a:not(.btn):hover{text-decoration-color:var(--violet)}
 /* Bob 21 Dec: solid, professional teal, no rainbow */
 .quiz-head .kicker::before{background:var(--teal)}
 .quiz-head h2::after{background:var(--teal)!important}
+/* Photo rows on the safety and electric gates pages (Bob's photos, 22 Dec) */
+.ph-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:18px 0 26px}
+.ph-row figure{margin:0;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 10px 26px rgba(20,40,50,.14)}
+.ph-row img{display:block;width:100%;height:220px;object-fit:cover}
+.ph-row figcaption{padding:10px 12px;font:600 .92rem/1.35 var(--body);color:var(--ink)}
+/* Quiz job photo under the question card, whole photo shown (Bob 22 Dec) */
+.quiz-left{display:grid;gap:clamp(14px,2vw,20px);align-content:start}
+.quiz-photo{background:#15191c;box-shadow:0 0 0 1px rgba(72,184,193,.3),0 18px 40px rgba(0,0,0,.45)}
+.quiz-photo img{height:440px;object-fit:contain;background:#15191c}
+@media (max-width:900px){.quiz-left{display:contents}.quiz-photo{order:1}.quiz-photo img{height:320px}}

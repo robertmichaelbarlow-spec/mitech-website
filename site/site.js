@@ -166,8 +166,11 @@ document.querySelectorAll("[data-ba-show]").forEach(function (show) {
   // phones and tablets show one photo at a time: the first slot fades through both lists, the second is hidden
   if (slots.length > 1 && window.matchMedia && window.matchMedia("(max-width: 980px)").matches) {
     var a = slots[0].getAttribute("data-slides").split(","), b = slots[1].getAttribute("data-slides").split(","), mix = [];
+    // the two Morley Iroko photos (Bob, 22 Dec) lead, then the two lists take turns
+    mix = b.slice(0, 2); b = b.slice(2);
     for (var k = 0; k < Math.max(a.length, b.length); k++) { if (a[k]) mix.push(a[k]); if (b[k]) mix.push(b[k]); }
     slots[0].setAttribute("data-slides", mix.join(","));
+    var first = slots[0].querySelector("img"); first.src = mix[0]; first.alt = slots[1].querySelector("img").alt;
     slots = [slots[0]];
   }
   Array.prototype.forEach.call(slots, function (slot) {
@@ -377,10 +380,10 @@ document.querySelectorAll("[data-tabs]").forEach(function (box) {
     else if (p.indexOf(":") > 0) { var k = p.split(":")[0], v = p.slice(2); if (k === "w") st.w = v; if (k === "g") st.g = v; if (k === "s") st.s = +v; if (k === "p") st.p = +v; if (k === "m") st.m = v; if (k === "i") st.i = +v; }
   }
   function showTip(opt) {
-    var tip = opt.tip || D.tip_placeholder;
-    tipEl.hidden = false; tipEl.className = "quiz-tip" + (/^\[TIP TO COME\]/.test(tip) ? " is-placeholder" : "");
-    tipEl.innerHTML = ""; tipEl.appendChild(el("b", "", "Bob's tip")); tipEl.appendChild(el("p", "", tip));
-    if (opt.note) tipEl.appendChild(el("p", "quiz-note", opt.note));
+    var tip = opt.tip;
+    tipEl.hidden = !tip; tipEl.className = "quiz-tip" + (/^\[TIP TO COME\]/.test(tip) ? " is-placeholder" : "");
+    tipEl.innerHTML = ""; if (tip) { tipEl.appendChild(el("b", "", "Bob's tip")); tipEl.appendChild(el("p", "", tip)); }
+    if (opt.note && tip) tipEl.appendChild(el("p", "quiz-note", opt.note));
     if (opt.img) { fig.hidden = false; fig.classList.remove("in"); photo.onload = function () { fig.classList.add("in"); }; photo.src = opt.img; }
   }
 

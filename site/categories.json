@@ -204,6 +204,26 @@
   "gallery_title": "More sliding gates we have made",
   "gallery": [
    {
+    "src": "/img/gallery/al-matlock.webp",
+    "alt": "Sage green aluminium sliding gate in Matlock",
+    "finish": "Aluminium, Matlock"
+   },
+   {
+    "src": "/img/gallery/al-slider-bars.webp",
+    "alt": "Black aluminium sliding gate with open vertical bars",
+    "finish": "Aluminium, open bars"
+   },
+   {
+    "src": "/img/gallery/sliding-timber-wide.webp",
+    "alt": "Very wide solid boarded timber sliding gate",
+    "finish": "Hardwood, solid boarded"
+   },
+   {
+    "src": "/img/gallery/al-matlock-inside.webp",
+    "alt": "Inside of an aluminium sliding gate: toothed rack, track and safety edges",
+    "finish": "Aluminium, how it works"
+   },
+   {
     "src": "/img/sliding/grey-rail.webp",
     "alt": "Grey painted sliding gate with a railed top",
     "finish": "Painted grey, railed top"
@@ -301,6 +321,21 @@
     "src": "/img/gallery/sbs-iroko-2.webp",
     "alt": "Oiled Iroko solid boarded serpentine gates in front of a stone cottage",
     "finish": "Iroko, oiled"
+   },
+   {
+    "src": "/img/gallery/sbs-stained-3.webp",
+    "alt": "Dark stained Accoya serpentine gates between red brick piers, from a low angle",
+    "finish": "Accoya, stained"
+   },
+   {
+    "src": "/img/gallery/sbs-painted-black-2.webp",
+    "alt": "Near-black painted Accoya serpentine gates with a letterbox",
+    "finish": "Accoya, painted"
+   },
+   {
+    "src": "/img/gallery/sbs-painted-grey-2.webp",
+    "alt": "Dark grey painted Accoya serpentine gates with underground motors in Derbyshire",
+    "finish": "Accoya, painted, Derbyshire"
    }
   ],
   "design": true
@@ -396,6 +431,16 @@
     "src": "/img/gallery/cp-iroko-2.webp",
     "alt": "Oiled Iroko Classic Pathways gates with braces",
     "finish": "Iroko, oiled"
+   },
+   {
+    "src": "/img/gallery/cp-iroko-3.webp",
+    "alt": "Iroko Classic Pathways electric gates between stone pillars near Morley, Derbyshire",
+    "finish": "Iroko, near Morley"
+   },
+   {
+    "src": "/img/gallery/cp-stained-3.webp",
+    "alt": "Golden stained Classic Pathways gates on stone setts in Sheffield",
+    "finish": "Accoya, stained, Sheffield"
    }
   ],
   "design": true
@@ -453,6 +498,21 @@
     "src": "/img/gallery/stb-stained-2.webp",
     "alt": "Stained Accoya straight top solid boarded gates between lit brick pillars",
     "finish": "Accoya, stained"
+   },
+   {
+    "src": "/img/gallery/stb-manual-1.webp",
+    "alt": "Stained Accoya straight top gates with black steel posts, ring latch and drop bolts",
+    "finish": "Accoya, stained, manual"
+   },
+   {
+    "src": "/img/gallery/stb-manual-2.webp",
+    "alt": "Stained Accoya straight top gates with long strap hinges, seen from a low angle",
+    "finish": "Accoya, stained, manual"
+   },
+   {
+    "src": "/img/gallery/stb-manual-3.webp",
+    "alt": "Side view of stained Accoya straight top gates on block paving",
+    "finish": "Accoya, stained, manual"
    }
   ],
   "design": true
@@ -499,7 +559,25 @@
    "straight-top-gates"
   ],
   "group": "Timber gates made in our workshop",
-  "design": true
+  "design": true,
+  "gallery_title": "Our five bar gates",
+  "gallery": [
+   {
+    "src": "/img/gallery/fb-lead.webp",
+    "alt": "Iroko five bar electric gates at a stone cottage in the Derbyshire Peak District",
+    "finish": "Iroko, Peak District"
+   },
+   {
+    "src": "/img/gallery/fb-back.webp",
+    "alt": "Hardwood five bar gates seen from the drive, with strap hinges and underground motors",
+    "finish": "Hardwood, electric"
+   },
+   {
+    "src": "/img/gallery/fb-aes.webp",
+    "alt": "Five bar gate beside a timber post with an AES intercom and keypad",
+    "finish": "Hardwood, intercom"
+   }
+  ]
  },
  {
   "slug": "hardwood-gates",
@@ -629,7 +707,20 @@
    "purpose-made-wooden-gates",
    "hardwood-gates"
   ],
-  "group": "Timber gates made in our workshop"
+  "group": "Timber gates made in our workshop",
+  "gallery_title": "Our arts and crafts gates",
+  "gallery": [
+   {
+    "src": "/img/gallery/ac-leics.webp",
+    "alt": "Stained Accoya arts and crafts gates with pointed arches and a matching side gate in Leicestershire",
+    "finish": "Accoya, stained, Leicestershire"
+   },
+   {
+    "src": "/img/gallery/ac-white.webp",
+    "alt": "White painted arts and crafts gates with a fretwork panel, post caps shaped to match the house",
+    "finish": "Accoya, painted"
+   }
+  ]
  },
  {
   "slug": "entry-gates",
@@ -913,7 +1004,40 @@
    "electric-sliding-gates",
    "aluminium-gates-nottingham"
   ],
-  "group": "Aluminium gates, modern gates and fitting"
+  "group": "Aluminium gates, modern gates and fitting",
+  "gallery_title": "Our aluminium gates",
+  "gallery": [
+   {
+    "src": "/img/gallery/al-matlock.webp",
+    "alt": "Sage green aluminium sliding gate with a matching side gate in Matlock",
+    "finish": "Aluminium, sliding, Matlock"
+   },
+   {
+    "src": "/img/gallery/al-pair.webp",
+    "alt": "Blue-grey aluminium swan neck gates with underground motors and a video intercom in Matlock",
+    "finish": "Aluminium, swing, Matlock"
+   },
+   {
+    "src": "/img/gallery/al-slider-bars.webp",
+    "alt": "Black aluminium sliding gate with open vertical bars across a tarmac drive",
+    "finish": "Aluminium, sliding"
+   },
+   {
+    "src": "/img/gallery/al-matlock-2.webp",
+    "alt": "Sage green aluminium sliding gate from the road, Matlock",
+    "finish": "Aluminium, sliding, Matlock"
+   },
+   {
+    "src": "/img/gallery/al-pair-2.webp",
+    "alt": "Blue-grey aluminium gates next to a slatted timber screen",
+    "finish": "Aluminium, swing, Matlock"
+   },
+   {
+    "src": "/img/gallery/al-matlock-inside.webp",
+    "alt": "Inside view of an aluminium sliding gate showing the rack, track and safety edges",
+    "finish": "Aluminium, safety edges"
+   }
+  ]
  },
  {
   "slug": "aluminium-gates-nottingham",

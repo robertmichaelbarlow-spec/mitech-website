@@ -170,16 +170,18 @@ def quiz_block():
       </ul>
     </div>
     <div class="quiz" data-quiz>
+      <div class="quiz-left">
       <div class="quiz-main">
         <div class="quiz-bar" aria-hidden="true"><span></span></div>
         <div class="quiz-stage" aria-live="polite">
           <noscript><ol class="quiz-plain">{plain}</ol><p>Have those answers handy and ring Robert on <a href="tel:{S['phone_intl']}">{S['phone']}</a>.</p></noscript>
         </div>
       </div>
+      <figure class="quiz-photo" hidden><img alt="A real Mitech job that matches your answer" width="640" height="480" decoding="async"></figure>
+      </div>
       <aside class="quiz-side">
         <div class="quiz-draw" aria-hidden="true"></div>
         <div class="quiz-tip" hidden></div>
-        <figure class="quiz-photo" hidden><img alt="" width="640" height="400" loading="lazy"></figure>
       </aside>
     </div>
     <div class="quiz-human">

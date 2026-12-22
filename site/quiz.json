@@ -9,23 +9,28 @@
    "options": [
     {
      "a": "Derby and around",
-     "img": "/img/types/wooden-electric-gates.webp"
+     "img": "/img/quiz/derby.webp",
+     "tip": "We travel up to an hour and a half from our base in Denby."
     },
     {
      "a": "Nottingham and around",
-     "img": "/img/types/aluminium-gates-nottingham.webp"
+     "img": "/img/types/aluminium-gates-nottingham.webp",
+     "tip": "We travel up to an hour and a half from our base in Denby."
     },
     {
      "a": "Chesterfield or Sheffield",
-     "img": "/img/types/iroko-gates.webp"
+     "img": "/img/quiz/sheffield.webp",
+     "tip": "We travel up to an hour and a half from our base in Denby."
     },
     {
      "a": "Leicester and around",
-     "img": "/img/types/straight-top-gates.webp"
+     "img": "/img/quiz/leicester.webp",
+     "tip": "We travel up to an hour and a half from our base in Denby."
     },
     {
      "a": "Somewhere else",
-     "img": "/img/types/hardwood-gates.webp"
+     "img": "/img/quiz/ashbourne.webp",
+     "tip": "We travel up to an hour and a half from our base in Denby."
     }
    ]
   },
@@ -36,17 +41,20 @@
     {
      "a": "Swing",
      "part": "swing",
-     "img": "/img/types/wooden-electric-gates.webp"
+     "img": "/img/types/wooden-electric-gates.webp",
+     "tip": "Swing gates have a grace a slider doesn't. They slowly reveal the house behind. You need room inside and fairly level ground."
     },
     {
      "a": "Sliding",
      "part": "slide",
-     "img": "/img/sliding/cream-front.webp"
+     "img": "/img/sliding/cream-front.webp",
+     "tip": "Go for a slider if it's a windy spot, your drive climbs as you come in, or you're short of room to park."
     },
     {
      "a": "Not sure yet",
      "part": "swing",
-     "img": "/img/types/hardwood-automatic-gates.webp"
+     "img": "/img/types/hardwood-automatic-gates.webp",
+     "tip": "Drive climbs as you come in, a windy spot or short of room: a slider. Room inside and fairly level ground: swing gates."
     }
    ]
   },
@@ -57,17 +65,20 @@
     {
      "a": "A pair",
      "part": "pair",
-     "img": "/img/gallery/sbs-iroko-1.webp"
+     "img": "/img/gallery/sbs-iroko-1.webp",
+     "tip": "A pair has balance. They're the eyes to your property."
     },
     {
      "a": "A single gate",
      "part": "single",
-     "img": "/img/types/contemporary-gates.webp"
+     "img": "/img/ba/alu-slider-after.webp",
+     "tip": "One big gate suits a modern house with straight lines and render. It gives a strong feeling of privacy."
     },
     {
      "a": "Not sure yet",
      "part": "pair",
-     "img": "/img/gallery/cp-painted-1.webp"
+     "img": "/img/gallery/cp-painted-1.webp",
+     "tip": "A pair has balance. They're the eyes to your property."
     }
    ]
   },
@@ -77,29 +88,34 @@
    "sub": "Between the posts or piers.",
    "options": [
     {
-     "a": "Under 3 metres",
-     "part": "w:under 3 m",
-     "img": "/img/sliding/black-single-front.webp"
+     "a": "Up to 3 metres",
+     "part": "w:up to 3 m",
+     "img": "/img/quiz/w3.webp",
+     "tip": "3.6 metres is about perfect for a pair."
     },
     {
      "a": "3 to 4 metres",
      "part": "w:3 to 4 m",
-     "img": "/img/sliding/black-flat-front.webp"
+     "img": "/img/quiz/w35.webp",
+     "tip": "3.6 metres is about perfect for a pair."
     },
     {
      "a": "4 to 5 metres",
      "part": "w:4 to 5 m",
-     "img": "/img/sliding/sage-front.webp"
+     "img": "/img/quiz/w4.webp",
+     "tip": "4 metres is a big set of gates. Past 4.5 we'll talk you through what the extra width means long term."
     },
     {
      "a": "Over 5 metres",
      "part": "w:over 5 m",
-     "img": "/img/sliding/grey-flat-back.webp"
+     "img": "/img/quiz/wide-slider.webp",
+     "tip": "A very wide pair acts like a sail in the wind. It needs more adjusting and works the motors harder, so keep it as narrow as you sensibly can."
     },
     {
      "a": "Not sure",
      "part": "w:we'll measure",
-     "img": "/img/sliding/stone-black-front.webp"
+     "img": "/img/sliding/stone-black-front.webp",
+     "tip": "3.6 metres is about perfect for a pair."
     }
    ]
   },
@@ -110,27 +126,32 @@
     {
      "a": "Tarmac",
      "part": "g:#3a3f44",
-     "img": "/img/sliding/grey-flat-front.webp"
+     "img": "/img/quiz/tarmac.webp",
+     "tip": "We cut it square and finish the trenches and motor boxes with neat block edging."
     },
     {
      "a": "Gravel",
      "part": "g:#b9ab92",
-     "img": "/img/sliding/black-flat-back.webp"
+     "img": "/img/quiz/gravel.webp",
+     "tip": "Gates first, finished driveway last."
     },
     {
      "a": "Resin",
      "part": "g:#a88a62",
-     "img": "/img/sliding/grey-rail.webp"
+     "img": "/img/quiz/resin.webp",
+     "tip": "Get your gates in before the resin goes down. Resin is very hard to patch neatly afterwards."
     },
     {
      "a": "Block paved",
      "part": "g:#9a6b55",
-     "img": "/img/sliding/sage-front.webp"
+     "img": "/img/quiz/block.webp",
+     "tip": "Blocks can come up and go back, so we can make good neatly."
     },
     {
      "a": "Concrete",
      "part": "g:#a9adb0",
-     "img": "/img/sliding/peak-iroko-back.webp"
+     "img": "/img/sliding/peak-iroko-back.webp",
+     "tip": "Gates first, finished driveway last."
     }
    ]
   },
@@ -141,22 +162,26 @@
     {
      "a": "Flat",
      "part": "s:0",
-     "img": "/img/sliding/black-flat-front.webp"
+     "img": "/img/sliding/black-flat-front.webp",
+     "tip": "Swing gates ideally want flat ground, going in and across."
     },
     {
      "a": "A gentle slope",
      "part": "s:1",
-     "img": "/img/sliding/stone-black-front.webp"
+     "img": "/img/quiz/slope-gentle.webp",
+     "tip": "We can handle a little slope across for swing gates. If the drive climbs as you come in, a slider is often better."
     },
     {
      "a": "A steep slope",
      "part": "s:2",
-     "img": "/img/sliding/stone-black-back.webp"
+     "img": "/img/quiz/slope-steep.webp",
+     "tip": "If your drive climbs as you come in, a slider is often the answer, as long as it's level from left to right."
     },
     {
      "a": "Not sure",
      "part": "s:0",
-     "img": "/img/sliding/cream-front.webp"
+     "img": "/img/sliding/cream-front.webp",
+     "tip": "A little slope across is fine for swing gates. A drive that climbs as you come in often suits a slider."
     }
    ]
   },
@@ -167,18 +192,23 @@
     {
      "a": "Yes",
      "part": "p:0",
-     "img": "/img/sliding/cedar-back.webp"
+     "img": "/img/quiz/motor.webp",
+     "tip": "A 16 amp supply from the house or garage is more than enough. Give your gates their own RCD: we've been called out when it was the fridge in the garage that had tripped them.",
+     "note": "A qualified electrician should size, fit and test the supply."
     },
     {
      "a": "No",
      "part": "p:1",
      "next": "powerdist",
-     "img": "/img/sliding/peak-iroko-front.webp"
+     "img": "/img/sliding/peak-iroko-front.webp",
+     "tip": "No power at the gate yet? Your own electrician can run it, or we can do it for you as an extra.",
+     "note": "A qualified electrician should size, fit and test the supply."
     },
     {
      "a": "Not sure",
      "part": "p:1",
-     "img": "/img/sliding/black-single-back.webp"
+     "img": "/img/sliding/black-single-back.webp",
+     "tip": "Don't put cheap lights on the gate supply. If they fill with water, they'll trip your gates."
     }
    ]
   },
@@ -190,22 +220,30 @@
     {
      "a": "Under 10 metres",
      "part": "p:1",
-     "img": "/img/sliding/cedar-back.webp"
+     "img": "/img/sliding/cedar-back.webp",
+     "tip": "A 1.5 mm three core armoured cable is the minimum.",
+     "note": "A qualified electrician should size, fit and test the supply."
     },
     {
      "a": "10 to 25 metres",
      "part": "p:2",
-     "img": "/img/sliding/black-single-back.webp"
+     "img": "/img/sliding/black-single-back.webp",
+     "tip": "The longer the run, the thicker the armoured cable. We usually use 1.5 to 2.5 mm three core.",
+     "note": "A qualified electrician should size, fit and test the supply."
     },
     {
      "a": "25 to 50 metres",
      "part": "p:3",
-     "img": "/img/sliding/peak-iroko-back.webp"
+     "img": "/img/sliding/peak-iroko-back.webp",
+     "tip": "A long run needs a thicker cable, 6 mm or more.",
+     "note": "A qualified electrician should size, fit and test the supply."
     },
     {
      "a": "Over 50 metres",
      "part": "p:3",
-     "img": "/img/sliding/peak-iroko-front.webp"
+     "img": "/img/sliding/peak-iroko-front.webp",
+     "tip": "A long run needs a thicker cable, 6 mm or more.",
+     "note": "A qualified electrician should size, fit and test the supply."
     }
    ]
   },
@@ -215,19 +253,23 @@
    "options": [
     {
      "a": "Privacy",
-     "img": "/img/gallery/sbs-stained-1.webp"
+     "img": "/img/gallery/sbs-stained-1.webp",
+     "tip": "For real privacy, go for a solid boarded gate."
     },
     {
      "a": "Security",
-     "img": "/img/types/solid-boarded-serpentine-gates.webp"
+     "img": "/img/quiz/security.webp",
+     "tip": "A solid gate with a centre stop in the ground and a maglock is really secure. Add your own CCTV and you're set."
     },
     {
      "a": "Style",
-     "img": "/img/gallery/cp-painted-2.webp"
+     "img": "/img/gallery/cp-painted-2.webp",
+     "tip": "A pair of gates are the eyes to your property."
     },
     {
      "a": "All three",
-     "img": "/img/gallery/sbs-painted-grey.webp"
+     "img": "/img/quiz/sheffield.webp",
+     "tip": "Any style can be made secure. For all three, go solid, with a centre stop and a maglock."
     }
    ]
   },
@@ -238,22 +280,26 @@
     {
      "a": "Accoya, painted or stained",
      "part": "m:accoya",
-     "img": "/img/gallery/cp-painted-3.webp"
+     "img": "/img/gallery/cp-painted-3.webp",
+     "tip": "Accoya hardly moves, so paint and stain hold really well. Pick the right colour and the grain pops."
     },
     {
      "a": "Iroko, oiled",
      "part": "m:iroko",
-     "img": "/img/gallery/sbs-iroko-2.webp"
+     "img": "/img/gallery/sbs-iroko-2.webp",
+     "tip": "Iroko is stubborn. Leave it alone and it turns a lovely park bench grey, and in our experience it'll still be there in 15 to 20 years."
     },
     {
      "a": "Aluminium, fully welded (not bonded)",
      "part": "m:alu",
-     "img": "/img/types/aluminium-gates.webp"
+     "img": "/img/quiz/alu.webp",
+     "tip": "Our aluminium frames are fully welded, chunky 150 by 60 mm sections, with a really hard wearing powder coat finish."
     },
     {
      "a": "Not sure yet",
      "part": "m:accoya",
-     "img": "/img/gallery/cp-stained-1.webp"
+     "img": "/img/gallery/cp-stained-1.webp",
+     "tip": "Painted or stained gates are Accoya. Natural, oiled or left to go silver: Iroko."
     }
    ]
   },
@@ -264,17 +310,19 @@
     {
      "a": "Yes, with video",
      "part": "i:1",
-     "img": "/img/sliding/cedar-back.webp"
+     "img": "/img/quiz/video.webp",
+     "tip": "For video, a cable back to the house gives the best picture. It costs more to put in, so plan it before the driveway goes down."
     },
     {
      "a": "Yes, sound only",
      "part": "i:1",
-     "img": "/img/sliding/cedar-front.webp"
+     "img": "/img/quiz/aes.webp",
+     "tip": "A GSM intercom rings your mobile, so you can open the gate from anywhere. No cables back to the house and no chopping up walls."
     },
     {
      "a": "A keypad is enough",
      "part": "i:2",
-     "img": "/img/sliding/black-slat.webp"
+     "img": "/img/quiz/keypad.webp"
     },
     {
      "a": "No thanks",
@@ -296,7 +344,8 @@
      "a": "Automate my existing gates",
      "want": "Automate my existing gate",
      "note": "We automate existing gates only after a site survey. Old hinges and posts often need changing.",
-     "img": "/img/types/hardwood-automatic-gates.webp"
+     "img": "/img/quiz/automate.webp",
+     "tip": "We'll survey your gates first. If the hinges leave a crush point that safety edges and beams can't make safe, we'll tell you straight that new gates are the better way."
     }
    ]
   },
@@ -306,19 +355,23 @@
    "options": [
     {
      "a": "As soon as possible",
-     "img": "/img/sliding/iroko-swan.webp"
+     "img": "/img/sliding/iroko-swan.webp",
+     "tip": "Allow 6 to 8 weeks from the day your deposit arrives. Get planning and your piers moving early: we're usually ready before the customer is."
     },
     {
      "a": "In the next 3 months",
-     "img": "/img/sliding/alu-slat-front.webp"
+     "img": "/img/sliding/alu-slat-front.webp",
+     "tip": "Allow 6 to 8 weeks from the day your deposit arrives. Get planning and your piers moving early: we're usually ready before the customer is."
     },
     {
      "a": "Later in the year",
-     "img": "/img/sliding/grey-rail.webp"
+     "img": "/img/sliding/grey-rail.webp",
+     "tip": "Allow 6 to 8 weeks from the day your deposit arrives. Get planning and your piers moving early: we're usually ready before the customer is."
     },
     {
      "a": "Just looking for now",
-     "img": "/img/sliding/peak-iroko-front.webp"
+     "img": "/img/sliding/peak-iroko-front.webp",
+     "tip": "Allow 6 to 8 weeks from the day your deposit arrives. Get planning and your piers moving early: we're usually ready before the customer is."
     }
    ]
   }
