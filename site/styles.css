@@ -1477,3 +1477,8 @@ main:has(> .sec > .two-col) > .sec:has(> .two-col){background:transparent}
 .gal-item .capb .n{font-size:.92rem}
 .gal-item .capb .chips{gap:5px;margin-top:5px}
 .gal-item .capb .chips span{font-size:.72rem;padding:4px 8px}
+.faq-page > h2{scroll-margin-top:150px}
+.faq-jump{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.faq-jump a{color:#fff;text-decoration:none;font-weight:600}
+.faq-jump a:hover{color:#7fd9df}
+.hero-sub .lead a{color:#7fd9df}

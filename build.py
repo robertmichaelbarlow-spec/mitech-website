@@ -491,7 +491,7 @@ def layout(meta, body, route):
   </div>
   <div class="wrap foot-legal">
     <p>{esc(S['name'])} is a trading name of {S['company']}, registered in England and Wales, company number {S['company_no']}. Registered office: {esc(S['registered_office'])}.</p>
-    <p><a href="/privacy">Privacy</a> <span aria-hidden="true">/</span> <a href="/sitemap.xml">Sitemap</a> <span aria-hidden="true">/</span> &copy; {year} {S['company']}</p>
+    <p><a href="/faq">FAQs</a> <span aria-hidden="true">/</span> <a href="/privacy">Privacy</a> <span aria-hidden="true">/</span> <a href="/sitemap.xml">Sitemap</a> <span aria-hidden="true">/</span> &copy; {year} {S['company']}</p>
   </div>
 </footer>
 <div class="count-note" id="count-note" hidden>
