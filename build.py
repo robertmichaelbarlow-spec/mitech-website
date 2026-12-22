@@ -126,7 +126,7 @@ def gal_items(gallery):
             w, h = dims(g["src"])
             ar = round(w / h, 3)
             tag = cap(g["src"]) or (f'<figcaption class="job-tag">{esc(" · ".join(x.strip() for x in g["finish"].split(",")))}</figcaption>' if g.get("finish") else "")
-            out.append(f'<figure class="gal-item {arcls(g["src"])}"><img src="{g["src"]}" alt="{esc(g["alt"])}" width="{w}" height="{h}" loading="lazy" sizes="(max-width: 600px) 100vw, {round(ar * 280)}px">{tag}</figure>')
+            out.append(f'<figure class="gal-item {arcls(g["src"])}"><img src="{g["src"]}" alt="{esc(g["alt"])}" width="{w}" height="{h}" loading="lazy" sizes="(max-width: 600px) 100vw, {round(ar * 330)}px">{tag}</figure>')
     return "".join(out)
 
 
