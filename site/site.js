@@ -148,11 +148,12 @@ document.querySelectorAll("[data-ba-show]").forEach(function (show) {
   function check() {
     ticking = false;
     var y = window.scrollY;
-    if (!small && y > spacer.offsetTop + head.offsetHeight) {
+    if (!small && y > spacer.offsetTop + head.offsetHeight + 40) {
       spacer.style.height = head.offsetHeight + "px";
       spacer.classList.add("on"); head.classList.add("is-small"); small = true;
-    } else if (small && y < spacer.offsetTop + 10) {
-      head.classList.remove("is-small"); spacer.classList.remove("on"); small = false;
+    } else if (small && y < spacer.offsetTop + spacer.offsetHeight) {
+      // back to the full header as soon as its place comes into view, so no empty gap shows (Bob, 22 Dec)
+      head.classList.remove("is-small"); spacer.classList.remove("on"); spacer.style.height = "0px"; small = false;
     }
   }
   window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(check); } }, { passive: true });
@@ -194,12 +195,13 @@ function fillCap(capEl, n) {
     function next() {
       if (document.hidden) return;
       i = (i + 1) % list.length;
+      var j = i; // the caption goes with THIS photo, even if it loads late (Bob saw a1 with a2's caption, 22 Dec)
       var img = new Image();
       img.alt = ""; img.width = 1000; img.height = 680; img.decoding = "async";
       img.onload = function () {
         slot.appendChild(img);
         requestAnimationFrame(function () { requestAnimationFrame(function () {
-          img.classList.add("on"); fillCap(capEl, (caps[i] || "").split("|"));
+          img.classList.add("on"); fillCap(capEl, (caps[j] || "").split("|"));
           var old = cur; cur = img;
           setTimeout(function () { old.remove(); }, 1500);
         }); });

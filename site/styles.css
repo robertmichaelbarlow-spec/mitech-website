@@ -1372,3 +1372,39 @@ a:not(.btn):hover{text-decoration-color:var(--violet)}
 @media (max-width:420px){.gt-sec .gt-big .gt span,.gt-sec .gt-groups .gt span{font-size:.95rem;padding:9px 9px 11px}}
 .ba-under{margin:0;padding:10px 14px;background:#1d2227;color:#d9e3e7;font:700 .9rem/1.3 var(--display);letter-spacing:.04em;border-radius:0 0 10px 10px}
 .gt-sec .gt-big .gt-find span small{font-size:1.05rem;color:#c9d6db;margin-top:6px}
+/* Bob 22 Dec 13:22: scrolling back up showed a white gap where the header sits for half a second.
+   The spacer that holds the full header's place while the slim bar is fixed was see-through; make it the header's dark. */
+.mast-spacer.on{background-color:var(--slate);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.022) 0 2px,transparent 2px 5px)}
+
+/* Bob 22 Dec 13:22: tile rollover reacts at once, with a teal light running round the edge, a soft glow and a lift */
+@property --gt-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.gt{isolation:isolate;transform:none;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease}
+.gt::before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;padding:3px;pointer-events:none;opacity:0;transition:opacity .25s ease;
+  background:conic-gradient(from var(--gt-a),rgba(72,184,193,.55) 0deg,rgba(72,184,193,.55) 200deg,#bff6fa 285deg,#48b8c1 330deg,rgba(72,184,193,.55) 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.gt img{transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .2s ease}
+.gt:hover,.gt:focus-visible,.gt-sec .gt:hover,.gt-sec .gt:focus-visible{transform:translateY(-5px);transition-duration:.12s,.12s;
+  box-shadow:0 0 0 1px rgba(72,184,193,.6),0 16px 34px rgba(0,0,0,.45),0 0 26px rgba(72,184,193,.45)}
+.gt:hover::before,.gt:focus-visible::before{opacity:1;transition-duration:.08s;animation:gt-run 1.1s linear infinite}
+.gt:hover img,.gt:focus-visible img{transform:scale(1.03);filter:brightness(1.06)}
+.gt:focus-visible{outline:none}
+@keyframes gt-run{to{--gt-a:360deg}}
+@media (prefers-reduced-motion:reduce){
+  .gt,.gt img,.gt::before{transition:none!important;animation:none!important}
+  .gt:hover,.gt:focus-visible{transform:none}
+  .gt:hover img,.gt:focus-visible img{transform:none}
+  .gt::before{background:#48b8c1}}
+/* Mac bounce past the top or bottom of the page shows the page's own background: make it the dark, not white */
+html{background:var(--slate)}
+/* Hero captions (Bob 22 Dec 13:25): on desktop two small matching boxes that meet in the middle:
+   left photo bottom-right corner, right photo bottom-left corner, same size whatever the name */
+@media (min-width:981px){
+  .hero-photos .hp-slot .hp-cap{width:350px;height:68px;box-sizing:border-box;max-width:none!important;padding:9px 14px 10px;overflow:hidden}
+  .hero-photos .hp-slot .hp-cap .n{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hero-photos .hp-slot:first-child .hp-cap{left:auto!important;right:0!important;border-radius:10px 0 0 0!important}
+  .hero-photos .hp-slot+.hp-slot .hp-cap{left:0!important;right:auto!important;border-radius:0 10px 0 0!important}}
+/* phones: the one hero photo gets its caption in a strip underneath */
+@media (max-width:980px){
+  .hero-photos .hp-slot img{bottom:62px!important;height:calc(100% - 62px)!important}
+  .hero-photos .hp-slot .hp-cap{height:62px;box-sizing:border-box;background:#1d2227!important}}
+.mast-spacer{display:block!important;height:0}
