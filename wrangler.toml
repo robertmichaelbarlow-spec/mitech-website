@@ -31,12 +31,11 @@ name = "LIMIT"
 namespace_id = "2612"
 simple = { limit = 5, period = 60 }
 
-# Email each quote request to Mitech's own inbox (Mitech account only). Needs Cloudflare Email Routing
-# switched on for the sending domain and robert@mitechjoinery.co.uk verified there. Then uncomment this block
-# and the two MAIL lines under [vars]:
-# [[send_email]]
-# name = "MAIL"
-# destination_address = "robert@mitechjoinery.co.uk"
+# Email each quote request to Mitech's own inbox (Mitech account only). Bob onboarded
+# mitechelectricgates.co.uk for Cloudflare Email Sending on 22 Dec (DMARC set to p=none).
+[[send_email]]
+name = "MAIL"
+destination_address = "robert@mitechjoinery.co.uk"
 
 [vars]
 # Google switch. "off": every page is sent with noindex, so the site stays out of Google even on the real
@@ -47,5 +46,5 @@ INDEX = "off"
 GOOGLE_PLACE_ID = "ChIJO4fadabyeUgRs_GmgXhVJEQ"
 # Mitech LTD Facebook page (Woodengatesforsale). Its never-expiring page key is the Worker secret FB_PAGE_TOKEN.
 FB_PAGE_ID = "328548233858317"
-# MAIL_TO = "robert@mitechjoinery.co.uk"
-# MAIL_FROM = "website@mitechelectricgates.co.uk"
+MAIL_TO = "robert@mitechjoinery.co.uk"
+MAIL_FROM = "website@mitechelectricgates.co.uk"
