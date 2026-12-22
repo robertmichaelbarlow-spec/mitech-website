@@ -226,11 +226,6 @@
     "finish": "Aluminium, West Bridgford"
    },
    {
-    "src": "/img/gallery/al-slider-bars.webp",
-    "alt": "Black aluminium sliding gate with open vertical bars",
-    "finish": "Aluminium, open bars"
-   },
-   {
     "src": "/img/gallery/sliding-timber-wide.webp",
     "alt": "Very wide solid boarded timber sliding gate",
     "finish": "Hardwood, solid boarded"
@@ -254,6 +249,11 @@
     "src": "/img/sliding/black-slat.webp",
     "alt": "Black aluminium slatted sliding gate",
     "finish": "Aluminium, slatted"
+   },
+   {
+    "src": "/img/gallery/ac-slider.webp",
+    "alt": "Oiled Iroko arts and crafts sliding gate with quatrefoil cut-outs across a block paved drive in Hertfordshire",
+    "finish": "Iroko, oiled, Hertfordshire"
    }
   ]
  },
@@ -309,11 +309,6 @@
   "group": "Timber gates made in our workshop",
   "gallery_title": "Three finishes",
   "gallery": [
-   {
-    "src": "/img/gallery/sbs-light-oak.webp",
-    "alt": "Light oak Accoya solid boarded serpentine gates with a matching pedestrian gate in Staffordshire",
-    "finish": "Accoya, light oak"
-   },
    {
     "src": "/img/gallery/sbs-light-grey.webp",
     "alt": "Light grey painted Accoya solid boarded serpentine gates at Nether Heage, near Belper",
@@ -541,11 +536,6 @@
     "finish": "Accoya, stained"
    },
    {
-    "src": "/img/gallery/stb-stained-2.webp",
-    "alt": "Stained Accoya straight top solid boarded gates between lit brick pillars",
-    "finish": "Accoya, stained"
-   },
-   {
     "src": "/img/gallery/stb-manual-1.webp",
     "alt": "Stained Accoya straight top gates with black steel posts, ring latch and drop bolts",
     "finish": "Accoya, stained, manual"
@@ -762,14 +752,84 @@
   "gallery_title": "Our arts and crafts gates",
   "gallery": [
    {
-    "src": "/img/gallery/ac-leics.webp",
-    "alt": "Stained Accoya arts and crafts gates with pointed arches and a matching side gate in Leicestershire",
-    "finish": "Accoya, stained, Leicestershire"
+    "src": "/img/gallery/ac-black-1.webp",
+    "alt": "Black painted Accoya arts and crafts gates with arched braces over boarded panels, between brick piers in Mansfield",
+    "finish": "Accoya, painted black, Mansfield"
+   },
+   {
+    "src": "/img/gallery/ac-black-2.webp",
+    "alt": "Close view of black painted arts and crafts gates with strap hinges on a brick pier in Mansfield",
+    "finish": "Accoya, painted black, Mansfield"
+   },
+   {
+    "src": "/img/gallery/ac-workshop.webp",
+    "alt": "A pair of arts and crafts gates, not yet finished, in our Denby workshop",
+    "finish": "Made in our workshop"
+   },
+   {
+    "src": "/img/gallery/ac-denby.webp",
+    "alt": "Oiled Iroko arts and crafts gates between old stone walls in Denby, Derbyshire",
+    "finish": "Iroko, oiled, Denby"
+   },
+   {
+    "src": "/img/gallery/ac-white-braces.webp",
+    "alt": "White painted Accoya arts and crafts gates with braces over spindles, gravel drive",
+    "finish": "Accoya, Painted white"
+   },
+   {
+    "src": "/img/gallery/ac-white-arches.webp",
+    "alt": "White painted Accoya arts and crafts gates with arches and black metal bars in Kent",
+    "finish": "Accoya, painted white, Kent"
+   },
+   {
+    "src": "/img/gallery/ac-white-arches-2.webp",
+    "alt": "Side view of white painted arts and crafts gates with arches and black bars in Kent",
+    "finish": "Accoya, painted white, Kent"
+   },
+   {
+    "src": "/img/gallery/ac-hardwood-front.webp",
+    "alt": "Oiled Iroko arts and crafts gates with arches, spindles and black bars, and a matching side gate, on oak posts in Kent",
+    "finish": "Iroko, oak posts, Kent"
+   },
+   {
+    "src": "/img/gallery/ac-hardwood-side.webp",
+    "alt": "Back view of oiled Iroko arts and crafts gates with a matching side gate, manual latches, on oak posts in Kent",
+    "finish": "Iroko, oak posts, Kent"
+   },
+   {
+    "src": "/img/gallery/ac-white-block.webp",
+    "alt": "White painted Accoya arts and crafts gates on black posts across a block paved drive, manual bolts",
+    "finish": "Accoya, Painted white"
+   },
+   {
+    "src": "/img/gallery/ac-timber.webp",
+    "alt": "Arts and crafts gates in bare timber between oak posts",
+    "finish": "Bare timber"
+   },
+   {
+    "src": "/img/gallery/ac-fretwork-house.webp",
+    "alt": "White arts and crafts gates with a fretwork panel in front of a white rendered house in Leicestershire",
+    "finish": "Accoya, painted white, Leicestershire"
    },
    {
     "src": "/img/gallery/ac-white.webp",
-    "alt": "White painted arts and crafts gates with a fretwork panel, post caps shaped to match the house",
-    "finish": "Accoya, painted"
+    "alt": "White painted arts and crafts gates with a fretwork panel, post caps shaped to match the house in Leicestershire",
+    "finish": "Accoya, painted white, Leicestershire"
+   },
+   {
+    "src": "/img/gallery/ac-fretwork-cap.webp",
+    "alt": "Post cap shaped to copy the gable of the house, on white arts and crafts gates in Leicestershire",
+    "finish": "Accoya, painted white, Leicestershire"
+   },
+   {
+    "src": "/img/gallery/ac-fretwork-slate-front.webp",
+    "alt": "Front view of white painted Accoya arts and crafts gates with geometric fretwork panels",
+    "finish": "Accoya, painted white"
+   },
+   {
+    "src": "/img/gallery/ac-fretwork-slate.webp",
+    "alt": "White painted Accoya arts and crafts gates with a geometric fretwork panel, dark posts and a slate stone wall",
+    "finish": "Accoya, painted white"
    }
   ]
  },
@@ -1015,11 +1075,6 @@
     "finish": "Iroko, oiled"
    },
    {
-    "src": "/img/gallery/garage-iroko-5.webp",
-    "alt": "Two pairs of oiled Iroko side-hung garage doors with black strap hinges",
-    "finish": "Iroko, oiled"
-   },
-   {
     "src": "/img/gallery/garage-iroko-6.webp",
     "alt": "A pair of oiled Iroko side-hung garage doors under a brick arch",
     "finish": "Iroko, oiled"
@@ -1074,11 +1129,6 @@
     "src": "/img/gallery/al-matlock.webp",
     "alt": "Sage green aluminium sliding gate with a matching side gate in Matlock",
     "finish": "Aluminium, sliding, Matlock"
-   },
-   {
-    "src": "/img/gallery/al-sheffield-front.webp",
-    "alt": "Warm grey aluminium solid boarded sliding gate between brick pillars in Sheffield",
-    "finish": "Aluminium, sliding, Sheffield"
    },
    {
     "src": "/img/gallery/al-sheffield-back.webp",
@@ -1158,13 +1208,7 @@
    "electric-sliding-gates"
   ],
   "group": "Aluminium gates, modern gates and fitting",
-  "gallery": [
-   {
-    "src": "/img/gallery/al-wbridgford.webp",
-    "alt": "Anthracite grey aluminium contemporary slatted sliding gate in West Bridgford, Nottingham",
-    "finish": "Aluminium, West Bridgford"
-   }
-  ],
+  "gallery": [],
   "gallery_title": "Near Nottingham"
  },
  {

@@ -356,7 +356,7 @@
    "Stained"
   ],
   "/img/gallery/ac-white.webp": [
-   "Arts and Crafts",
+   "Leicestershire Arts and Crafts Fretwork Gates",
    "Accoya",
    "Painted white"
   ],
@@ -467,29 +467,29 @@
    "Anthracite"
   ],
   "/img/types/electric-gates.webp": [
-   "Spindle Top",
+   "Staffordshire Solid Boarded Serpentine Gates",
    "Accoya",
-   "Painted green"
+   "Light oak"
   ],
   "/img/types/wooden-electric-gates.webp": [
-   "Open Spindle Swan Neck",
+   "Classic Pathway",
    "Accoya",
-   "Painted white"
+   "Painted cream"
   ],
   "/img/types/hardwood-automatic-gates.webp": [
-   "Classic Pathway",
+   "Morley Classic Pathway",
    "Iroko",
    "Oiled"
   ],
   "/img/types/electric-sliding-gates.webp": [
-   "Classic Pathway Slider",
-   "Accoya",
-   "Painted cream"
+   "Open Bar Slider",
+   "Aluminium",
+   "Black"
   ],
   "/img/types/solid-boarded-serpentine-gates.webp": [
-   "Derbyshire Solid Boarded Serpentine",
+   "Staffordshire Solid Boarded Serpentine Gates",
    "Accoya",
-   "Stained"
+   "Light oak"
   ],
   "/img/types/pathway-style-gates.webp": [
    "Morley Classic Pathway",
@@ -517,9 +517,9 @@
    "Stained"
   ],
   "/img/types/aluminium-gates.webp": [
-   "Matlock Solid Boarded Slider",
+   "Sheffield Solid Boarded Slider",
    "Aluminium",
-   "Sage green"
+   "Warm grey"
   ],
   "/img/types/aluminium-gates-nottingham.webp": [
    "West Bridgford Contemporary Slatted Slider",
@@ -527,17 +527,17 @@
    "Anthracite grey"
   ],
   "/img/types/contemporary-gates.webp": [
-   "Arts and Crafts",
-   "Accoya",
-   "Painted white"
+   "Open Bar Slider",
+   "Aluminium",
+   "Black"
   ],
   "/img/types/hardwood-gates.webp": [
-   "Spindle Top",
+   "Five Bar",
    "Iroko",
    "Oiled"
   ],
   "/img/types/iroko-gates.webp": [
-   "Solid Boarded Serpentine",
+   "Straight Top Solid Boarded",
    "Iroko",
    "Oiled"
   ],
@@ -547,9 +547,9 @@
    "Painted"
   ],
   "/img/types/accoya-gates.webp": [
-   "Raised Panel",
+   "Derbyshire Solid Boarded Serpentine",
    "Accoya",
-   "Painted black"
+   "Stained"
   ],
   "/img/types/wooden-garage-doors.webp": [
    "Garage Doors",
@@ -607,7 +607,7 @@
    "Oiled"
   ],
   "/img/types/arts-craft-style.webp": [
-   "Arts and Crafts",
+   "Leicestershire Arts and Crafts Fretwork Gates",
    "Accoya",
    "Painted white"
   ],
@@ -685,6 +685,84 @@
    "Staffordshire Solid Boarded Serpentine Gates",
    "Accoya",
    "Light oak"
+  ],
+  "/img/gallery/ac-black-1.webp": [
+   "Mansfield Arts and Crafts Gates",
+   "Accoya",
+   "Painted black"
+  ],
+  "/img/gallery/ac-black-2.webp": [
+   "Mansfield Arts and Crafts Gates",
+   "Accoya",
+   "Painted black"
+  ],
+  "/img/gallery/ac-workshop.webp": [
+   "Arts and Crafts",
+   "Made in our workshop"
+  ],
+  "/img/gallery/ac-white-braces.webp": [
+   "Arts and Crafts",
+   "Accoya",
+   "Painted white"
+  ],
+  "/img/gallery/ac-white-arches.webp": [
+   "Kent Arts and Crafts Gates",
+   "Accoya",
+   "Painted white"
+  ],
+  "/img/gallery/ac-white-arches-2.webp": [
+   "Kent Arts and Crafts Gates",
+   "Accoya",
+   "Painted white"
+  ],
+  "/img/gallery/ac-hardwood-side.webp": [
+   "Kent Arts and Crafts Pair with Side Gate",
+   "Iroko",
+   "Oak posts"
+  ],
+  "/img/gallery/ac-white-block.webp": [
+   "Arts and Crafts",
+   "Accoya",
+   "Painted white"
+  ],
+  "/img/gallery/ac-timber.webp": [
+   "Arts and Crafts",
+   "Bare timber"
+  ],
+  "/img/gallery/ac-fretwork-house.webp": [
+   "Leicestershire Arts and Crafts Fretwork Gates",
+   "Accoya",
+   "Painted white"
+  ],
+  "/img/gallery/ac-fretwork-cap.webp": [
+   "Leicestershire Arts and Crafts Fretwork Gates",
+   "Accoya",
+   "Painted white"
+  ],
+  "/img/gallery/ac-slider.webp": [
+   "Hertfordshire Arts and Crafts Slider",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/gallery/ac-denby.webp": [
+   "Denby Arts and Crafts Gates",
+   "Iroko",
+   "Oiled"
+  ],
+  "/img/gallery/ac-hardwood-front.webp": [
+   "Kent Arts and Crafts Pair with Side Gate",
+   "Iroko",
+   "Oak posts"
+  ],
+  "/img/gallery/ac-fretwork-slate.webp": [
+   "Arts and Crafts Fretwork Gates",
+   "Accoya",
+   "Painted white"
+  ],
+  "/img/gallery/ac-fretwork-slate-front.webp": [
+   "Arts and Crafts Fretwork Gates",
+   "Accoya",
+   "Painted white"
   ]
  }
 }
