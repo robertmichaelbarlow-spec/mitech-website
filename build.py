@@ -442,6 +442,9 @@ def layout(meta, body, route):
     px = S.get("meta_pixel", "")  # Meta pixel (Bob, 22 Dec 2026): loads only after the visitor accepts cookies
     if px:
         analytics_meta += f'<meta name="fb-pixel" content="{esc(px)}">'
+    fbv = S.get("facebook_domain_verification", "")  # Meta domain check (Bob, 22 Dec 2026): plain tag in the head, home page
+    if fbv and route == "/":
+        analytics_meta += f'<meta name="facebook-domain-verification" content="{esc(fbv)}">'
     year = datetime.date.today().year
     areas = ", ".join(S["areas"][:-1]) + " and " + S["areas"][-1]
     return no_exits(meta, f"""<!DOCTYPE html>
