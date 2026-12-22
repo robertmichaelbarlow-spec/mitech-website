@@ -438,6 +438,7 @@ document.querySelectorAll("[data-tabs]").forEach(function (box) {
   }
   function showTip(opt) {
     var tip = opt.tip;
+    if (/^\[TIP TO COME\]/.test(tip || "")) tip = ""; // Bob's tip not written yet: show nothing rather than a placeholder
     tipEl.hidden = !tip; tipEl.className = "quiz-tip" + (/^\[TIP TO COME\]/.test(tip) ? " is-placeholder" : "");
     tipEl.innerHTML = ""; if (tip) { tipEl.appendChild(el("b", "", "Bob's tip")); tipEl.appendChild(el("p", "", tip)); }
     if (opt.note && tip) tipEl.appendChild(el("p", "quiz-note", opt.note));
@@ -506,6 +507,7 @@ document.querySelectorAll("[data-tabs]").forEach(function (box) {
           if (!r.ok) throw new Error(r.status);
           var who = v("name"); f.innerHTML = ""; f.appendChild(el("p", "quiz-thanks", "Thanks, " + who + ". Your gate is with Robert. He'll ring you soon."));
           if (window.posthog) window.posthog.capture("quote_sent", { from: "gate planner" });
+          if (window.fbq) window.fbq("track", "Lead"); // only when the visitor accepted cookies
         })
         .catch(function () { msg.textContent = "That didn't send. Please try again, or ring Robert on 01773 570577."; btn.disabled = false; btn.textContent = "Send my gate to Robert"; });
     });
