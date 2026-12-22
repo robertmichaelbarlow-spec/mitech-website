@@ -1615,3 +1615,7 @@ main:has(> .sec > .two-col) > .sec:has(> .two-col){background:transparent}
 .story-by{font-weight:700;color:var(--teal-ink,#15838b);margin:0 0 6px}
 .story{margin:0 0 22px;padding:4px 0 4px 18px;border-left:3px solid #48b8c1;font-size:1.06rem}
 .story p{margin:0 0 12px}
+.kelham{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center;margin:0 0 22px}
+.kelham .story{margin:0}
+@media (max-width:640px){.kelham{grid-template-columns:1fr}.kelham .lp-short{max-width:220px}}
+@media (max-width:640px){.kelham .lp-short{order:2}}
