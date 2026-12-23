@@ -5,11 +5,11 @@ compatibility_date = "2026-12-01"
 workers_dev = true          # preview: https://mitech-electric-gates.mitech.workers.dev (kept out of Google)
 preview_urls = false
 
-# Live address. Left off until Bob says go: mitechelectricgates.co.uk must first be moved onto Cloudflare.
-# routes = [
-#   { pattern = "mitechelectricgates.co.uk", custom_domain = true },
-#   { pattern = "www.mitechelectricgates.co.uk", custom_domain = true },
-# ]
+# Live address. Bob's go: 23 Dec 2026, 11:01. Still noindex everywhere while INDEX = "off".
+routes = [
+  { pattern = "mitechelectricgates.co.uk", custom_domain = true },
+  { pattern = "www.mitechelectricgates.co.uk", custom_domain = true },
+]
 
 
 # Quote requests and their photos. Create once: npx wrangler d1 create mitech-gates-site
