@@ -79,6 +79,13 @@
       { send_instantly: true, transport: "sendBeacon" });
   }, true);
 
+  // Quote button taps on the adverts page, as "Quote button tapped" in PostHog. Sent quotes are counted apart, as "quote_sent".
+  document.addEventListener("click", function (ev) {
+    if (!window.posthog || !window.posthog.__loaded) return;
+    var a = ev.target.closest && ev.target.closest('a[href="#lp-quote"]'); if (!a) return;
+    window.posthog.capture("Quote button tapped", { place: a.closest(".lp-hero") ? "first screen" : "further down", page: location.pathname });
+  }, true);
+
   // Where this visit started (first page, and the site that sent them), kept for this tab only, so a quote
   // request can say whether it came from Google, a map, an AI tool or an advert. No cookie, nothing shared.
   var first = { landing: location.pathname + location.search, ref: "" };

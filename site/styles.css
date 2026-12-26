@@ -1632,6 +1632,11 @@ main:has(> .sec > .two-col) > .sec:has(> .two-col){background:transparent}
 /* DRAFT for Bob, 27 Dec 2026, not live: adverts page, first phone screen */
 .lp-hero-v2 .lp-hero-in{grid-template-columns:1.05fr .95fr;grid-template-areas:"text photo" "cta photo"}
 .lp-hero-v2 .lp-hero-text{grid-area:text;align-self:end}.lp-hero-v2 .lp-hero-photo{grid-area:photo}.lp-hero-v2 .lp-cta{grid-area:cta;align-self:start}
+body.lp .consent{position:fixed;left:0;right:0;bottom:0;z-index:50;border:0;border-top:2px solid #48b8c1;font-size:.8rem;line-height:1.35;padding:8px 12px;gap:6px;box-shadow:0 -6px 20px rgba(0,0,0,.3)}
+body.lp .consent .count-note{position:static;max-width:none;box-shadow:none;background:none;padding:0;font-size:.74rem;line-height:1.35;color:#cfd8dc;text-align:center}
+body.lp .consent .count-note p{display:inline;margin:0 6px 0 0}
+body.lp .consent .count-note [data-close]{display:none}
+body.lp .consent .count-note .link-btn{margin:0;font-size:inherit}
 @media (max-width:900px){
   body.lp .topbar{display:none}
   body.lp .masthead .phone-btn{display:none}
@@ -1644,10 +1649,15 @@ main:has(> .sec > .two-col) > .sec:has(> .two-col){background:transparent}
   .lp-hero-v2 .lp-cta .btn{padding:13px 8px;font-size:1rem;text-align:center;justify-content:center}
   .lp-hero-v2 .lp-cta .btn-line{grid-column:1/-1;padding:9px 8px}
   .lp-hero-photo{order:0}
-  body.lp .consent{position:fixed;left:0;right:0;bottom:0;z-index:50;border:0;border-top:2px solid #48b8c1;font-size:.8rem;line-height:1.35;padding:8px 12px;gap:6px;box-shadow:0 -6px 20px rgba(0,0,0,.3)}
-  body.lp .consent .count-note{position:static;max-width:none;box-shadow:none;background:none;padding:0;font-size:.74rem;line-height:1.35;color:#cfd8dc;text-align:center}
-  body.lp .consent .count-note p{display:inline;margin:0 6px 0 0}
-  body.lp .consent .count-note [data-close]{display:none}
-  body.lp .consent .count-note .link-btn{margin:0;font-size:inherit}
   body.lp .consent:not([hidden]) ~ .wa-float{display:none}
+  body.lp .consent .btn{padding:5px 14px}
+}
+@media (max-width:900px) and (max-height:660px){ /* small phones: trim the photo so all three buttons clear the bar */
+  .lp-hero-v2 .lp-hero-photo img{height:min(29vh,56vw);object-fit:cover;object-position:50% 75%}
+}
+@media (max-width:900px) and (max-height:580px){.lp-hero-v2 .lp-hero-photo img{height:24vh}}
+@media (max-width:340px){.lp-hero-v2 .lp-sub{font-size:.76rem}.lp-hero-v2 .lp-cta .btn{font-size:.88rem;padding:11px 4px}}
+@media (min-width:901px){ /* tablets on their side and computers: buttons on the first screen */
+  .lp-hero-v2{padding:28px 0}.lp-hero-v2 .lp-hero-photo img{max-height:56vh;object-fit:cover}
+  body.lp .consent:not([hidden]) ~ .wa-float{bottom:90px}
 }
