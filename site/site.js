@@ -57,6 +57,18 @@
       { send_instantly: true, transport: "sendBeacon" }); // sent at once, as the tap may open another page
   }, true);
 
+  // Social taps (Bob, 26 Dec 2026: "Socials on the website"). Counts taps through to Mitech's own YouTube,
+  // Instagram, Facebook and TikTok, as "Social tapped" in PostHog. WhatsApp, phone and review links are not counted.
+  document.addEventListener("click", function (ev) {
+    if (!window.posthog || !window.posthog.__loaded) return;
+    var a = ev.target.closest && ev.target.closest("a[href]"); if (!a) return;
+    var icon = Array.prototype.filter.call(document.querySelectorAll(".foot-soc-a"), function (x) { return x.href === a.href; })[0];
+    if (!icon) return;
+    var place = a.closest(".topbar") ? "top of page" : a.closest(".foot") ? "bottom of page" : a.closest(".follow") ? "Follow us, by the videos" : "link in the text";
+    window.posthog.capture("Social tapped", { social: (icon.getAttribute("aria-label") || icon.href).replace("Mitech on ", ""), place: place, page: location.pathname },
+      { send_instantly: true, transport: "sendBeacon" }); // sent at once, as the tap leaves the site
+  }, true);
+
   // Where this visit started (first page, and the site that sent them), kept for this tab only, so a quote
   // request can say whether it came from Google, a map, an AI tool or an advert. No cookie, nothing shared.
   var first = { landing: location.pathname + location.search, ref: "" };
