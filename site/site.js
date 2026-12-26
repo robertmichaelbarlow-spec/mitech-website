@@ -8,7 +8,8 @@
     btn.textContent = open ? "Close" : "Menu";
   });
 
-  // Visit counting. Only runs when a PostHog key is set in site.json. Memory only: no cookies, no storage.
+  // Visit counting. Only runs when a PostHog key is set in site.json. No cookies: a random id is kept for this tab
+  // only (sessionStorage), so someone who opens three pages counts as one visit, not three.
   var keyMeta = document.querySelector('meta[name="ph-key"]');
   var OPT = "mitech-no-count", SEEN = "mitech-count-note-seen";
   var optedOut = false; try { optedOut = localStorage.getItem(OPT) === "1"; } catch (e) {}
@@ -17,7 +18,7 @@
     s.src = "https://eu-assets.i.posthog.com/static/array.js"; s.async = true;
     s.onload = function () {
       if (!window.posthog) return;
-      window.posthog.init(keyMeta.content, { api_host: "https://eu.i.posthog.com", persistence: "memory",
+      window.posthog.init(keyMeta.content, { api_host: "https://eu.i.posthog.com", persistence: "sessionStorage",
         autocapture: false, capture_pageview: true, disable_session_recording: true });
     };
     document.head.appendChild(s);
