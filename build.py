@@ -522,7 +522,7 @@ def layout(meta, body, route):
   </div>
 </footer>
 <div class="count-note" id="count-note" hidden>
-  <p>We count visits to this site so we can improve it. No cookies, nothing that names you.</p>
+  <p>We count visits and picture taps so we can improve this site. No cookies, nothing that names you.</p>
   <button type="button" class="link-btn" data-optout>Don't count me</button>
   <button type="button" class="link-btn" data-close>OK</button>
 </div>

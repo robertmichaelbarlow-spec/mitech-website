@@ -34,6 +34,29 @@
     }
   }
 
+  // Picture taps (Bob, 26 Dec 2026: "Picture taps"). Counts which picture was tapped and on which page, as
+  // "Picture tapped" in PostHog. Buttons and links are not counted, unless the picture itself is the link.
+  document.addEventListener("click", function (ev) {
+    if (!window.posthog || !window.posthog.__loaded) return; // counter off, not loaded yet, or "Don't count me"
+    var t = ev.target; if (!t.closest || !t.closest("main") || t.closest(".brands")) return;
+    var tile = t.closest(".gt,.vs-item,.fb-flip,.ba"), pic = null;
+    if (ev.clientX || ev.clientY) pic = document.elementsFromPoint(ev.clientX, ev.clientY).filter(function (x) { return x.tagName === "IMG" && x.closest("main"); })[0];
+    if (tile && !(pic && tile.contains(pic))) pic = tile.querySelector("img"); // the words on a picture tile, or the keyboard
+    if (!pic) return;
+    var press = t.closest("a,button,input,select,textarea,label,summary");
+    if (press && !press.contains(pic) && !press.classList.contains("ba-range")) return; // a button lying over a picture
+    var words = function (el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; };
+    var ba = pic.closest(".ba-item"), film = pic.closest(".vs-item"), slot = pic.closest(".hp-slot"), fig = pic.closest(".quiz-photo"), name;
+    var chips = function (box) { return box ? Array.prototype.map.call(box.querySelectorAll(".n,.chips span"), words).join(", ") : ""; };
+    if (ba) name = "Before and after: " + words(ba.querySelector("h3"));
+    else if (film) name = "Video: " + words(film.querySelector(".vs-title"));
+    else if (slot) name = chips(slot.querySelector(".hp-cap"));
+    else if (fig) name = chips(fig.querySelector(".capb"));
+    var file = (pic.getAttribute("src") || "").split("?")[0];
+    window.posthog.capture("Picture tapped", { picture: name || pic.alt || file, picture_file: file, page: location.pathname },
+      { send_instantly: true, transport: "sendBeacon" }); // sent at once, as the tap may open another page
+  }, true);
+
   // Where this visit started (first page, and the site that sent them), kept for this tab only, so a quote
   // request can say whether it came from Google, a map, an AI tool or an advert. No cookie, nothing shared.
   var first = { landing: location.pathname + location.search, ref: "" };
