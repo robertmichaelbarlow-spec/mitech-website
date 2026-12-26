@@ -58,7 +58,7 @@
   }, true);
 
   // Social taps (Bob, 26 Dec 2026: "Socials on the website"). Counts taps through to Mitech's own YouTube,
-  // Instagram, Facebook and TikTok, as "Social tapped" in PostHog. WhatsApp, phone and review links are not counted.
+  // Instagram, Facebook and TikTok, as "Social tapped" in PostHog. Review links are not counted.
   document.addEventListener("click", function (ev) {
     if (!window.posthog || !window.posthog.__loaded) return;
     var a = ev.target.closest && ev.target.closest("a[href]"); if (!a) return;
@@ -67,6 +67,16 @@
     var place = a.closest(".topbar") ? "top of page" : a.closest(".foot") ? "bottom of page" : a.closest(".follow") ? "Follow us, by the videos" : "link in the text";
     window.posthog.capture("Social tapped", { social: (icon.getAttribute("aria-label") || icon.href).replace("Mitech on ", ""), place: place, page: location.pathname },
       { send_instantly: true, transport: "sendBeacon" }); // sent at once, as the tap leaves the site
+  }, true);
+
+  // WhatsApp and phone taps (Bob, 26 Dec 2026: "Make it so"), as "Contact tapped" in PostHog. Counts the tap only:
+  // it can't tell whether they went on to ring or send a message.
+  document.addEventListener("click", function (ev) {
+    if (!window.posthog || !window.posthog.__loaded) return;
+    var a = ev.target.closest && ev.target.closest('a[href^="tel:"],a[href*="//wa.me/"]'); if (!a) return;
+    var place = a.closest(".wa-float") ? "floating button" : a.closest(".topbar,.masthead") ? "top of page" : a.closest(".foot") ? "bottom of page" : "in the page";
+    window.posthog.capture("Contact tapped", { way: /^tel:/.test(a.getAttribute("href")) ? "Phone" : "WhatsApp", place: place, page: location.pathname },
+      { send_instantly: true, transport: "sendBeacon" });
   }, true);
 
   // Where this visit started (first page, and the site that sent them), kept for this tab only, so a quote
