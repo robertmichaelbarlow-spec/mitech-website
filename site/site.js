@@ -106,7 +106,11 @@
   if (pxMeta) {
     var box = document.getElementById("consent"), choice = null;
     try { choice = localStorage.getItem(CONSENT); } catch (e) {}
-    if (choice === "yes") pixelOn(); else if (choice !== "no" && box) box.hidden = false;
+    if (choice === "yes") pixelOn(); else if (choice !== "no" && box) {
+      box.hidden = false;
+      var cn = document.getElementById("count-note");
+      if (cn && !cn.hidden && document.body.classList.contains("lp")) box.appendChild(cn); // adverts page: one bar, not two boxes
+    }
     document.addEventListener("click", function (ev) {
       var t = ev.target.closest ? ev.target.closest("[data-consent],[data-consent-open]") : null;
       if (!t) return;
@@ -243,6 +247,8 @@ document.querySelectorAll("[data-ba-show]").forEach(function (show) {
   measure();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   window.addEventListener("load", measure);
+  // the cookie strip going away moves the page up, so put the header back over its space at once
+  document.addEventListener("click", function (ev) { if (ev.target.closest && ev.target.closest("[data-consent],[data-consent-open]")) requestAnimationFrame(place); });
 })();
 
 // Option B photo label (Bob, 22 Dec 2026): name, then wood and finish as pills
