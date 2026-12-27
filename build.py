@@ -441,6 +441,8 @@ def layout(meta, body, route):
     # {{GAL:/img/a.webp,/img/b.webp}} = a job gallery of those photos, labelled from names.json (landing pages)
     body = re.sub(r"\{\{GAL:([^}]+)\}\}", lambda m: '<div class="gal">' + gal_items(
         [{"src": x.strip(), "alt": " · ".join(NAMES.get(x.strip(), ["Mitech gate"]))} for x in m.group(1).split(",")]) + "</div>", body)
+    if "data-yt=" in body and 'class="vs-box"' not in body:  # any page with a video gets the pop-up player, or the link opens YouTube
+        body += '\n<dialog class="vs-box" aria-label="Video"><button class="vs-close" type="button" aria-label="Close video">&times;</button><div class="vs-frame"></div></dialog>'
     body = add_kickers(body)
     schema = [BUSINESS] + meta.get("schema", [])
     faqs = re.findall(r"<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>", body, re.S)
