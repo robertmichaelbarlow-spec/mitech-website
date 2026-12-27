@@ -251,14 +251,15 @@ def quiz_block():
 
 
 def before_after():
-    def head(x):  # optional punchy heading above a pair (intro_html is our own trusted text)
-        return f'''<div class="ba-head"><h3>{esc(x["title"])}</h3><p>{x.get("intro_html", "")}</p></div>''' if x.get("title") else ""
+    def words(x):  # the job's name plate, fixed to the bottom of its photo (intro_html is our own trusted text)
+        tag = "<small>" + "".join(f"<span>{esc(t.strip())}</span>" for t in x["tag"].split("·")) + "</small>" if x.get("tag") else ""
+        return f'''<div class="ba-plate"><h3>{esc(x["title"])}</h3><p>{x.get("intro_html", "")}</p>{tag}</div>''' if x.get("title") else ""
     # Each entry in site.json "before_after" is one slide. To add a pair: put two 1024x576 webp
     # photos (same framing) in site/img/ba/, add an entry, build, upload media, deploy.
     items = [x for x in S.get("before_after", []) if not x.get("placeholder")]
     n = len(items)
     def slide(i, x):
-        return f'''<figure class="ba-item ba-slide" role="group" aria-roledescription="slide" aria-label="{i + 1} of {n}">{head(x)}<div class="ba" data-ba><img class="ba-before" src="{x["before"]}" alt="{esc(x.get("title", ""))}: {esc(x.get("before_label", "Before"))}" width="1024" height="576" loading="lazy"><img class="ba-after" src="{x["after"]}" alt="{esc(x.get("title", ""))}: {esc(x.get("after_label", "After"))}" width="1024" height="576" loading="lazy"><span class="ba-tag ba-tag-b">{esc(x.get("before_label", "Before"))}</span><span class="ba-tag ba-tag-a">{esc(x.get("after_label", "After"))}</span><span class="ba-line" aria-hidden="true"><span class="ba-knob"></span></span><input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Slide between before and after"></div>{f'<p class="ba-under">{esc(x["tag"])}</p>' if x.get("tag") else ""}{f'<figcaption>{esc(x["caption"])}</figcaption>' if x.get("caption") else ""}</figure>'''
+        return f'''<figure class="ba-item ba-slide" role="group" aria-roledescription="slide" aria-label="{i + 1} of {n}"><div class="ba" data-ba><img class="ba-before" src="{x["before"]}" alt="{esc(x.get("title", ""))}: {esc(x.get("before_label", "Before"))}" width="1024" height="576" loading="lazy"><img class="ba-after" src="{x["after"]}" alt="{esc(x.get("title", ""))}: {esc(x.get("after_label", "After"))}" width="1024" height="576" loading="lazy"><span class="ba-tag ba-tag-b">{esc(x.get("before_label", "Before"))}</span><span class="ba-tag ba-tag-a">{esc(x.get("after_label", "After"))}</span><span class="ba-line" aria-hidden="true"><span class="ba-knob"></span></span><input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Slide between before and after"></div>{words(x)}{f'<figcaption>{esc(x["caption"])}</figcaption>' if x.get("caption") else ""}</figure>'''
     slides = "".join(slide(i, x) for i, x in enumerate(items))
     nav = ""
     if n > 1:

@@ -1670,3 +1670,14 @@ body.lp .consent .count-note .link-btn{margin:0;font-size:inherit}
 }
 /* A wide (16:9) YouTube video on a hand-written gate page */
 .lp-short.lp-wide{aspect-ratio:16/9;max-width:none;margin:0 0 24px}
+
+/* Before and after: each job's name and story sit on a plate fixed to the bottom of its photo (Bob, 27 Dec 2026) */
+.ba-sec .ba{border-radius:10px 10px 0 0;box-shadow:none}
+@media (min-width:701px){.ba-sec .ba-arrow{top:44%}}
+.ba-sec .ba-item{justify-content:flex-start}
+.ba-plate{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px 20px;padding:20px 24px;background:#1d2227;border-radius:0 0 10px 10px;flex:1}
+.ba-plate h3{margin:0;font:900 1.65rem/1.1 var(--display);letter-spacing:-.02em;color:#fff}
+.ba-plate small{font:800 1.25rem/1.35 var(--display);letter-spacing:-.01em;color:var(--teal);text-align:right}
+.ba-plate small span{display:block}
+.ba-plate p{margin:0;max-width:378px;padding:4px 20px;border:solid rgba(255,255,255,.18);border-width:0 1px;text-align:center;font-size:1.02rem;line-height:1.5;color:#d9e3e7;text-wrap:balance}
+@media (max-width:700px){.ba-plate{grid-template-columns:1fr;padding:16px 16px 18px;align-content:start}.ba-plate h3{font-size:1.4rem;max-width:none}.ba-plate p{max-width:none;padding:0;border:0;text-align:left;font-size:1rem}.ba-plate p{order:2}.ba-plate small{order:1;padding:0;border:0;text-align:left;font-size:1.05rem}.ba-plate small span{display:inline}.ba-plate small span+span::before{content:" \00b7  "}}
