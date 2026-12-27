@@ -1,3 +1,26 @@
+diff --git a/build.py b/build.py
+index ebed333..2d74e05 100644
+--- a/build.py
++++ b/build.py
+@@ -251,14 +251,15 @@ def quiz_block():
+ 
+ 
+ def before_after():
+-    def head(x):  # optional punchy heading above a pair (intro_html is our own trusted text)
+-        return f'''<div class="ba-head"><h3>{esc(x["title"])}</h3><p>{x.get("intro_html", "")}</p></div>''' if x.get("title") else ""
++    def words(x):  # the job's name plate, fixed to the bottom of its photo (intro_html is our own trusted text)
++        tag = f'<small>{esc(x["tag"])}</small>' if x.get("tag") else ""
++        return f'''<div class="ba-plate"><h3>{esc(x["title"])}{tag}</h3><p>{x.get("intro_html", "")}</p></div>''' if x.get("title") else ""
+     # Each entry in site.json "before_after" is one slide. To add a pair: put two 1024x576 webp
+     # photos (same framing) in site/img/ba/, add an entry, build, upload media, deploy.
+     items = [x for x in S.get("before_after", []) if not x.get("placeholder")]
+     n = len(items)
+     def slide(i, x):
+-        return f'''<figure class="ba-item ba-slide" role="group" aria-roledescription="slide" aria-label="{i + 1} of {n}">{head(x)}<div class="ba" data-ba><img class="ba-before" src="{x["before"]}" alt="{esc(x.get("title", ""))}: {esc(x.get("before_label", "Before"))}" width="1024" height="576" loading="lazy"><img class="ba-after" src="{x["after"]}" alt="{esc(x.get("title", ""))}: {esc(x.get("after_label", "After"))}" width="1024" height="576" loading="lazy"><span class="ba-tag ba-tag-b">{esc(x.get("before_label", "Before"))}</span><span class="ba-tag ba-tag-a">{esc(x.get("after_label", "After"))}</span><span class="ba-line" aria-hidden="true"><span class="ba-knob"></span></span><input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Slide between before and after"></div>{f'<p class="ba-under">{esc(x["tag"])}</p>' if x.get("tag") else ""}{f'<figcaption>{esc(x["caption"])}</figcaption>' if x.get("caption") else ""}</figure>'''
++        return f'''<figure class="ba-item ba-slide" role="group" aria-roledescription="slide" aria-label="{i + 1} of {n}"><div class="ba" data-ba><img class="ba-before" src="{x["before"]}" alt="{esc(x.get("title", ""))}: {esc(x.get("before_label", "Before"))}" width="1024" height="576" loading="lazy"><img class="ba-after" src="{x["after"]}" alt="{esc(x.get("title", ""))}: {esc(x.get("after_label", "After"))}" width="1024" height="576" loading="lazy"><span class="ba-tag ba-tag-b">{esc(x.get("before_label", "Before"))}</span><span class="ba-tag ba-tag-a">{esc(x.get("after_label", "After"))}</span><span class="ba-line" aria-hidden="true"><span class="ba-knob"></span></span><input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Slide between before and after"></div>{words(x)}{f'<figcaption>{esc(x["caption"])}</figcaption>' if x.get("caption") else ""}</figure>'''
+     slides = "".join(slide(i, x) for i, x in enumerate(items))
+     nav = ""
+     if n > 1:
 diff --git a/site/pages/electric-gates.html b/site/pages/electric-gates.html
 index 9acb8a0..4c29ec2 100644
 --- a/site/pages/electric-gates.html
@@ -79,10 +102,10 @@ index dca59f3..3734a15 100644
        <p>That is why UK law treats an electric gate as machinery. Under the <a href="https://www.legislation.gov.uk/uksi/2008/1597/contents" rel="noopener">Supply of Machinery (Safety) Regulations 2008</a>, the UK law behind the Machinery Directive, whoever automates a gate must make it safe and hand over a Declaration of Conformity. As members of the <b>DHF</b> (Door &amp; Hardware Federation), we follow its guidance and the British Standards for powered gates, such as <b>BS EN 12453</b>.</p>
        <p class="safety-money">This is where part of your hard-earned money goes: safe hinge design, the right safety devices and the paperwork, so the gate is safe for your family, your visitors and your pets.</p>
 diff --git a/site/styles.css b/site/styles.css
-index db24bc4..85cc4cf 100644
+index db24bc4..f554a16 100644
 --- a/site/styles.css
 +++ b/site/styles.css
-@@ -1670,3 +1670,39 @@ body.lp .consent .count-note .link-btn{margin:0;font-size:inherit}
+@@ -1670,3 +1670,46 @@ body.lp .consent .count-note .link-btn{margin:0;font-size:inherit}
  }
  /* A wide (16:9) YouTube video on a hand-written gate page */
  .lp-short.lp-wide{aspect-ratio:16/9;max-width:none;margin:0 0 24px}
@@ -120,5 +143,12 @@ index db24bc4..85cc4cf 100644
 +@media (max-width:900px){.cta-bob .wrap{grid-template-columns:1fr;justify-items:center;text-align:center}.fq .fq-acts a{flex:1 1 100%;justify-content:center}}
 +@media (prefers-reduced-motion:reduce){.tel-pill{transition:none}}
 +
-+/* Before and after: one loud heading only. Job titles smaller and plain (Bob, 27 Dec 2026) */
-+.ba-head h3{font:700 1.3rem/1.25 var(--body);letter-spacing:0;color:#fff;text-shadow:none;margin:0 0 4px}
++/* Before and after: each job's name and story sit on a plate fixed to the bottom of its photo (Bob, 27 Dec 2026) */
++.ba-sec .ba{border-radius:10px 10px 0 0;box-shadow:none}
++@media (min-width:701px){.ba-sec .ba-arrow{top:44%}}
++.ba-sec .ba-item{justify-content:flex-start}
++.ba-plate{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px 28px;padding:20px 24px;background:#1d2227;border-radius:0 0 10px 10px;flex:1}
++.ba-plate h3{margin:0;font:900 1.7rem/1.1 var(--display);letter-spacing:-.02em;color:#fff;max-width:11em}
++.ba-plate small{display:block;margin-top:7px;font:600 .92rem/1.2 var(--body);letter-spacing:0;color:var(--teal)}
++.ba-plate p{margin:0;padding-left:28px;border-left:1px solid rgba(255,255,255,.18);font-size:1.08rem;line-height:1.5;color:#d9e3e7;text-wrap:balance}
++@media (max-width:700px){.ba-plate{grid-template-columns:1fr;padding:16px 16px 18px;align-content:start}.ba-plate h3{font-size:1.4rem;max-width:none}.ba-plate p{padding:0;border:0;font-size:1rem}}
