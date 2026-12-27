@@ -1629,7 +1629,7 @@ main:has(> .sec > .two-col) > .sec:has(> .two-col){background:transparent}
 .quiz-tip{animation-duration:.3s}
 @media (prefers-reduced-motion:reduce){.quiz-card{transition:none}.quiz-draw .qp-new,.quiz-draw .qp-new .k,.quiz-draw .qp-new .f,.quiz-tip{animation:none}.quiz-draw .qp-new .f{opacity:1}.quiz-draw .qp-new .k{stroke-dashoffset:0}}
 
-/* DRAFT for Bob, 27 Dec 2026, not live: adverts page, first phone screen */
+/* Adverts page, first phone screen (Bob, 27 Dec 2026) */
 .lp-hero-v2 .lp-hero-in{grid-template-columns:1.05fr .95fr;grid-template-areas:"text photo" "cta photo"}
 .lp-hero-v2 .lp-hero-text{grid-area:text;align-self:end}.lp-hero-v2 .lp-hero-photo{grid-area:photo}.lp-hero-v2 .lp-cta{grid-area:cta;align-self:start}
 body.lp .consent{position:fixed;left:0;right:0;bottom:0;z-index:50;border:0;border-top:2px solid #48b8c1;font-size:.8rem;line-height:1.35;padding:8px 12px;gap:6px;box-shadow:0 -6px 20px rgba(0,0,0,.3)}
