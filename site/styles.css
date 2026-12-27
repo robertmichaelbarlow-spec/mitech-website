@@ -1668,3 +1668,5 @@ body.lp .consent .count-note .link-btn{margin:0;font-size:inherit}
   .lp-hero-v2{padding:28px 0}.lp-hero-v2 .lp-hero-photo img{max-height:56vh;object-fit:cover}
   body.lp .consent:not([hidden]) ~ .wa-float{bottom:90px}
 }
+/* A wide (16:9) YouTube video on a hand-written gate page */
+.lp-short.lp-wide{aspect-ratio:16/9;max-width:none;margin:0 0 24px}

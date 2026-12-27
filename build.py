@@ -670,8 +670,6 @@ if "/our-work" not in pages:
 _ars = sorted({int(a[3:]) for a in (arcls("/" + f.relative_to(site).as_posix()) for f in (site / "img").rglob("*") if f.suffix in (".webp", ".jpg", ".jpeg", ".png"))})
 AR_CSS = "\n/* photo shapes, written by build.py */\n" + "".join(f".ar-{a}{{--ar:{a / 100}}}" for a in _ars) + "\n"
 css = (site / "styles.css").read_bytes() + AR_CSS.encode()
-if DRAFTS:  # the wide video box, used by the fitting and wooden electric drafts: move it into styles.css when one goes live
-    css += (site / "drafts" / "wide-video.css").read_bytes()
 js = (site / "site.js").read_bytes()
 admin_js = (site / "blog-admin.js").read_bytes()
 quotes_js = (site / "quotes-admin.js").read_bytes()
