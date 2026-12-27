@@ -1,7 +1,7 @@
 # Builds dist/worker.js: the whole Mitech Electric Gates site in one Cloudflare Worker (pages baked in).
 # Each page is site/pages/<slug>.html: a JSON block in <!--meta ... --> then the page body.
 # Run: python3 build.py   then   npx wrangler deploy
-import base64, datetime, hashlib, html, json, pathlib, re
+import os, base64, datetime, hashlib, html, json, pathlib, re
 
 here = pathlib.Path(__file__).parent
 site = here / "site"
@@ -266,6 +266,11 @@ def before_after():
         nav = f'''<button type="button" class="ba-arrow ba-prev" aria-label="Previous pair"></button><button type="button" class="ba-arrow ba-next" aria-label="Next pair"></button><div class="ba-dots">{dots}</div>'''
     return f'''<section class="sec sec-dark ba-sec" aria-labelledby="ba-h"><div class="wrap-wide"><div class="sec-head"><h2 id="ba-h">Before and after</h2><p>Move across the picture to see the change. Use the arrows for more jobs.</p></div><div class="ba-show" data-ba-show aria-roledescription="carousel" aria-label="Before and after photos"><div class="ba-view"><div class="ba-track">{slides}</div></div>{nav}</div></div></section>'''
 
+def pair_cards(c):
+    """Front and back photos of the same gate that turn round when pressed."""
+    return "".join(f'''<figure class="fb-card"><button class="fb-flip" type="button" aria-pressed="false" aria-label="Turn round: {esc(p["alt"])}"><span class="fb-face fb-front"><img src="{p["front"]}" alt="{esc(p["alt"])}, front" width="1024" height="768" loading="lazy"><span class="fb-hint">Front</span></span><span class="fb-face fb-back"><img src="{p["back"]}" alt="{esc(p["alt"])}, {esc(p.get("other", "back"))}" width="1024" height="768" loading="lazy"><span class="fb-hint">{esc(p.get("other", "back").capitalize())}</span></span></button>{cap(p["front"]) or f'<figcaption class="job-tag">{esc(" · ".join(w.strip() for w in p["finish"].split(",")))}</figcaption>'}</figure>''' for p in c["pairs"])
+
+
 def category_page(c):
     secs = "".join(f'<h2 id="{re.sub(r"[^a-z]+", "-", h.lower()).strip("-")}">{esc(h)}</h2><p>{esc(t)}</p>' for h, t in c["sections"])
     faqs = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in c["faqs"])
@@ -275,7 +280,7 @@ def category_page(c):
         figs = gal_items(c["gallery"])
         gallery = f'''<section class="sec sec-white"><div class="wrap"><div class="sec-head"><h2>{esc(c.get("gallery_title", "Our work"))}</h2></div><div class="gal">{figs}</div></div></section>'''
     if c.get("pairs"):
-        cards = "".join(f'''<figure class="fb-card"><button class="fb-flip" type="button" aria-pressed="false" aria-label="Turn round: {esc(p["alt"])}"><span class="fb-face fb-front"><img src="{p["front"]}" alt="{esc(p["alt"])}, front" width="1024" height="768" loading="lazy"><span class="fb-hint">Front</span></span><span class="fb-face fb-back"><img src="{p["back"]}" alt="{esc(p["alt"])}, {esc(p.get("other", "back"))}" width="1024" height="768" loading="lazy"><span class="fb-hint">{esc(p.get("other", "back").capitalize())}</span></span></button>{cap(p["front"]) or f'<figcaption class="job-tag">{esc(" · ".join(w.strip() for w in p["finish"].split(",")))}</figcaption>'}</figure>''' for p in c["pairs"])
+        cards = pair_cards(c)
         gallery = f'''<section class="sec sec-white fb-sec"><div class="wrap"><div class="sec-head"><h2>{esc(c.get("pairs_title", "Front and back"))}</h2><p>{esc(c.get("pairs_intro", ""))}</p></div><div class="fb-grid">{cards}</div></div></section>''' + gallery
     grid = f'''<section class="sec sec-white"><div class="wrap"><div class="sec-head"><h2>All our gate styles</h2></div>{gate_types(c["slug"])}</div></section>''' if c.get("show_grid") else ""
     body = f'''<section class="hero-sub cat-hero"><div class="wrap cat-hero-grid"><div>
@@ -422,6 +427,9 @@ def layout(meta, body, route):
         meta = dict(meta, schema=meta.get("schema", []) + video_schema())
     body = body.replace("{{YEARS}}", str(YEARS))
     body = re.sub(r"\{\{PHOTOS:([\w,-]+)\}\}", page_photos, body)
+    body = re.sub(r"\{\{PAIRS:([\w-]+)\}\}", lambda m: pair_cards(CAT_BY[m.group(1)]), body)
+    if "{{STYLES}}" in body:
+        body = body.replace("{{STYLES}}", gate_types())
     m = re.search(r'<!--SHORT-->(.*?)<!--/SHORT-->', body, re.S)  # In short sits inside the brands band (Bob: "lonely" on its own strip)
     short = m.group(1) if m else ""
     if m:
@@ -550,7 +558,11 @@ def changed(path):
 
 # ---- collect pages ----
 pages = {}
-for p in sorted((site / "pages").glob("*.html")):
+# Pages waiting for Bob's yes sit in site/drafts and are left out. DRAFTS=1 python3 build.py adds them, for pictures only: never deploy that build.
+DRAFTS = sorted((site / "drafts").glob("*.html")) if os.environ.get("DRAFTS") else []
+if DRAFTS:
+    print("DRAFT BUILD, DO NOT DEPLOY: " + ", ".join(p.stem for p in DRAFTS))
+for p in sorted((site / "pages").glob("*.html")) + DRAFTS:
     meta, body = page_meta(p)
     route = "/" if p.stem == "index" else "/" + p.stem.replace("__", "/")
     meta.setdefault("lastmod", changed(p))
