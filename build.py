@@ -572,7 +572,7 @@ for p in sorted((site / "pages").glob("*.html")) + DRAFTS:
 posts = []
 for p in sorted((site / "posts").glob("*.html")):
     meta, body = page_meta(p)
-    if meta.get("draft"):  # kept as text, not published (Bob, 22 Dec 2026: no job story he hasn't given us)
+    if meta.get("draft") and not (os.environ.get("DRAFTS") and meta.get("waiting")):  # "waiting": ready for Bob's yes, shown in a DRAFTS=1 build only. kept as text, not published (Bob, 22 Dec 2026: no job story he hasn't given us)
         continue
     posts.append((meta, body, p.stem))
 posts.sort(key=lambda x: x[0]["date"], reverse=True)
@@ -581,7 +581,7 @@ def nice_date(d):
 for meta, body, slug in posts:
     url = BASE + "/post/" + slug
     page = f'''<section class="hero-sub"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/blog">Blog</a></p>
-<h1>{esc(meta["h1"])}</h1><p class="post-date"><time datetime="{meta["date"]}">{nice_date(meta["date"])}</time></p></div></section>
+<h1>{esc(meta["h1"])}</h1><p class="post-date">By Robert Barlow, <time datetime="{meta["date"]}">{nice_date(meta["date"])}</time></p></div></section>
 <section class="sec"><div class="wrap two-col"><article class="prose post">{body}</article>
 <aside class="side-card"><h2>Free quote</h2><p>Tell us about your gate and we will call you back.</p><p><a class="btn btn-teal" href="/contact">Get a free quote</a></p><p>Or call <a href="tel:{S["phone_intl"]}">{S["phone"]}</a></p></aside></div></section>
 {{{{REVIEWS}}}}'''
@@ -589,7 +589,7 @@ for meta, body, slug in posts:
              "og_type": "article", "lastmod": meta.get("updated", meta["date"]),
              "schema": [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": meta["h1"], "datePublished": meta["date"],
                          "dateModified": meta.get("updated", meta["date"]), "description": meta["description"], "url": url, "mainEntityOfPage": url,
-                         "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID}, "inLanguage": "en-GB"}]}
+                         "author": {"@type": "Person", "name": "Robert Barlow", "worksFor": {"@id": ORG_ID}}, "publisher": {"@id": ORG_ID}, "inLanguage": "en-GB"}]}
     pages["/post/" + slug] = (pmeta, page)
 if True:
     cards = "".join(f'''<article class="post-card"><p class="post-date"><time datetime="{m["date"]}">{nice_date(m["date"])}</time></p><h2><a href="/post/{s}">{esc(m["h1"])}</a></h2><p>{esc(m["summary"])}</p><a class="more" href="/post/{s}">Read the story</a></article>''' for m, _, s in posts)
