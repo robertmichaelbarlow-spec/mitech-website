@@ -130,13 +130,10 @@ def gal_items(gallery):
     return "".join(out)
 
 
-# photos on the hand-written Accoya page: one per job, picked from the gate style galleries
-ACCOYA_PHOTOS = ["sbs-painted-grey-2", "cp-staffs", "ac-black-1", "ac-fretwork-house", "stb-stained-1", "sbs-light-grey"]
-
-
-def accoya_gallery():
+def page_photos(m):
+    """{{PHOTOS:name,name}} on a hand-written gate page: photos picked from the gate style galleries."""
     by = {g["src"]: g for c in CATS for g in c.get("gallery", [])}
-    return gal_items([by[f"/img/gallery/{n}.webp"] for n in ACCOYA_PHOTOS])
+    return gal_items([by[f"/img/gallery/{n}.webp"] for n in m.group(1).split(",")])
 
 
 def cap(src, cls="capb"):
@@ -424,8 +421,7 @@ def layout(meta, body, route):
     if "{{VIDEOS}}" in body:
         meta = dict(meta, schema=meta.get("schema", []) + video_schema())
     body = body.replace("{{YEARS}}", str(YEARS))
-    if "{{ACCOYA_GALLERY}}" in body:
-        body = body.replace("{{ACCOYA_GALLERY}}", accoya_gallery())
+    body = re.sub(r"\{\{PHOTOS:([\w,-]+)\}\}", page_photos, body)
     m = re.search(r'<!--SHORT-->(.*?)<!--/SHORT-->', body, re.S)  # In short sits inside the brands band (Bob: "lonely" on its own strip)
     short = m.group(1) if m else ""
     if m:
