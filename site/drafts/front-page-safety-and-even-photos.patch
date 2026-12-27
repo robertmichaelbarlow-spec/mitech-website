@@ -1,0 +1,62 @@
+diff --git a/site/pages/electric-gates.html b/site/pages/electric-gates.html
+index 9acb8a0..46bb94e 100644
+--- a/site/pages/electric-gates.html
++++ b/site/pages/electric-gates.html
+@@ -34,7 +34,7 @@
+         </tbody>
+       </table>
+       <p>Swing gates can be made to open wide, up to 140 degrees, so you get a good approach to a garage that sits round a bend. A slider helps when you are short of room inside, or your car parks where a swinging gate would hit it.</p>
+-      <div class="ph-row">
++      <div class="ph-row ph-even">
+         <figure><img src="/img/gallery/sbs-light-grey.webp" alt="Light grey painted Accoya solid boarded serpentine swing gates between brick houses" width="1400" height="933" loading="lazy" decoding="async"><figcaption>A swing pair at Nether Heage, near Belper: Solid Boarded Serpentine, Accoya, painted light grey.</figcaption></figure>
+         <figure><img src="/img/gallery/al-sheffield-open.webp" alt="Aluminium sliding gate part open along the wall, with the toothed rack and black safety edges" width="1400" height="1157" loading="lazy" decoding="async"><figcaption>A slider in Sheffield, running back along the wall.</figcaption></figure>
+       </div>
+diff --git a/site/pages/index.html b/site/pages/index.html
+index dca59f3..3734a15 100644
+--- a/site/pages/index.html
++++ b/site/pages/index.html
+@@ -207,10 +207,17 @@
+ </section>
+ 
+ <section class="sec sec-white safety-sec" aria-labelledby="safety-h">
++  <div class="gap-band">
++    <div class="gap-words">
++      <h2 id="safety-h">Gate safety</h2>
++      <p class="gap-mm">35 mm</p>
++      <p>That's the gap by the post on our set-up. Robert designed the hinge so it doesn't get bigger or smaller as the gate opens. It keeps little fingers out of the way, and even little arms.</p>
++    </div>
++    <img src="/img/safety/gap-35mm.webp" alt="A tape measure across the gap between a Mitech gate and the brick pier" width="1400" height="1031" loading="lazy">
++  </div>
+   <div class="wrap split">
+     <div>
+-      <span class="warn-tag">It matters for lives</span>
+-      <h2 id="safety-h">Gate safety: the rules we work to</h2>
++      <h3 class="gap-rules">The rules we work to</h3>
+       <p>A powered gate is a machine. As it closes, the gap between the gate and its post gets smaller, and a hand, an arm or a small child can be trapped there. It is the danger most people miss.</p>
+       <p>That is why UK law treats an electric gate as machinery. Under the <a href="https://www.legislation.gov.uk/uksi/2008/1597/contents" rel="noopener">Supply of Machinery (Safety) Regulations 2008</a>, the UK law behind the Machinery Directive, whoever automates a gate must make it safe and hand over a Declaration of Conformity. As members of the <b>DHF</b> (Door &amp; Hardware Federation), we follow its guidance and the British Standards for powered gates, such as <b>BS EN 12453</b>.</p>
+       <p class="safety-money">This is where part of your hard-earned money goes: safe hinge design, the right safety devices and the paperwork, so the gate is safe for your family, your visitors and your pets.</p>
+diff --git a/site/styles.css b/site/styles.css
+index db24bc4..22fc569 100644
+--- a/site/styles.css
++++ b/site/styles.css
+@@ -1670,3 +1670,20 @@ body.lp .consent .count-note .link-btn{margin:0;font-size:inherit}
+ }
+ /* A wide (16:9) YouTube video on a hand-written gate page */
+ .lp-short.lp-wide{aspect-ratio:16/9;max-width:none;margin:0 0 24px}
++
++/* Front page: gate safety opens with Bob's own tape measure photo, edge to edge (Bob, 27 Dec) */
++.safety-sec{padding-top:0}
++.gap-band{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);background:var(--slate);color:#fff;margin-bottom:clamp(40px,5vw,72px)}
++.gap-band img{display:block;width:100%;height:100%;min-height:340px;max-height:460px;object-fit:cover;object-position:0 58%}
++.gap-words{align-self:center;padding:44px 48px 44px calc(max(0px,(100vw - 1600px)/2) + var(--gut))}
++.gap-words h2{color:#fff;margin:0 0 14px}
++.gap-words p{color:var(--mist);max-width:46ch;margin:0}
++.gap-words .gap-mm{font:900 clamp(3.4rem,7vw,6rem)/1 var(--display);letter-spacing:-.04em;color:#ffd800;margin:0 0 14px}
++.gap-rules{font-size:1.6rem;margin:0 0 12px}
++@media (max-width:900px){.gap-band{grid-template-columns:1fr}.gap-band img{order:-1;min-height:0;height:230px}.gap-words{padding:28px 20px 34px}}
++
++/* Two photos side by side at the same size (Bob, 27 Dec: swing and slider on Electric gates) */
++.ph-row.ph-even{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
++.ph-row.ph-even figure{display:block}
++.ph-row.ph-even img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 35%}
++@media (max-width:600px){.ph-row.ph-even{grid-template-columns:1fr}}
