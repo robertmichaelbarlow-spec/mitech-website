@@ -272,8 +272,13 @@ function fillCap(capEl, n) {
 
 // hero slideshow: each half of the hero fades through its own list of gate photos
 (function () {
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var slots = document.querySelectorAll(".hp-slot[data-slides]");
+  // phones fetch the smaller copies the build lists beside each photo; everything else keeps the originals
+  var phone = window.matchMedia && window.matchMedia("(max-width: 600px)").matches, small = {};
+  if (phone) Array.prototype.forEach.call(slots, function (s) {
+    var c = (s.getAttribute("data-small") || "").split(";");
+    s.getAttribute("data-slides").split(",").forEach(function (u, j) { small[u] = c[j] || ""; });
+  });
   // phones and tablets show one photo at a time: the first slot fades through both lists, the second is hidden
   if (slots.length > 1 && window.matchMedia && window.matchMedia("(max-width: 980px)").matches) {
     var a = slots[0].getAttribute("data-slides").split(","), b = slots[1].getAttribute("data-slides").split(","), mix = [];
@@ -284,10 +289,12 @@ function fillCap(capEl, n) {
     var cm = capsOf(slots[0]), cb = capsOf(slots[1]); for (var u in cb) cm[u] = cb[u];
     slots[0].setAttribute("data-slides", mix.join(","));
     slots[0].setAttribute("data-caps", mix.map(function (u) { return cm[u] || ""; }).join(";"));
-    var first = slots[0].querySelector("img"); first.src = mix[0]; first.alt = slots[1].querySelector("img").alt;
+    var first = slots[0].querySelector("img"); // its <picture> already shows mix[0] on these screens
+    first.alt = slots[1].querySelector("img").alt;
     fillCap(slots[0].querySelector(".hp-cap"), (cm[mix[0]] || "").split("|"));
     slots = [slots[0]];
   }
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   Array.prototype.forEach.call(slots, function (slot) {
     var list = slot.getAttribute("data-slides").split(","), i = 0;
     var caps = (slot.getAttribute("data-caps") || "").split(";"), capEl = slot.querySelector(".hp-cap");
@@ -306,6 +313,7 @@ function fillCap(capEl, n) {
           setTimeout(function () { old.remove(); }, 1500);
         }); });
       };
+      if (small[list[i]]) { img.sizes = "100vw"; img.srcset = small[list[i]]; }
       img.src = list[i];
     }
     setTimeout(function () { next(); setInterval(next, 7000); }, 7000 + Number(slot.getAttribute("data-delay") || 0));

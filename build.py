@@ -331,21 +331,40 @@ def hero_caps(m):
 # ---- smaller copies of each photo for smaller screens (Bob, 22 Dec 2026: "taking a bit of time to load up") ----
 # Every <img> of a photo wider than 600 px gets a srcset of 480/800/1200 px copies, so a phone or a normal
 # laptop downloads only what it shows. Copies are named by the photo's hash, so a changed photo gets new names,
-# and are kept in .cache/w between builds. The hero slideshow (class "on") swaps src itself, so it is left alone.
+# and are kept in .cache/w between builds. The hero slideshow (class "on") swaps src itself: hero_phone() does its copies.
 _WCACHE = here / ".cache" / "w"
 VARIANTS = {}
-def _variant(src, w):
+def _variant(src, w, q=78):
     f = site / src.lstrip("/")
     h = hashlib.md5(f.read_bytes()).hexdigest()[:8]
-    key = f"/img/_w/{src[5:].rsplit('.', 1)[0]}-{h}-{w}.webp"
+    key = f"/img/_w/{src[5:].rsplit('.', 1)[0]}-{h}-{w}{"" if q == 78 else f"q{q}"}.webp"
     cached = _WCACHE / key.lstrip("/")
     if not cached.is_file():
         cached.parent.mkdir(parents=True, exist_ok=True)
         im = _PIL.open(f)
         im = im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB")
-        im.resize((w, round(im.height * w / im.width)), _PIL.LANCZOS).save(cached, "WEBP", quality=78, method=6)
+        im.resize((w, round(im.height * w / im.width)), _PIL.LANCZOS).save(cached, "WEBP", quality=q, method=6)
     VARIANTS[key] = cached
     return key
+
+def hero_phone(body):
+    """Phones show one hero photo, not two, so both slots load the photo the phone really shows (one download, not
+    two big ones), and every slide gets an 800 and a 1000 px copy (Bob, 27 Dec 2026). Computers and tablets keep the originals."""
+    slots = re.findall(r'<div class="hp-slot"[^>]*? data-slides="([^"]+)"', body)
+    if len(slots) != 2:
+        return body
+    def small(src):
+        W = dims(src)[0]
+        big = f"{_variant(src, 1000, 82)} 1000w" if W >= 1200 else f"{src} {W}w"
+        return f"{_variant(src, 800, 82)} 800w, {big}"
+    lead = slots[1].split(",")[0]
+    def fix(m):
+        srcs = m.group(2).split(",")
+        return (m.group(1).replace(" data-slides=", f' data-small="{";".join(small(x) for x in srcs)}" data-slides=', 1)
+                + f'<picture><source media="(max-width: 600px)" srcset="{small(lead)}" sizes="100vw">'
+                + f'<source media="(max-width: 980px)" srcset="{lead}">{m.group(3)}</picture>')
+    return re.sub(r'(<div class="hp-slot"[^>]*? data-slides="([^"]+)"[^>]*>)(<img[^>]*>)', fix, body)
+
 
 def responsive(page):
     def fix(m):
@@ -438,6 +457,7 @@ def layout(meta, body, route):
     body = body.replace("{{BRANDS}}", brands_block(short))
     body = body.replace("{{GATE_TYPES}}", electric_tiles()).replace("{{BEFORE_AFTER}}", before_after()).replace("{{BRANDS}}", brands_block()).replace("{{TOWNS}}", towns_text()).replace("{{REVIEWS_SIDE}}", reviews_side()).replace("{{REVIEWS}}", reviews_block()).replace("{{LP_REVIEWS}}", lp_reviews()).replace("{{SCORE}}", stars() + " <b>" + re.sub(r" average from (\d+) reviews.*", r"</b> from \1 reviews", review_total_text(S["review_totals"]))).replace("{{VIDEOS}}", videos_block()).replace("{{QUIZ}}", quiz_block() if "{{QUIZ}}" in body else "").replace("{{VS_BOX}}", '<dialog class="vs-box" aria-label="Video"><button class="vs-close" type="button" aria-label="Close video">&times;</button><div class="vs-frame"></div></dialog>')
     body = re.sub(r'(<div class="hp-slot" data-slides="([^"]+)"[^>]*>)(<img[^>]*>)', hero_caps, body)
+    body = hero_phone(body)
     # {{GAL:/img/a.webp,/img/b.webp}} = a job gallery of those photos, labelled from names.json (landing pages)
     body = re.sub(r"\{\{GAL:([^}]+)\}\}", lambda m: '<div class="gal">' + gal_items(
         [{"src": x.strip(), "alt": " · ".join(NAMES.get(x.strip(), ["Mitech gate"]))} for x in m.group(1).split(",")]) + "</div>", body)
