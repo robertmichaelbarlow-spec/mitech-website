@@ -1,5 +1,5 @@
 diff --git a/build.py b/build.py
-index ebed333..43adfab 100644
+index 483821c..48e1583 100644
 --- a/build.py
 +++ b/build.py
 @@ -251,14 +251,15 @@ def quiz_block():
@@ -1430,6 +1430,36 @@ index dca59f3..3734a15 100644
        <p>A powered gate is a machine. As it closes, the gap between the gate and its post gets smaller, and a hand, an arm or a small child can be trapped there. It is the danger most people miss.</p>
        <p>That is why UK law treats an electric gate as machinery. Under the <a href="https://www.legislation.gov.uk/uksi/2008/1597/contents" rel="noopener">Supply of Machinery (Safety) Regulations 2008</a>, the UK law behind the Machinery Directive, whoever automates a gate must make it safe and hand over a Declaration of Conformity. As members of the <b>DHF</b> (Door &amp; Hardware Federation), we follow its guidance and the British Standards for powered gates, such as <b>BS EN 12453</b>.</p>
        <p class="safety-money">This is where part of your hard-earned money goes: safe hinge design, the right safety devices and the paperwork, so the gate is safe for your family, your visitors and your pets.</p>
+diff --git a/site/site.json b/site/site.json
+index 720e025..8e8160a 100644
+--- a/site/site.json
++++ b/site/site.json
+@@ -204,14 +204,14 @@
+       "after": "/img/ba/alu-slider-after.webp",
+       "title": "Aluminium slider",
+       "intro_html": "Same house. The tired timber slider out, a new anthracite aluminium slider in.",
+-      "tag": "Aluminium · Anthracite"
++      "tag": "Anthracite grey"
+     },
+     {
+       "before": "/img/ba/iroko-pair-before.webp",
+       "after": "/img/ba/iroko-pair-after.webp",
+       "title": "New Iroko electric gates",
+       "intro_html": "New piers and a muddy opening, then a pair of Iroko oiled, straight top solid boarded electric gates with a keypad.",
+-      "tag": "Iroko · Oiled"
++      "tag": "Oiled finish"
+     },
+     {
+       "before": "/img/before-after/iroko-new.webp",
+@@ -220,7 +220,7 @@
+       "after_label": "Two years on",
+       "title": "Two years on",
+       "intro_html": "Iroko five bar gates, new and two years on. Iroko weathers to a soft <span class=\"silver\">silver grey</span>.",
+-      "tag": "Iroko · Oiled"
++      "tag": "Oiled Iroko"
+     }
+   ],
+   "brands": {
 diff --git a/site/styles.css b/site/styles.css
 index db24bc4..9e960e9 100644
 --- a/site/styles.css
