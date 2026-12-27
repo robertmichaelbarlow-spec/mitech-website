@@ -36,7 +36,7 @@ index dca59f3..3734a15 100644
        <p>That is why UK law treats an electric gate as machinery. Under the <a href="https://www.legislation.gov.uk/uksi/2008/1597/contents" rel="noopener">Supply of Machinery (Safety) Regulations 2008</a>, the UK law behind the Machinery Directive, whoever automates a gate must make it safe and hand over a Declaration of Conformity. As members of the <b>DHF</b> (Door &amp; Hardware Federation), we follow its guidance and the British Standards for powered gates, such as <b>BS EN 12453</b>.</p>
        <p class="safety-money">This is where part of your hard-earned money goes: safe hinge design, the right safety devices and the paperwork, so the gate is safe for your family, your visitors and your pets.</p>
 diff --git a/site/styles.css b/site/styles.css
-index db24bc4..22fc569 100644
+index db24bc4..ae8fa0e 100644
 --- a/site/styles.css
 +++ b/site/styles.css
 @@ -1670,3 +1670,20 @@ body.lp .consent .count-note .link-btn{margin:0;font-size:inherit}
@@ -57,6 +57,6 @@ index db24bc4..22fc569 100644
 +
 +/* Two photos side by side at the same size (Bob, 27 Dec: swing and slider on Electric gates) */
 +.ph-row.ph-even{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
-+.ph-row.ph-even figure{display:block}
++.prose .ph-row.ph-even figure{display:block;width:auto;max-width:none}
 +.ph-row.ph-even img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 35%}
 +@media (max-width:600px){.ph-row.ph-even{grid-template-columns:1fr}}
