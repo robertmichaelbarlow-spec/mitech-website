@@ -1,5 +1,5 @@
 diff --git a/build.py b/build.py
-index ebed333..2d74e05 100644
+index ebed333..43adfab 100644
 --- a/build.py
 +++ b/build.py
 @@ -251,14 +251,15 @@ def quiz_block():
@@ -9,8 +9,8 @@ index ebed333..2d74e05 100644
 -    def head(x):  # optional punchy heading above a pair (intro_html is our own trusted text)
 -        return f'''<div class="ba-head"><h3>{esc(x["title"])}</h3><p>{x.get("intro_html", "")}</p></div>''' if x.get("title") else ""
 +    def words(x):  # the job's name plate, fixed to the bottom of its photo (intro_html is our own trusted text)
-+        tag = f'<small>{esc(x["tag"])}</small>' if x.get("tag") else ""
-+        return f'''<div class="ba-plate"><h3>{esc(x["title"])}{tag}</h3><p>{x.get("intro_html", "")}</p></div>''' if x.get("title") else ""
++        tag = "<small>" + "".join(f"<span>{esc(t.strip())}</span>" for t in x["tag"].split("·")) + "</small>" if x.get("tag") else ""
++        return f'''<div class="ba-plate"><h3>{esc(x["title"])}</h3><p>{x.get("intro_html", "")}</p>{tag}</div>''' if x.get("title") else ""
      # Each entry in site.json "before_after" is one slide. To add a pair: put two 1024x576 webp
      # photos (same framing) in site/img/ba/, add an entry, build, upload media, deploy.
      items = [x for x in S.get("before_after", []) if not x.get("placeholder")]
@@ -1431,10 +1431,10 @@ index dca59f3..3734a15 100644
        <p>That is why UK law treats an electric gate as machinery. Under the <a href="https://www.legislation.gov.uk/uksi/2008/1597/contents" rel="noopener">Supply of Machinery (Safety) Regulations 2008</a>, the UK law behind the Machinery Directive, whoever automates a gate must make it safe and hand over a Declaration of Conformity. As members of the <b>DHF</b> (Door &amp; Hardware Federation), we follow its guidance and the British Standards for powered gates, such as <b>BS EN 12453</b>.</p>
        <p class="safety-money">This is where part of your hard-earned money goes: safe hinge design, the right safety devices and the paperwork, so the gate is safe for your family, your visitors and your pets.</p>
 diff --git a/site/styles.css b/site/styles.css
-index db24bc4..e52b4a9 100644
+index db24bc4..9e960e9 100644
 --- a/site/styles.css
 +++ b/site/styles.css
-@@ -1670,3 +1670,49 @@ body.lp .consent .count-note .link-btn{margin:0;font-size:inherit}
+@@ -1670,3 +1670,50 @@ body.lp .consent .count-note .link-btn{margin:0;font-size:inherit}
  }
  /* A wide (16:9) YouTube video on a hand-written gate page */
  .lp-short.lp-wide{aspect-ratio:16/9;max-width:none;margin:0 0 24px}
@@ -1477,10 +1477,11 @@ index db24bc4..e52b4a9 100644
 +.ba-sec .ba{border-radius:10px 10px 0 0;box-shadow:none}
 +@media (min-width:701px){.ba-sec .ba-arrow{top:44%}}
 +.ba-sec .ba-item{justify-content:flex-start}
-+.ba-plate{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px 28px;padding:20px 24px;background:#1d2227;border-radius:0 0 10px 10px;flex:1}
-+.ba-plate h3{margin:0;font:900 1.7rem/1.1 var(--display);letter-spacing:-.02em;color:#fff;max-width:11em}
-+.ba-plate small{display:block;margin-top:7px;font:600 .92rem/1.2 var(--body);letter-spacing:0;color:var(--teal)}
-+.ba-plate p{margin:0;padding-left:28px;border-left:1px solid rgba(255,255,255,.18);font-size:1.08rem;line-height:1.5;color:#d9e3e7;text-wrap:balance}
-+@media (max-width:700px){.ba-plate{grid-template-columns:1fr;padding:16px 16px 18px;align-content:start}.ba-plate h3{font-size:1.4rem;max-width:none}.ba-plate p{padding:0;border:0;font-size:1rem}}
++.ba-plate{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px 20px;padding:20px 24px;background:#1d2227;border-radius:0 0 10px 10px;flex:1}
++.ba-plate h3{margin:0;font:900 1.65rem/1.1 var(--display);letter-spacing:-.02em;color:#fff}
++.ba-plate small{font:800 1.25rem/1.35 var(--display);letter-spacing:-.01em;color:var(--teal);text-align:right}
++.ba-plate small span{display:block}
++.ba-plate p{margin:0;max-width:378px;padding:4px 20px;border:solid rgba(255,255,255,.18);border-width:0 1px;text-align:center;font-size:1.02rem;line-height:1.5;color:#d9e3e7;text-wrap:balance}
++@media (max-width:700px){.ba-plate{grid-template-columns:1fr;padding:16px 16px 18px;align-content:start}.ba-plate h3{font-size:1.4rem;max-width:none}.ba-plate p{max-width:none;padding:0;border:0;text-align:left;font-size:1rem}.ba-plate p{order:2}.ba-plate small{order:1;padding:0;border:0;text-align:left;font-size:1.05rem}.ba-plate small span{display:inline}.ba-plate small span+span::before{content:" \00b7  "}}
 +.ph-row.ph-one{display:block}
 +.prose .ph-row.ph-one figure{display:block;width:auto;max-width:none}
