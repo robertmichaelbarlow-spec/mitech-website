@@ -310,7 +310,7 @@ function fillCap(capEl, n) {
         requestAnimationFrame(function () { requestAnimationFrame(function () {
           img.classList.add("on"); fillCap(capEl, (caps[j] || "").split("|"));
           var old = cur; cur = img;
-          setTimeout(function () { old.remove(); }, 1500);
+          setTimeout(function () { (old.closest("picture") || old).remove(); }, 1500); // the whole <picture>, or its photo loads again
         }); });
       };
       if (small[list[i]]) { img.sizes = "100vw"; img.srcset = small[list[i]]; }
