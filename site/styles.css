@@ -1551,6 +1551,13 @@ main:has(> .sec > .two-col) > .sec:has(> .two-col){background:transparent}
 .consent-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .consent-btns .btn{padding:6px 14px;font-size:.88rem;min-width:110px;text-align:center;justify-content:center}
 .consent .btn-line{color:#fff;border-color:rgba(255,255,255,.6)}
+/* The visit-counting note: its own slim strip at the top, or a second line inside the cookie strip while that shows.
+   The adverts page (body.lp) keeps its own bottom bar, further down. */
+body:not(.lp) .count-note{position:static;max-width:none;box-shadow:none;border-radius:0;background:#1d2225;color:#cfd8dc;padding:7px 14px;font-size:.82rem;line-height:1.4;text-align:center}
+body:not(.lp) .count-note p{display:inline;margin:0 8px 0 0}
+body:not(.lp) .count-note .link-btn{margin:0 6px;font-size:inherit}
+body:not(.lp) .consent .count-note{padding:0;flex-basis:100%}
+body:not(.lp) .consent .count-note [data-close]{display:none}
 .foot-cookies{font:inherit;color:inherit;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer}
 .lp-sub{font:800 clamp(1.15rem,2.2vw,1.45rem)/1.2 var(--head,inherit);color:#ffb547;margin:0 0 12px}
 .lp-hero .lead{font-size:clamp(.98rem,1.4vw,1.08rem)}

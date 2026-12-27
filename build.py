@@ -196,7 +196,7 @@ KICKERS = {"Our electric gates": "Our gates", "Find your style": "Our designs", 
 
 def add_kickers(body):
     def put(m):
-        k = KICKERS.get(html.unescape(m.group(2)).strip())
+        k = None if "data-plain" in (m.group(1) or "") else KICKERS.get(html.unescape(m.group(2)).strip())  # data-plain: no label here
         return f'<p class="kicker">{esc(k)}</p>{m.group(0)}' if k else m.group(0)
     return re.sub(r'<h2(\s[^>]*)?>([^<]+)</h2>', put, body)
 

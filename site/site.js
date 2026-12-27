@@ -26,6 +26,8 @@
     try { seen = localStorage.getItem(SEEN) === "1"; } catch (e) {}
     if (note && !seen) {
       note.hidden = false;
+      // a slim strip at the top of the page, so it never covers the headline or the quote button
+      if (!document.body.classList.contains("lp")) document.body.insertBefore(note, document.body.firstChild);
       note.addEventListener("click", function (ev) {
         var t = ev.target;
         if (t.hasAttribute("data-optout")) { try { localStorage.setItem(OPT, "1"); } catch (e) {} if (window.posthog) window.posthog.opt_out_capturing(); }
@@ -116,7 +118,7 @@
     if (choice === "yes") pixelOn(); else if (choice !== "no" && box) {
       box.hidden = false;
       var cn = document.getElementById("count-note");
-      if (cn && !cn.hidden && document.body.classList.contains("lp")) box.appendChild(cn); // adverts page: one bar, not two boxes
+      if (cn && !cn.hidden) box.appendChild(cn); // one bar, not two boxes
     }
     document.addEventListener("click", function (ev) {
       var t = ev.target.closest ? ev.target.closest("[data-consent],[data-consent-open]") : null;
@@ -255,7 +257,7 @@ document.querySelectorAll("[data-ba-show]").forEach(function (show) {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   window.addEventListener("load", measure);
   // the cookie strip going away moves the page up, so put the header back over its space at once
-  document.addEventListener("click", function (ev) { if (ev.target.closest && ev.target.closest("[data-consent],[data-consent-open]")) requestAnimationFrame(place); });
+  document.addEventListener("click", function (ev) { if (ev.target.closest && ev.target.closest("[data-consent],[data-consent-open],[data-optout],[data-close]")) requestAnimationFrame(place); });
 })();
 
 // Option B photo label (Bob, 22 Dec 2026): name, then wood and finish as pills
